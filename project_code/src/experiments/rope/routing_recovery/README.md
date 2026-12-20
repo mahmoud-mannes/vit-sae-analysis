@@ -1,8 +1,14 @@
-# RoPE recovery through patch routing and CLS attention
+# RoPE recovery, patch choice and the weight a patch gives CLS
 
-[Results and figure](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/README.md) · [RB-7 reference](../../../../../results/runs/imagenet1k_val/rope_interventions/rb7/rb7_report.md)
+[Normal, off and delayed RoPE](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/BASELINES.md) · [Worked attention example](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/README.md#what-did-we-change) · [RB-7 reference](../../../../../results/runs/imagenet1k_val/rope_interventions/rb7/rb7_report.md)
 
-This is a standalone follow-up to RB-7 part d on the Naver ViT-S and ViT-B checkpoints. The same six heads per model are used throughout. The question is whether restoring the spatial similarity metric and restoring downstream performance favor the same part of attention. The [second study](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/FOLLOWUP.md) adds held-out position probes, pooled localization and two distinct interventions derived from a single relative bias.
+Start with the ordinary forward pass. The baseline suite keeps the input images, weights, feature tap and segmentation head fixed. It changes which blocks use RoPE. `normal` uses all 12, `off` uses none, `from_5` uses 5–11 and `from_6` uses 6–11. All four run every layer. None of these four changes individual heads.
+
+## What the six-head intervention does
+
+In the second comparison we change the attention of **patches reading CLS**. We leave the attention of CLS reading patches alone at each edit site. Each patch gives a fraction of its attention to CLS and divides the rest among the patches. We can preserve either decision while removing the influence of row rotation on the other one.
+
+We use the six heads per model from RB-7 part d on Naver ViT-S and ViT-B. The [fixed-offset study](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/FOLLOWUP.md) adds held-out position probes, pooled localization and two tests using the same relative bias.
 
 For a patch query, C is its score for the CLS key. Z is the log-sum-exp of its patch scores. M is the average of patch values weighted by a softmax over patches alone. The head output is
 
@@ -14,6 +20,18 @@ output = alpha * V_cls + (1 - alpha) * M
 In the recovery window blocks 0–5 receive no RoPE. In the selected heads we disable row rotation in patch-query interactions, then restore the terms named by the arm. The `cz` arm restores the CLS weight. The `m` arm restores the conditional patch mixture. Both use the current incoming states at each edited block. The `clean` arm leaves the selected heads unedited. The `none` arm disables row rotation there and restores nothing. The intact window retains early RoPE. Column edits exchange the axes.
 
 ## Check the published results on CPU
+
+To rebuild all six baseline tables from the published measurements, run this from the repository root with NumPy. The plot also uses Matplotlib.
+
+```bash
+src="$PWD/project_code/src/experiments/rope/routing_recovery"
+(
+    cd results/runs/imagenet1k_val/rope_interventions/routing_recovery
+    python "$src/onset_stats.py" --from-pairs
+    python "$src/onset_plot.py"
+)
+python -m pytest -q tests/test_rope_onset.py -k 'not direction'
+```
 
 From the repository root, with NumPy and pytest installed, run
 
@@ -27,23 +45,39 @@ The paired tests recompute contrasts and 95% intervals from per-image counts, in
 
 Use a fresh private working directory on Linux with a CUDA GPU. The recorded run used one A100 PCIe 40 GB, Python 3.10.12, torch 2.7.0 and torchvision 0.22.0 with CUDA 12.8. See [the environment record](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/environment.json). Provide the base Python stack including requests. The runner installs ten additional packages from hash-pinned Linux wheels in a temporary local directory. This isolates timm 1.0.29 and the other run dependencies from the repository environment.
 
-From the repository root, use an executable scratch filesystem with at least 4.3 GB free and at least 32 GB free RAM. The following copies the scripts into a private folder. Change the scratch location if /dev/shm is mounted noexec.
+From the repository root, use an executable scratch filesystem with 4.5 GB free for the baselines (5.5 GB for all suites together) and at least 32 GB free RAM. The following copies the scripts into a private folder. Change the scratch location if /dev/shm is mounted noexec.
 
 ```bash
 umask 077
 work=$(mktemp -d /dev/shm/rope-routing.XXXXXXXX)
 cp -R project_code/src/experiments/rope/routing_recovery/. "$work/"
 cd "$work"
-bash run.sh followup
+bash run.sh baselines
 ```
 
-`bash run.sh` (or `bash run.sh original`) runs the original eight stages. `bash run.sh followup` runs the eight follow-up stages independently. `bash run.sh all` runs both in order. The two suites share pinned inputs. Start only one runner per directory, on an idle GPU.
+`bash run.sh baselines` runs the [switch points](ONSET.md), [refit and block 5 checks](ONSET_CONTROL.md), [SSDC comparison with RB-0](ONSET_SHUFFLE.md) and [threshold check](ONSET_THRESHOLD.md) in order. It writes `onset_pairs.npz` and six `onset_*.csv` tables. `bash run.sh` or `bash run.sh original` runs the original eight stages. `bash run.sh followup` runs the eight follow-up stages. `bash run.sh all` runs all three suites in order. Start only one runner per directory, on an idle GPU.
 
 The runner checks source hashes, dependency versions, model and dataset digests, and GPU availability. It writes model files under inputs/, checkpoints and logs under results/, and summary CSVs and paired arrays in the working directory. For an interruptible node, copy the scripts, results/ directory, logs, CSVs and `*.npz` outputs to durable storage regularly. To resume on matching hardware and software, restore the scripts and results/ together in a private directory and rerun the same command. The runner can refetch missing inputs and skips completed stages. Use a clean directory for changed code, hardware or environment. An interrupted original audit needs a fresh audit directory to ensure a new fit. Cross-machine numerical equivalence has not been established.
 
 The two timm checkpoints and one ImageNet repack validation shard are pinned in fetch.py. pets.py, matched_data.py, fresh_pets.py and gate_data.py verify the Oxford archives and construct deterministic subsets. The runner checks the generated ZIPs. Use the data in accordance with the source dataset terms. Each experiment is a separate script process with local imports. Run the stages through run.sh to keep the attention overrides and data selection isolated.
 
 ## Use an external frozen evaluator
+
+For the ordinary baselines use the same backbone and head throughout. In the evaluator process with this directory first on `PYTHONPATH`, use the following loop. Supply the team's own evaluation function and loader.
+
+```python
+import torch
+from onset_eval import rope_condition
+
+backbone.eval().float()
+scores = {}
+with torch.no_grad():
+    for condition in ("normal", "off", "from_5", "from_6"):
+        with rope_condition(backbone, "base", condition):
+            scores[condition] = evaluate(backbone, frozen_head, loader)
+```
+
+Use `edit_6_m` and `edit_6_cz` to compare the two local restorations after the block 6 switch. The adapter also accepts the other keys listed in `onset_scores.csv`. The refit check used this adapter to reproduce all frozen Pet counts. A readout before block 11 and one after that block can behave differently.
 
 Place this directory first on `PYTHONPATH` in an isolated process. Pass the actual timm backbone to the context manager, then call the evaluator normally. Use one head fitted on intact features for every arm. Freeze preprocessing, feature taps, threshold and image order. Disable feature caching across arms.
 

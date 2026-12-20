@@ -4,8 +4,8 @@ set -euo pipefail
 umask 077
 suite="${1:-original}"
 case "$suite" in
-    original|followup|all) ;;
-    *) echo "Usage: bash run.sh [original|followup|all]" >&2; exit 2 ;;
+    original|followup|baselines|all) ;;
+    *) echo "Usage: bash run.sh [original|followup|baselines|all]" >&2; exit 2 ;;
 esac
 [[ "$(stat -c %u .)" == "$UID" && "$(stat -c %a .)" == 700 ]]
 [[ -f PROTOCOL.md && -f ADAPTIVE.md && -f wheels.lock ]]
@@ -13,7 +13,11 @@ sha256sum --check CODE.sha256
 source env.sh
 guard
 if [[ ! -f deps/.ready ]]; then
-    guard 4300000000
+    case "$suite" in
+        all) guard 5500000000 ;;
+        baselines) guard 4500000000 ;;
+        *) guard 4300000000 ;;
+    esac
     python3 -m pip install --no-compile --no-deps --only-binary=:all: --require-hashes -t deps -r wheels.lock >setup.log 2>&1
     touch deps/.ready
 fi
@@ -25,8 +29,10 @@ assert torch.__version__.split('+')[0]=='2.7.0' and torchvision.__version__.spli
 check()
 PY
 python3 -u fetch.py >fetch.log
-python3 -u pets.py >results/pets.log
-echo 'b13c67a62051f66623e1f6d09162a4db3914d07b84d2a5530aac05d74068df47  inputs/pets.zip' | sha256sum -c -
+if [[ "$suite" != baselines ]]; then
+    python3 -u pets.py >results/pets.log
+    echo 'b13c67a62051f66623e1f6d09162a4db3914d07b84d2a5530aac05d74068df47  inputs/pets.zip' | sha256sum -c -
+fi
 
 run_stages() {
     local stage
@@ -36,7 +42,7 @@ run_stages() {
     done
 }
 
-if [[ "$suite" != followup ]]; then
+if [[ "$suite" == original || "$suite" == all ]]; then
     python3 -u matched_data.py >results/extra.log
     echo 'ad51a8f73b3b8f44914c2b661774aecdaec0bac54c7ec37c33983af15b4b8bb7  inputs/extra.zip' | sha256sum -c -
     run_stages dose dense transfer confirm matched audit spatial bridge
@@ -47,7 +53,7 @@ if [[ "$suite" != followup ]]; then
     python3 export_pairs.py
 fi
 
-if [[ "$suite" != original ]]; then
+if [[ "$suite" == followup || "$suite" == all ]]; then
     python3 -u fresh_pets.py >results/distance_data.log
     echo '2ac8aab3729e4aae9862fca7f4ae94e28e6d6bde1fc01674d611e149d63efa4b  inputs/distance.zip' | sha256sum -c -
     python3 check_followup.py
@@ -57,5 +63,11 @@ if [[ "$suite" != original ]]; then
     run_stages gate scale_bias intact_bias
     python3 validate_followup.py
     python3 followup_stats.py
+fi
+if [[ "$suite" == baselines || "$suite" == all ]]; then
+    python3 -u onset_data.py >results/onset_inputs.log
+    echo 'fb87a947a3af6521c80b5fb52576863cb9735664cb006a05d81c8f159d0082fb  inputs/onset_pets.zip' | sha256sum -c -
+    run_stages onset onset_control onset_shuffle onset_threshold
+    python3 onset_stats.py
 fi
 echo "Completed routing recovery ($suite)"
