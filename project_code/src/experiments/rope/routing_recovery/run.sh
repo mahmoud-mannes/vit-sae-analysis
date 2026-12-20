@@ -2,6 +2,11 @@
 # Start in a private executable tmpfs on a fresh Linux GPU node.
 set -euo pipefail
 umask 077
+suite="${1:-original}"
+case "$suite" in
+    original|followup|all) ;;
+    *) echo "Usage: bash run.sh [original|followup|all]" >&2; exit 2 ;;
+esac
 [[ "$(stat -c %u .)" == "$UID" && "$(stat -c %a .)" == 700 ]]
 [[ -f PROTOCOL.md && -f ADAPTIVE.md && -f wheels.lock ]]
 sha256sum --check CODE.sha256
@@ -21,16 +26,36 @@ check()
 PY
 python3 -u fetch.py >fetch.log
 python3 -u pets.py >results/pets.log
-python3 -u matched_data.py >results/extra.log
 echo 'b13c67a62051f66623e1f6d09162a4db3914d07b84d2a5530aac05d74068df47  inputs/pets.zip' | sha256sum -c -
-echo 'ad51a8f73b3b8f44914c2b661774aecdaec0bac54c7ec37c33983af15b4b8bb7  inputs/extra.zip' | sha256sum -c -
-for stage in dose dense transfer confirm matched audit spatial bridge; do
-    if [[ -f "results/$stage.exit" && "$(cat "results/$stage.exit")" == 0 ]]; then continue; fi
-    bash launch.sh "$stage" >"results/$stage.log" 2>&1 || { tail -25 "results/$stage.log"; exit 1; }
-done
-python3 stats.py
-python3 extra_stats.py
-python3 profiles.py
-python3 validate.py
-python3 export_pairs.py
-echo 'Completed Priority 4 extension'
+
+run_stages() {
+    local stage
+    for stage in "$@"; do
+        if [[ -f "results/$stage.exit" && "$(cat "results/$stage.exit")" == 0 ]]; then continue; fi
+        bash launch.sh "$stage" >"results/$stage.log" 2>&1 || { tail -25 "results/$stage.log"; exit 1; }
+    done
+}
+
+if [[ "$suite" != followup ]]; then
+    python3 -u matched_data.py >results/extra.log
+    echo 'ad51a8f73b3b8f44914c2b661774aecdaec0bac54c7ec37c33983af15b4b8bb7  inputs/extra.zip' | sha256sum -c -
+    run_stages dose dense transfer confirm matched audit spatial bridge
+    python3 stats.py
+    python3 extra_stats.py
+    python3 profiles.py
+    python3 validate.py
+    python3 export_pairs.py
+fi
+
+if [[ "$suite" != original ]]; then
+    python3 -u fresh_pets.py >results/distance_data.log
+    echo '2ac8aab3729e4aae9862fca7f4ae94e28e6d6bde1fc01674d611e149d63efa4b  inputs/distance.zip' | sha256sum -c -
+    python3 check_followup.py
+    run_stages coords localize distance offset audit_followup
+    python3 -u gate_data.py >results/gate_data.log
+    echo 'd5261e68b4221a227926aeef75487950c33f47f3df31887db5dec0c2b3b4ada3  inputs/gate.zip' | sha256sum -c -
+    run_stages gate scale_bias intact_bias
+    python3 validate_followup.py
+    python3 followup_stats.py
+fi
+echo "Completed routing recovery ($suite)"
