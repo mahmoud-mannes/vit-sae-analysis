@@ -22,13 +22,25 @@ def miou(cm):
     return 50 * (tn / (tn + fp + fn) + tp / (tp + fp + fn))
 
 
-def test_onset_direction_and_cleanup(monkeypatch):
+def run_standalone(check):
+    # The older experiment suite also loads an unrelated module named common.
+    # Use the same isolated import context as the GPU runner.
+    subprocess.run(
+        [sys.executable, str(Path(__file__).resolve()), check],
+        cwd=SOURCE,
+        check=True,
+    )
+
+
+def test_onset_direction_and_cleanup():
+    run_standalone("attention")
+
+
+def check_attention_direction():
     """Change patch rows only. Feed identical inputs to isolate the edit site."""
     import pytest
     import timm
     import torch
-
-    monkeypatch.syspath_prepend(str(SOURCE))
     from onset_eval import rope_condition
 
     with torch.random.fork_rng(devices=[]), torch.no_grad():
@@ -65,11 +77,13 @@ def test_onset_direction_and_cleanup(monkeypatch):
         torch.testing.assert_close(actual, m.norm(expected), rtol=0, atol=0)
 
 
-def test_threshold_direction_and_ties(monkeypatch):
+def test_threshold_direction_and_ties():
+    run_standalone("threshold")
+
+
+def check_threshold():
     """Compare the train-only cutoff search with brute force on repeated scores."""
     import torch
-
-    monkeypatch.syspath_prepend(str(SOURCE))
     from onset_threshold import choose_threshold
 
     rng = np.random.default_rng(14)
@@ -324,3 +338,10 @@ def test_onset_rebuild(tmp_path):
                     np.testing.assert_allclose(
                         float(a[key]), float(b[key]), rtol=0, atol=1e-6
                     )
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(SOURCE))
+    {"attention": check_attention_direction, "threshold": check_threshold}[
+        sys.argv[1]
+    ]()

@@ -63,7 +63,7 @@ The two timm checkpoints and one ImageNet repack validation shard are pinned in 
 
 ## Use an external frozen evaluator
 
-For the ordinary baselines use the same backbone and head throughout. In the evaluator process with this directory first on `PYTHONPATH`, use the following loop. Supply the team's own evaluation function and loader.
+For the ordinary baselines use the same backbone and head throughout. Start a fresh evaluator process with this directory first on `PYTHONPATH`. The standalone experiments and the repository's older scripts each have a module named `common`, so changing the search path after importing the other module will not work. Supply the team's own evaluation function and loader.
 
 ```python
 import torch
