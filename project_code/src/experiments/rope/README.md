@@ -121,3 +121,10 @@ Notes:
 - After the runs, comments were tidied, and names, machine paths and the host name were removed from
   the notebooks and outputs. The sha256 values in the notebooks were updated to match the committed
   files. Nothing else in the code or the numbers changed.
+
+## Patch routing and CLS attention
+
+The [routing recovery follow-up](routing_recovery/README.md) separates patch mixing from the
+CLS weight in the six RB-7 heads on Naver ViT-S and ViT-B. It compares SSDC, ImageNet
+classification and a frozen Oxford-IIIT Pet segmentation readout, with paired image-level
+checks and [results](../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/README.md).

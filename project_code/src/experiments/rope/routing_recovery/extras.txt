@@ -1,0 +1,10 @@
+timm==1.0.29
+safetensors==0.5.3
+huggingface-hub==0.34.4
+tqdm==4.67.1
+pyarrow==15.0.2
+numpy==1.26.4
+scipy==1.13.1
+pillow==10.4.0
+packaging==24.2
+filelock==3.18.0
