@@ -1,8 +1,19 @@
 # Patch choice and row decoding respond to different parts of attention
 
-[Original study](README.md) · [Code and replay](../../../../../project_code/src/experiments/rope/routing_recovery/README.md) · [Holdout design](../../../../../project_code/src/experiments/rope/routing_recovery/GATE.md)
+[How the patch → CLS edit works](README.md#what-did-we-change) · [Normal and all-off baselines](BASELINES.md) · [Code and replay](../../../../../project_code/src/experiments/rope/routing_recovery/README.md) · [Holdout design](../../../../../project_code/src/experiments/rope/routing_recovery/GATE.md)
 
-One table of 27 numbers per head produced two different results. On Naver ViT-B, adding it to patch choice gained **2.42 mIoU and 5.00 top-1 points**, with a −0.02 point change in row accuracy. Using the same table to predict a row-dependent change in the CLS weight gained **6.56 points of row accuracy**, with +0.10 mIoU and +0.18 top-1. ViT-S showed the same split. These are interventions on six specific heads during recovery. Other parts of the network still have access to content and position.
+The original test found that restoring which patches a patch reads helped segmentation. How much of that benefit could we get from a simple preference for patches above or below it, without looking at the current image to calculate that preference?
+
+A 224-pixel image has 14 patch rows. A patch can look up or down by at most 13 rows. Counting zero, that gives **27 possible signed offsets**. We estimated one attention score adjustment for each offset and head, then used the same table for every test image.
+
+On the **same 768 ViT-B images** used for this follow-up, normal scored **92.36 mIoU**, all RoPE off scored **74.49**, and turning RoPE on at block 6 scored **90.86**. The extra row edit in six heads brought that last score down to **88.20**. These are different images from the original 768.
+
+| Where we used the table | ViT-B mIoU | Change from 88.20 | Change in row accuracy |
+|---|---:|---:|---:|
+| Let each patch prefer certain offsets when it reads other patches | 90.61 | +2.42 | −0.02 points |
+| Let the offsets available at each row change how much the patch reads from CLS | 88.30 | +0.10 | +6.56 points |
+
+The differences use unrounded scores. Near the top of the grid, most available rows are below the query. Near the bottom, most are above it. The second test uses that asymmetry without moving a patch or joining opposite edges. The first helped segmentation and classification more. The second made the row easier to decode. ViT-S showed the same split.
 
 ![Paired differences in mIoU, classification, row accuracy and spatial similarity](four_metrics.png)
 

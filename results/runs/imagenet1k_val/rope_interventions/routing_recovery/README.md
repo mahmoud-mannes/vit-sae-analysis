@@ -1,16 +1,47 @@
-# Which part of RoPE attention restores task performance?
+# When RoPE comes back, what helps the model segment a pet?
 
 [Code and reproduction](../../../../../project_code/src/experiments/rope/routing_recovery/README.md) · [RB-7 head sets](../rb7/rb7_report.md)
 
-**[Follow-up with position probes and independent task samples](FOLLOWUP.md).** A fixed signed row-offset bias recovered much of the task performance. Feeding the finite-grid pattern from the same bias into the CLS weight instead improved row decoding more. The follow-up includes four metrics, frozen localization, resolution controls and per-image measurements.
+**[Start with the unedited models](BASELINES.md).** We gave ViT-B the same 3,669 ordinary Oxford Pet images and scored them with the same frozen segmentation head. With RoPE on throughout it scored **93.00 mIoU**. With RoPE off throughout it scored **75.09**. Switching RoPE on at block 5 gave **94.34**, and switching it on at block 6 gave **91.57**. Blocks are numbered 0–11.
 
-On both Naver checkpoints, restoring the conditional mixture of patch values (M) preserved more task performance than restoring the attention weight on CLS (C+Z). On ViT-B, the spatial similarity metric SSDC favored the opposite edit, including on a fresh shuffled sample. These experiments separate two functions of the same heads. They do not establish whether the heads represent absolute coordinates.
+The original **2.71 points** compare two edits *within* the block 6 run. On the original 768 images, normal scored 93.24, all off 75.59 and the unedited block 6 run 91.98. Restoring how patches read other patches gave 91.97. Restoring how much each patch read from CLS gave 89.26. The gap from normal to unedited recovery was 1.27 points.
+
+## What did we change?
+
+**The direction was patch → CLS.** A patch is the query. The idea was that a patch might use the unrotated CLS token as a reference. That requires checking what the patch reads from CLS. Reversing the direction would change the update to CLS itself.
+
+Each patch can read CLS and all 196 patches, including itself. There are two questions about its attention weights.
+
+1. What fraction goes to CLS?
+2. How does the patch split the rest among the 196 patches?
+
+For each of the six heads, we calculate the attention scores twice from the **same incoming tokens**. The first calculation uses the usual RoPE. The second removes the row rotation from patch queries and the patch keys they read, keeping column rotation. We take one answer from each calculation because simply disabling row RoPE changes both at once.
+
+Suppose a patch gives CLS 20% with row rotation and 5% without it. Imagine only two patch keys for the [illustrated example](attention_example.png). The numbers below illustrate the arithmetic.
+
+| Calculation | CLS | Patch A | Patch B | Split between A and B |
+|---|---:|---:|---:|---:|
+| Usual attention at this head | 20% | 48% | 32% | 60 / 40 |
+| Remove row rotation here | 5% | 28.5% | 66.5% | 30 / 70 |
+| Restore patch choice (`m`) | 5% | 57% | 38% | 60 / 40 |
+| Restore CLS weight (`cz`) | 20% | 24% | 56% | 30 / 70 |
+
+We leave the CLS query's own attention row and all value vectors alone at this step. Later layers can change, including CLS. Each subsequent edit uses the tokens that actually reached that layer. We never copy activations from a separate clean image pass. A [separate shift control](#exploratory-checks) tested the reverse direction.
+
+## Why these choices?
+
+* **Block 6 and six heads.** [RB-7 part d](../rb7/rb7_report.md) already identified six heads per model by how much SSDC fell when each lost RoPE after the 0–5 window. This lets us ask whether the same heads help a task without choosing them on Pet scores. The [switch-point sweep](BASELINES.md) tests how much the choice of block matters.
+* **Rows first.** Several strong heads in RB-7 favored the row axis. Keeping columns intact makes it possible to change one axis at a time. We repeated the comparison for columns below.
+* **Why restore two terms for CLS?** The CLS weight depends on both the CLS score and the scores it competes with. In the code, `C` is the score for the CLS key and `Z` is the log of the sum of exponentiated patch scores. The CLS weight is `sigmoid(C − Z)`. Restoring C alone would still leave the competition changed. The [follow-up](FOLLOWUP.md) tests each term separately.
+* **Why freeze the head?** The original test asks how well the same readout works when RoPE changes. The [additional fits](BASELINES.md) let each condition learn its own readout on the same training images.
+
+In the original files `clean` means no local head edit and `none` means no local term restored. Both can have RoPE on in later blocks. Only `off` in the new baseline files turns RoPE off everywhere.
 
 ![Paired task comparisons, resolution sweep and shuffled-patch SSDC](results.png)
 
 ## Held-out tasks at 224
 
-Blocks 0–5 lack RoPE during recovery. In the six RB-7 heads we remove row rotations for patch-query interactions, then restore the indicated component locally. The unedited recovery arm keeps the early window intervention. Values and CLS queries are unchanged at each edit site.
+All columns below use RoPE starting at block 6. “Neither” is the second row of the example above. The images stay in their original order for both tasks. The shuffled images in the SSDC measurement below serve a different purpose.
 
 | Task | Model | Unedited recovery | Neither | CLS weight | Patch mixing | Mixing minus CLS weight, 95% interval |
 |---|---|---:|---:|---:|---:|---:|
