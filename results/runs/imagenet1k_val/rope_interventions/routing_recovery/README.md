@@ -2,6 +2,8 @@
 
 [Code and reproduction](../../../../../project_code/src/experiments/rope/routing_recovery/README.md) · [RB-7 head sets](../rb7/rb7_report.md)
 
+**[Follow-up with position probes and independent task samples](FOLLOWUP.md).** A fixed signed row-offset bias recovered much of the task performance. Feeding the finite-grid pattern from the same bias into the CLS weight instead improved row decoding more. The follow-up includes four metrics, frozen localization, resolution controls and per-image measurements.
+
 On both Naver checkpoints, restoring the conditional mixture of patch values (M) preserved more task performance than restoring the attention weight on CLS (C+Z). On ViT-B, the spatial similarity metric SSDC favored the opposite edit, including on a fresh shuffled sample. These experiments separate two functions of the same heads. They do not establish whether the heads represent absolute coordinates.
 
 ![Paired task comparisons, resolution sweep and shuffled-patch SSDC](results.png)
