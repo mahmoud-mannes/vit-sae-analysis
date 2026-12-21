@@ -1,0 +1,9 @@
+# Does the fixed offset transfer to a larger grid?
+
+Exploratory extension after the 224-pixel findings in GATE.md. Reuse all 768 final Oxford images at 224, 320 and 448. Use the same model inputs and two-class frozen readout as the original resolution test, with the masks and output grid held at 224. No new fitting, head selection or image selection. Only the recovery window and row edits are studied here.
+
+1. Measure unedited recovery, neither, full M and full C+Z as references. Repeat the fixed-bias rescue with C and Z row-disabled. At the new sizes compute the same mean-query / mean-key score difference using the actual rotary phases of the larger grid. The means remain frozen from the 600 shuffled images at 224. Each signed row displacement receives a single value per head. Verify that displacements seen at 224 retain their original values.
+2. Instead, resize the 27-entry kernel by linear interpolation with endpoints aligned. This maps the extreme displacements to ±13 and preserves the middle zero. It tests holding relative displacement in image units instead of in patch units. Include a sign-reversed table in patch units as a control. At 224 the two constructions coincide and we reuse the final holdout counts.
+3. Pool valid confusion counts before computing mIoU and pair source images across all sizes. Estimate fixed minus neither, fixed minus M, fixed minus interpolated, fixed minus sign-reversed, M minus C+Z, and their changes from 224. Report raw recovery baselines at every size. The absolute performance of each edit matters because the unedited model may itself deteriorate.
+
+This is a transfer test of one conditional bias on a single frozen foreground readout. Resizing the images also changes the content represented by a patch. No conclusion about overall resolution generalization follows from a larger rescue alone.

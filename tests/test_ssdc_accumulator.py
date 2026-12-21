@@ -141,7 +141,7 @@ def test_evaluate_ssdc_backward_compatible_outputs():
     original_attention = ssdc_module.get_block_attention
     try:
         ssdc_module.prep_data = lambda *args, **kwargs: batches
-        ssdc_module.predict = lambda model, dataloader, source, RPI, magnitude, half=True: [
+        ssdc_module.predict = lambda model, dataloader, source, RPI, magnitude, half=True, interpolate_pos_encoding=False: [
             model(tokens) for tokens, _ in dataloader
         ]
         ssdc_module.get_vit_blocks = lambda model, source: list(model.blocks)

@@ -1,0 +1,27 @@
+{
+ "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+ "os": "Linux-6.8.0-1064-nvidia-x86_64-with-glibc2.35",
+ "torch": "2.7.0",
+ "cuda": "12.8",
+ "cudnn": 90800,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "driver": "580.105.08",
+ "packages": {
+  "torch": "2.7.0",
+  "torchvision": "0.22.0",
+  "timm": "1.0.29",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "safetensors": "0.5.3",
+  "pyarrow": "15.0.2",
+  "pillow": "10.4.0",
+  "huggingface-hub": "0.34.4",
+  "filelock": "3.18.0",
+  "fsspec": "2024.3.1",
+  "packaging": "24.2",
+  "typing-extensions": "4.10.0",
+  "pyyaml": "5.4.1",
+  "tqdm": "4.67.1",
+  "requests": "2.25.1"
+ }
+}
