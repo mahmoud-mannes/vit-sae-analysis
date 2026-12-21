@@ -166,6 +166,10 @@ def save_csv(path, records):
 
 def compare(arms):
     out = {k: v for k, v in arms.items()}
+    # Exploratory paired contrasts, with the reverse read held unrotated.
+    out["gate_gain"] = arms["cz"] - arms["off"]
+    out["gate_vs_reverse"] = arms["cz"] - arms["r"]
+    out["gate_interaction"] = arms["cz"] - arms["c"] - arms["z"] + arms["off"]
     for i in "czr":
         others = "".join(x for x in "czr" if x != i)
         out["add_" + i] = arms[i] - arms["off"]

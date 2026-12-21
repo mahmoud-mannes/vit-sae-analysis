@@ -145,3 +145,17 @@ def test_matched_contrasts_have_expected_signs():
     assert result["rescue_over_inner"] == 1.0
     assert result["rescue_over_opposite"] == 3.0
     assert result["rescue_gain"] == -1.0
+
+
+def test_exploratory_contrasts_pair_by_source():
+    import numpy as np
+    from experiments.rope.p4_offsets.border import report
+
+    x = np.arange(10, dtype=float)
+    arms = {name: x.copy() for name in report.SPLIT}
+    for name, shift in (("c", 2), ("z", 3), ("r", 1), ("cz", 7)):
+        arms[name] += shift
+    results = report.compare(arms)
+    for name, mean in (("gate_gain", 7), ("gate_vs_reverse", 6), ("gate_interaction", 2)):
+        assert results[name]["mean"] == mean
+        assert results[name]["se"] == 0
