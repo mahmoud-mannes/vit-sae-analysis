@@ -1,0 +1,10 @@
+model,control,wins,losses,gain_pp,paired_se_pp,above_3se
+naver,scrambled,930,44,17.72,0.571722,True
+naver,flipped,1039,52,19.74,0.598781,True
+naver,symmetric,511,38,9.46,0.449157,True
+small,scrambled,776,74,14.04,0.548303,True
+small,flipped,730,73,13.14,0.535467,True
+small,symmetric,351,57,5.88,0.395369,True
+reg1_gap,scrambled,859,49,16.2,0.557471,True
+reg1_gap,flipped,1049,54,19.9,0.601723,True
+reg1_gap,symmetric,565,44,10.42,0.471094,True

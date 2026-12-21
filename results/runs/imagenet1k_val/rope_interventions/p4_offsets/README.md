@@ -1,14 +1,36 @@
-# Signed patch offsets restore most of the lost Pets segmentation performance
+# Fixed signed offsets restore most of the classification loss from changing patch choice
+
+On the original 5,000 ImageNet validation examples, the signed row and column tables restored **86.7% of the loss in ViT-B, 86.0% in ViT-S and 92.7% in reg1-gap**. All three passed the [rule fixed before scoring](../../../../../project_code/src/experiments/rope/p4_offsets/PAPER.md). Each recovered at least two thirds of its own loss and beat both scrambled distances and reversed signs by more than three paired standard errors.
+
+![Official top-1 results for three RoPE models](classification/top1.png)
+
+## What the experiment isolates
+
+We turn off RoPE in blocks 0–5 and restore it in 6–11. In blocks 6–8 we change how each patch divides attention **among other patches and itself**. Each patch gives the prefix token its ordinary attention weight for the current input. The prefix token still reads the patches normally. This is CLS in the Naver models and a register in reg1-gap.
+
+Removing rotation from the patch scores leaves the content dot product. We add two fixed lookup values, one for the signed row difference and one for the signed column difference. For example, a patch two rows above a second patch can have a different bias from one two rows below. The values come from the effect of RoPE on each head’s mean query and key, estimated once on 512 Oxford Pets training images. Each image still supplies its own content scores. ImageNet labels never enter the fit.
+
+The recovered fraction is (signed − no offsets) / (ordinary recovery − no offsets). On B, for example, ordinary recovery scored 70.52%, removing offsets scored 35.10% and the fixed tables scored 65.82%. The gain was 30.72 of the 35.42 lost points. The all-off baseline answers a separate question. In all three models removing offsets in this mixed attention rule scores below turning RoPE off everywhere.
+
+## Why the signs matter
+
+| Signed tables compared with each control | ViT-B | ViT-S | Reg1-gap |
+|---|---:|---:|---:|
+| Gain over scrambled distances | 17.72 | 14.04 | 16.20 |
+| Gain over reversed signs | 19.74 | 13.14 | 19.90 |
+| Gain over symmetric offsets | 9.46 | 5.88 | 10.42 |
+
+All differences are top-1 percentage points on the same images. Symmetrizing averages opposite offsets separately on each axis. It preserves the preference for particular distances and allows horizontal and vertical preferences to differ. The signed advantage here supports a contribution from direction. The remaining gaps to ordinary recovery are 4.70, 4.04 and 2.36 points.
+
+**Scope.** This is a sufficiency test for a fixed substitute under a specific intervention. It does not establish that the model internally computes these exact tables, explain where an absolute origin comes from, or exclude use of the prefix token. Both prefix interactions remain active. The small changes in frozen coordinate accuracy also leave open whether a different readout could recover more position.
+
+See [the full ImageNet analysis](classification/README.md) for the paired tests, later blocks, intact-model fit and held-out head groups. The [classifier replay](classification/top1.npz) contains correctness bits for all 31 conditions per model and no images.
+
+## Frozen Pets check
 
 Adding fixed row and column scores to content-based attention restored **93.3% of the loss in ViT-B and 99.5% in ViT-S** on 3,669 Oxford Pets images. Reversing the signs cost 13.83 and 11.45 mIoU points respectively. Spatial similarity alone missed that distinction. This supports a role for direction in this task. It leaves open how the models rebuild absolute coordinates.
 
-**The primary ImageNet test is pending.** Access to the original 5,000 ILSVRC images was unavailable. The [prespecified three-model rule](../../../../../project_code/src/experiments/rope/p4_offsets/PAPER.md), top-1 anchors and held-out head comparison remain unscored. The results here use the original binary Pets heads and a separate public sample for the spatial measurements.
-
 ![Segmentation, spatial similarity and row probe scores](controls.png)
-
-## What changed
-
-Ordinary recovery turns RoPE off in blocks 0–5 and back on in 6–11. In every head of 6–8 we changed how each patch distributes its remaining attention among patches. We kept the attention weight it gives the prefix token and the prefix token's own attention at their native values for that layer's input. Without offsets, patch choice uses unrotated query and key scores. We added a fixed bias for each signed row and column displacement, computed from each head's mean patch query and key on 512 Pets training images. These scores stay fixed across test images. Blocks 9–11 run normally.
 
 | Frozen Pets mIoU | ViT-B | ViT-S |
 |---|---:|---:|
@@ -47,7 +69,7 @@ The spatial measurements use 1,000 public repack images, with patch order shuffl
 | ViT-S | .301 / .486 / .526 | .83 / .84 / .88 | 10.51 / 10.70 / 10.65 | 8.21 / 8.24 / 8.29 |
 | Reg1-gap | .343 / .609 / .624 | .89 / .88 / .93 | 10.14 / 10.59 / 10.56 | 8.36 / 8.19 / 8.19 |
 
-Reversing signs increased SSDC on S and reg1-gap. On S this coincided with a large drop on Pets, which uses different, unshuffled images. Exact chance is 0.51% and row or column chance is 7.14%. Above-chance frozen readouts and the possibility of a changed representation preclude claiming that absolute position disappeared.
+Reversing signs increased SSDC on S and reg1-gap, even as top-1 fell by 13.14 and 19.90 points respectively. SSDC uses a separate shuffled sample, so this is a comparison across conditions. Exact chance is 0.51% and row or column chance is 7.14%. Above-chance frozen readouts and the possibility of a changed representation preclude claiming that absolute position disappeared.
 
 ## Verification and replay
 

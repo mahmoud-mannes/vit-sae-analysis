@@ -1,0 +1,288 @@
+{
+  "anchors": {
+    "baseline": {
+      "mismatches": 0,
+      "ssdc_delta": -7.970901950704601e-07,
+      "top1_delta_pp": 0.0,
+      "within_2e_6": true
+    },
+    "floor": {
+      "mismatches": 0,
+      "ssdc_delta": -9.699706265790808e-08,
+      "top1_delta_pp": 0.0,
+      "within_2e_6": true
+    },
+    "window": {
+      "mismatches": 0,
+      "ssdc_delta": 1.132475238613262e-06,
+      "top1_delta_pp": 0.0,
+      "within_2e_6": true
+    }
+  },
+  "decision_6_8": {
+    "both_minus": {
+      "flipped": {
+        "above_3se": true,
+        "gain_pp": 13.14,
+        "paired_se_pp": 0.5354674827522369
+      },
+      "scrambled": {
+        "above_3se": true,
+        "gain_pp": 14.04,
+        "paired_se_pp": 0.5483026601808825
+      },
+      "symmetric": {
+        "above_3se": true,
+        "gain_pp": 5.88,
+        "paired_se_pp": 0.3953686675454383
+      }
+    },
+    "decision": "passes",
+    "fraction": 0.8598195697432338
+  },
+  "descriptive_ratios": {
+    "both_over_choice_loss": 0.8598195697432338,
+    "choice_loss_over_total": 1.1744091279543603,
+    "ranked_both_over_ranked_loss": 0.8394324122479463,
+    "ranked_loss_over_total": 1.091279543602282
+  },
+  "matched_random_losses_pp": [
+    8.559999999999999,
+    15.02,
+    16.16,
+    16.98,
+    9.56,
+    6.419999999999999,
+    3.62,
+    10.12
+  ],
+  "paired_points": {
+    "both_vs_flipped": {
+      "estimate": 13.14,
+      "high": 14.2,
+      "low": 12.16
+    },
+    "both_vs_scrambled": {
+      "estimate": 14.04,
+      "high": 15.08,
+      "low": 12.9995
+    },
+    "both_vs_symmetric": {
+      "estimate": 5.88,
+      "high": 6.66,
+      "low": 5.14
+    },
+    "excess_ranked_loss": {
+      "estimate": 15.975,
+      "high": 16.87,
+      "low": 15.0949375
+    },
+    "full_choice_loss": {
+      "estimate": 28.82,
+      "high": 30.18,
+      "low": 27.48
+    },
+    "gap_both": {
+      "estimate": 4.04,
+      "high": 4.88,
+      "low": 3.2
+    },
+    "gap_col": {
+      "estimate": 24.92,
+      "high": 26.22,
+      "low": 23.62
+    },
+    "gap_flipped": {
+      "estimate": 17.18,
+      "high": 18.4,
+      "low": 16.04
+    },
+    "gap_row": {
+      "estimate": 14.82,
+      "high": 15.92,
+      "low": 13.72
+    },
+    "gap_scrambled": {
+      "estimate": 18.08,
+      "high": 19.28,
+      "low": 16.94
+    },
+    "gap_symmetric": {
+      "estimate": 9.92,
+      "high": 10.92,
+      "low": 8.96
+    },
+    "intact_cost": {
+      "estimate": 3.92,
+      "high": 4.74,
+      "low": 3.14
+    },
+    "late_choice_loss": {
+      "estimate": 30.3,
+      "high": 31.66,
+      "low": 28.959500000000002
+    },
+    "late_remaining": {
+      "estimate": 5.14,
+      "high": 6.0405000000000015,
+      "low": 4.24
+    },
+    "late_restored": {
+      "estimate": 25.16,
+      "high": 26.46,
+      "low": 23.86
+    },
+    "random_choice_loss": {
+      "estimate": 10.805,
+      "high": 11.605,
+      "low": 10.0224375
+    },
+    "random_remaining": {
+      "estimate": 1.375,
+      "high": 1.8150625000000002,
+      "low": 0.94
+    },
+    "random_restored": {
+      "estimate": 9.43,
+      "high": 10.09,
+      "low": 8.7975
+    },
+    "ranked_choice_loss": {
+      "estimate": 26.78,
+      "high": 28.04,
+      "low": 25.46
+    },
+    "ranked_remaining": {
+      "estimate": 4.3,
+      "high": 4.98,
+      "low": 3.62
+    },
+    "ranked_restored": {
+      "estimate": 22.48,
+      "high": 23.7,
+      "low": 21.24
+    },
+    "restored_both": {
+      "estimate": 24.78,
+      "high": 26.08,
+      "low": 23.46
+    },
+    "restored_col": {
+      "estimate": 3.9,
+      "high": 4.58,
+      "low": 3.28
+    },
+    "restored_flipped": {
+      "estimate": 11.64,
+      "high": 12.72,
+      "low": 10.6
+    },
+    "restored_row": {
+      "estimate": 14.0,
+      "high": 15.02,
+      "low": 12.98
+    },
+    "restored_scrambled": {
+      "estimate": 10.74,
+      "high": 11.680500000000002,
+      "low": 9.76
+    },
+    "restored_symmetric": {
+      "estimate": 18.9,
+      "high": 20.1,
+      "low": 17.7
+    },
+    "total_recovery": {
+      "estimate": 24.54,
+      "high": 25.88,
+      "low": 23.24
+    }
+  },
+  "ssdc11": {
+    "baseline": {
+      "batch": 0.40922838482255103,
+      "image": 0.6141771470504207
+    },
+    "both": {
+      "batch": 0.22589110351942068,
+      "image": 0.4861159831680502
+    },
+    "col": {
+      "batch": 0.16238021432730435,
+      "image": 0.3829343302696904
+    },
+    "flipped": {
+      "batch": 0.23727999554819962,
+      "image": 0.5262037537308738
+    },
+    "floor": {
+      "batch": 0.014916748761493926,
+      "image": -0.0010838136237206748
+    },
+    "intact_both": {
+      "batch": 0.5281517015821072,
+      "image": 0.8032659884183073
+    },
+    "late_both": {
+      "batch": 0.21673673692732026,
+      "image": 0.47059250932480345
+    },
+    "late_none": {
+      "batch": 0.08079880871052565,
+      "image": 0.1964937425211692
+    },
+    "none": {
+      "batch": 0.12456765119782347,
+      "image": 0.3008199064218322
+    },
+    "row": {
+      "batch": 0.17493847091106454,
+      "image": 0.3918421919085697
+    },
+    "scrambled": {
+      "batch": 0.14243000888483795,
+      "image": 0.3150526993194783
+    },
+    "symmetric": {
+      "batch": 0.21211620759449773,
+      "image": 0.48292909684826996
+    },
+    "window": {
+      "batch": 0.2442177140806715,
+      "image": 0.5654772726189942
+    }
+  },
+  "top1_pct": {
+    "baseline": 81.36,
+    "both": 44.56,
+    "col": 23.68,
+    "flipped": 31.419999999999998,
+    "floor": 24.060000000000002,
+    "intact_both": 77.44,
+    "late_both": 43.46,
+    "late_none": 18.3,
+    "none": 19.78,
+    "random0_both": 47.38,
+    "random0_none": 40.04,
+    "random1_both": 47.06,
+    "random1_none": 33.58,
+    "random2_both": 46.06,
+    "random2_none": 32.440000000000005,
+    "random3_both": 45.9,
+    "random3_none": 31.619999999999997,
+    "random4_both": 47.94,
+    "random4_none": 39.04,
+    "random5_both": 47.72,
+    "random5_none": 42.18,
+    "random6_both": 48.339999999999996,
+    "random6_none": 44.98,
+    "random7_both": 47.4,
+    "random7_none": 38.48,
+    "ranked_both": 44.3,
+    "ranked_none": 21.82,
+    "row": 33.78,
+    "scrambled": 30.520000000000003,
+    "symmetric": 38.68,
+    "window": 48.6
+  }
+}

@@ -58,7 +58,7 @@ def collect(folder, rb0, name):
 
 def export(raw, rb0, folder):
     decision = verdict(raw, rb0)
-    data = {}
+    data = {"held_out_fold": split_folds(5000)}
     for name in MODELS:
         model = raw / name
         manifest = json.loads((model / "manifest.json").read_text())
@@ -78,7 +78,18 @@ def export(raw, rb0, folder):
         data[name] = table
         target = folder / name
         target.mkdir(exist_ok=True, parents=True)
-        for k in ("manifest", "selection", "anchors", "summary"):
+        # The fold vector is shared across all models. Keep it once in top1.npz.
+        plans = json.loads((model / "selection.json").read_text())[
+            "heads_by_held_out_fold"
+        ]
+        (target / "selection.json").write_bytes(
+            (
+                "[\n"
+                + ",\n".join(json.dumps(plan, sort_keys=True) for plan in plans)
+                + "\n]\n"
+            ).encode()
+        )
+        for k in ("manifest", "anchors", "summary"):
             (target / (k + ".json")).write_bytes((model / (k + ".json")).read_bytes())
     np.savez_compressed(folder / "top1.npz", arms=NAMES, **data)
     save_json(folder / "verdict.json", decision)
@@ -97,6 +108,7 @@ def replay(folder):
     comparisons = []
     decisions = {}
     with np.load(folder / "top1.npz", allow_pickle=False) as data:
+        np.testing.assert_array_equal(data["held_out_fold"], split_folds(5000))
         if tuple(data["arms"]) != NAMES:
             raise ValueError("Expected all conditions in the published order")
         for name in MODELS:
