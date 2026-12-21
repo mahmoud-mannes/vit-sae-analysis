@@ -307,3 +307,44 @@ def test_a100_anchor_fallback():
     results["floor"]["batch"] = 0.00101
     with pytest.raises(AssertionError):
         run.validate_anchors(results, anchors, refs)
+
+
+def test_three_model_rule(tmp_path, monkeypatch):
+    import json
+
+    from experiments.rope.p4_offsets.controls import verdict
+
+    def clean(n):
+        return (np.arange(5000) < n).astype(np.int8)
+
+    anchors = {"baseline": clean(4200), "window": clean(3000), "floor": clean(1200)}
+    monkeypatch.setattr(verdict, "read_references", lambda path, name: (anchors, {}))
+    for name in att.MODELS:
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "manifest.json").write_text(json.dumps({run.OFFICIAL: "synthetic"}))
+        refs = {k: {"ssdc": [0.0] * 12} for k in ("baseline", "floor", "Cref")}
+        (tmp_path / f"w8_partA_{name}.json").write_text(
+            json.dumps({"conditions": refs})
+        )
+        values = {
+            **anchors,
+            "both": clean(2800),
+            "none": clean(1500),
+            "scrambled": clean(1750),
+            "flipped": clean(1900),
+            "symmetric": clean(2799),
+        }
+        for k, v in values.items():
+            np.savez(folder / (k + ".npz"), hits=v, batch=0.0)
+    assert verdict.verdict(tmp_path, tmp_path)["all_three_pass"]
+    np.savez(tmp_path / "reg1_gap/flipped.npz", hits=clean(2799), batch=0.0)
+    assert not verdict.verdict(tmp_path, tmp_path)["all_three_pass"]
+
+
+def test_paired_summary_miou():
+    from experiments.rope.p4_offsets.controls.report import ARMS, miou
+
+    assert ARMS == (*att.BASELINES, *att.EDITS, *att.EXTENDED)
+    matrix = np.array([[10, 0, 0, 10], [10, 10, 10, 10]], dtype=np.uint16)
+    np.testing.assert_allclose(miou(matrix), [100, 100 / 3])
