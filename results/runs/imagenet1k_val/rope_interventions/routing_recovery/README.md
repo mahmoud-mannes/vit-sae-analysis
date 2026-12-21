@@ -1,10 +1,30 @@
-# When RoPE comes back, what helps the model segment a pet?
+# Which part of attention brings performance back?
 
-**[Patch geometry and the CLS reference](FRAME.md)** tests how much of the segmentation gain a fixed relative bias can restore and what happens when CLS and the image give conflicting location cues. The [figure](frame.png) separates the two directions of attention.
+**Keeping RoPE only for how patches choose other patches brought ViT-B back to 65.48% top-1.** Keeping it only for the two CLS directions gave 27.91%. Ordinary recovery gave 64.43%. The classifier is the model's own, with unchanged weights.
 
-**[All heads and both axes](WINDOW.md)** addresses the size of the recovery gain. Removing RoPE only from how patches divide attention among patches in blocks 6–8 dropped the frozen-head score from 91.57 to 73.56 on ViT-B and from 80.13 to 67.21 on ViT-S. The six-head results below describe a narrower edit.
+We turned RoPE off in blocks 0–5. Every head in 6–8 got the same edit on both axes. Blocks 9–11 used ordinary RoPE. Think of a patch giving CLS 20% of its attention. **M** decides how to divide the remaining 80% among patches. **G** sets the 20% given to CLS. **R** decides what CLS reads. Each row lists exactly which decisions keep RoPE. The others use scores without rotation on the same input tokens. CLS stays present throughout.
 
-[Code and reproduction](../../../../../project_code/src/experiments/rope/routing_recovery/README.md) · [RB-7 head sets](../rb7/rb7_report.md)
+| Arm | What keeps RoPE in 6–8 | B top-1 | S top-1 | B mIoU | S mIoU |
+|---|---|---:|---:|---:|---:|
+| MGR | All three (ordinary recovery) | 64.43 | 41.43 | 91.57 | 80.13 |
+| M | Patch choice only | 65.48 | 49.15 | 92.08 | 83.10 |
+| GR | Both CLS directions only | 27.91 | 14.65 | 73.56 | 67.21 |
+| G | Patches reading CLS only | 27.54 | 14.65 | 73.68 | 67.08 |
+| R | CLS reading patches only | 34.62 | 22.66 | 75.20 | 69.62 |
+| MG | Patch choice and patches reading CLS | 64.38 | 41.55 | 91.58 | 80.05 |
+| MR | Patch choice and CLS reading patches | 65.75 | 48.97 | 92.08 | 83.11 |
+| OFF | None until block 9 | 34.40 | 22.75 | 75.25 | 69.52 |
+| ALL-OFF | None anywhere, including 9–11 | 33.52 | 20.65 | 75.09 | 68.67 |
+
+Top-1 uses 4,096 ImageNet repack images. The 3,669 Oxford-IIIT Pet images use one frozen binary segmentation head per model. With RoPE on throughout, mIoU was 93.00 / 89.09 for B / S. **Refitting the segmentation head with RoPE off everywhere** raised 75.09 / 68.67 to 90.97 / 86.00. A new foreground classifier can perform well even when a refitted location readout stays at chance on a translated image.
+
+Extending the edit through block 11 left B at 27.93% top-1 with only the CLS directions rotated, below 33.52% with RoPE off everywhere. This makes a percentage attribution of total recovery misleading. In a separate 768-image test, a fixed distance and direction bias in patch choice restored 17.41 of 18.65 lost mIoU points on B and 14.02 of 13.62 on S. That test edited all blocks up to the location readout after block 10. The narrower 6–8 offset test remains open.
+
+[All arms and matched controls](WINDOW.md) · [Refits and shuffle rules](BASELINES.md) · [Fixed offsets and CLS reference](FRAME.md) · [Raw table](window_check.csv) · [Reproduction](../../../../../project_code/src/experiments/rope/routing_recovery/README.md)
+
+These are exploratory measurements with PyTorch 2.7.0 and cuDNN 9.8. The team's original 5,000-image classification protocol, shared dense suite and final environment checks are pending.
+
+## Earlier six-head experiment and baseline sweep
 
 **[Start with the unedited models](BASELINES.md).** We gave ViT-B the same 3,669 ordinary Oxford Pet images and scored them with the same frozen segmentation head. With RoPE on throughout it scored **93.00 mIoU**. With RoPE off throughout it scored **75.09**. Switching RoPE on at block 5 gave **94.34**, and switching it on at block 6 gave **91.57**. Blocks are numbered 0–11.
 
