@@ -1,5 +1,7 @@
 # When RoPE comes back, what helps the model segment a pet?
 
+**[Patch geometry and the CLS reference](FRAME.md)** tests how much of the segmentation gain a fixed relative bias can restore and what happens when CLS and the image give conflicting location cues. The [figure](frame.png) separates the two directions of attention.
+
 **[All heads and both axes](WINDOW.md)** addresses the size of the recovery gain. Removing RoPE only from how patches divide attention among patches in blocks 6–8 dropped the frozen-head score from 91.57 to 73.56 on ViT-B and from 80.13 to 67.21 on ViT-S. The six-head results below describe a narrower edit.
 
 [Code and reproduction](../../../../../project_code/src/experiments/rope/routing_recovery/README.md) · [RB-7 head sets](../rb7/rb7_report.md)
