@@ -134,7 +134,7 @@ def run(name, work, output):
 
     rows = {}
     for arm in ("baseline", "floor", "intact_both", "zero", "column", "tables"):
-        counts = checkpoint(folder, arm, lambda: score(arm))["counts"]
+        counts = checkpoint(folder, arm, lambda arm=arm: score(arm))["counts"]
         if arm in ("baseline", "floor", "intact_both"):
             with np.load(ref / ("probe_" + arm + ".npz")) as old:
                 np.testing.assert_array_equal(counts, old["counts"])
