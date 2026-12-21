@@ -1,5 +1,7 @@
 # The outer-row test failed on all three models
 
+**Pilot with frozen probes and adjacent rows.** See the [revised comparison](middle/README.md) for probes fitted per condition and an object-free middle control.
+
 The primary ViT-B comparison went in the opposite direction to the prediction. Reversing the signed row offsets for outer queries improved vertical tracking by 1.93 points, compared with 1.29 points for the same number of queries one row in. Restoring the outer rows after a global flip made tracking worse. These tests leave open whether other parts of the network use image boundaries.
 
 ![Planned boundary checks and exploratory gate decomposition](boundary.png)
