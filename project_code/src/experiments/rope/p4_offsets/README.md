@@ -78,6 +78,14 @@ python -m experiments.rope.p4_offsets.controls.frozen --work "$scratch" \
 
 The two small NPZ files in `controls` are the original frozen linear head weights from `routing_recovery/window_run.py`, trained once on intact Pets features. The last command reuses them on the original 3,669 Pet test images. Reg1-gap has no existing Pet head. Use separate folders for classification, spatial results and this auxiliary check.
 
+See the [224 px measurements](../../../../../results/runs/imagenet1k_val/rope_interventions/p4_offsets/README.md) for the auxiliary results and instructions to reproduce the tables on CPU. The position probes, SSDC and Pets head read the normalized input to block 11. Those measurements see edits through block 10, even when the classifier sees an edit in block 11.
+
+Once all three official classification runs are complete, recheck the anchors and apply the joint decision rule with the following command.
+
+```bash
+python -m experiments.rope.p4_offsets.controls.verdict "$durable" "$rb0"
+```
+
 ## Shared frozen evaluator
 
 Use the same model and saved tables as the corresponding classification run. Keep the image order, normalization, readout and threshold fixed. Disable cross-arm feature caching.
