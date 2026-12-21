@@ -5,7 +5,7 @@ from geometry import prepare
 def run(name):
     m,tf=model(name)
     folder=ROOT/'bridge'/name
-    src=provenance(['bridge.py','dense.py','routes.py','intervene.py','common.py','geometry.py','env.sh','BRIDGE.md'])
+    src=provenance(['bridge.py','dense.py','routes.py','intervene.py','recovery_common.py','geometry.py','env.sh','BRIDGE.md'])
     h=np.load(ROOT/'dense'/name/'head.npz')
     w,b=[torch.tensor(h[k],device='cuda') for k in ('w','b')]
     for source in ['pets','imagenet','rpi']:

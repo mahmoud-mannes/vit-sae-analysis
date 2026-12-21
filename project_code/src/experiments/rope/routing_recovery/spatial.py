@@ -10,7 +10,7 @@ def run(name):
     folder=ROOT/'spatial'/name
     win='recover'
     profile=readprofile(name,win)
-    source=provenance(['spatial.py','common.py','geometry.py','intervene.py','routes.py','env.sh',f'results/geometry/{name}/recover_profiles.json'])
+    source=provenance(['spatial.py','recovery_common.py','geometry.py','intervene.py','routes.py','env.sh',f'results/geometry/{name}/recover_profiles.json'])
     u=np.arange(196)
     row=np.abs(np.subtract.outer(u//14,u//14))
     col=np.abs(np.subtract.outer(u%14,u%14))

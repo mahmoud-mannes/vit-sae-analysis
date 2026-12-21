@@ -6,7 +6,7 @@ import time
 import numpy as np
 import torch
 
-from common import ROOT, SEED, check, images, model, provenance, save, setup, sim, ssdc
+from recovery_common import ROOT, SEED, check, images, model, provenance, save, setup, sim, ssdc
 from dense import npwrite
 from onset_eval import all_conditions, rope_condition
 
@@ -16,7 +16,7 @@ REFERENCE = {
     "small": {"normal": 0.4092291819, "off": 0.0149168458, "from_6": 0.2442165816},
 }
 SOURCES = [
-    "common.py",
+    "recovery_common.py",
     "env.sh",
     "dense.py",
     "fetch.py",

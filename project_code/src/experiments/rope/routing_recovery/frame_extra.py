@@ -11,7 +11,7 @@ import localize as loc
 import numpy as np
 import torch
 import torch.nn.functional as F
-from common import ROOT, check, embed, model, provenance, save
+from recovery_common import ROOT, check, embed, model, provenance, save
 from window_check import through_last
 
 

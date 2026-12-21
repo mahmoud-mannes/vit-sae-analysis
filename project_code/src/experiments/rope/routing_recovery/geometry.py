@@ -101,7 +101,7 @@ def prepare(m,chunks,window):
     return caches
 
 def run(name):
-    src=provenance(['geometry.py','intervene.py','common.py','fetch.py','PLAN.md','env.sh','extras.txt'])
+    src=provenance(['geometry.py','intervene.py','recovery_common.py','fetch.py','PLAN.md','env.sh','extras.txt'])
     folder=ROOT/'geometry'/name
 
     m,tf=model(name)

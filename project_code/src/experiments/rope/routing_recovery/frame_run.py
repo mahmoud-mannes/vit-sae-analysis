@@ -9,7 +9,7 @@ import localize as loc
 import numpy as np
 import pets
 import torch
-from common import ROOT, check, embed, model, provenance, save, setup
+from recovery_common import ROOT, check, embed, model, provenance, save, setup
 from window_check import through_last
 from window_edit import ARMS, window
 
@@ -22,7 +22,7 @@ SOURCES = [
     "window_check.py",
     "rb7_eval.py",
     "intervene.py",
-    "common.py",
+    "recovery_common.py",
     "dense.py",
     "pets.py",
     "routes.py",

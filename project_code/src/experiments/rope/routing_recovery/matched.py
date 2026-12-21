@@ -16,7 +16,7 @@ def run(name):
     hpath=ROOT/'dense'/name/'head.npz'
     h=np.load(hpath)
     w,b=[torch.tensor(h[k],device='cuda') for k in ['w','b']]
-    src=provenance(['matched.py','matched_data.py','dense.py','intervene.py','routes.py','ADAPTIVE.md','common.py',str(hpath),str(manifest2),f'results/geometry/{name}/recover_profiles.json'])
+    src=provenance(['matched.py','matched_data.py','dense.py','intervene.py','routes.py','ADAPTIVE.md','recovery_common.py',str(hpath),str(manifest2),f'results/geometry/{name}/recover_profiles.json'])
     path=folder/'sources.json'
     if path.exists():assert json.loads(path.read_text())==src
     save(path,src)

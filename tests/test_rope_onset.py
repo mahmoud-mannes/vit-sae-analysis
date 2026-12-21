@@ -23,13 +23,35 @@ def miou(cm):
 
 
 def run_standalone(check):
-    # The older experiment suite also loads an unrelated module named common.
     # Use the same isolated import context as the GPU runner.
     subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), check],
         cwd=SOURCE,
         check=True,
     )
+
+
+def test_evaluator_shares_process_with_repo_common():
+    """The routing directory must never claim the host's common import."""
+    from importlib.machinery import PathFinder
+
+    host = SOURCE.parents[1]
+    spec = PathFinder.find_spec("common", [str(SOURCE), str(host)])
+    assert spec is not None and Path(spec.origin) == host / "common.py"
+    run_standalone("coexist")
+
+
+def check_imports():
+    from types import ModuleType
+
+    sentinel = sys.modules["common"] = ModuleType("common")
+    import rb7_eval
+    import recovery_common
+    import window_edit
+
+    assert sys.modules["common"] is sentinel
+    assert rb7_eval.TOP is recovery_common.TOP
+    assert callable(window_edit.window)
 
 
 def test_onset_direction_and_cleanup():
@@ -342,6 +364,6 @@ def test_onset_rebuild(tmp_path):
 
 if __name__ == "__main__":
     sys.path.insert(0, str(SOURCE))
-    {"attention": check_attention_direction, "threshold": check_threshold}[
+    {"attention": check_attention_direction, "threshold": check_threshold, "coexist": check_imports}[
         sys.argv[1]
     ]()

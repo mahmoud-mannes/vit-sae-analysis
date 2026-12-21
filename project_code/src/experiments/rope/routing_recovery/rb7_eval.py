@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import torch
 
-from common import TOP
+from recovery_common import TOP
 from intervene import forward
 
 

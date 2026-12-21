@@ -101,7 +101,7 @@ def select(folder,name):
     return [arm for arm in search(name) if arm[0] in choice]
 
 def freeze(folder,name):
-    src=provenance(['dense.py','pets.py','routes.py','common.py','intervene.py','PROTOCOL.md','env.sh','results/pets.json']+
+    src=provenance(['dense.py','pets.py','routes.py','recovery_common.py','intervene.py','PROTOCOL.md','env.sh','results/pets.json']+
                    [f'results/geometry/{name}/{w}_profiles.json' for w in ('recover','intact')])
     path=folder/'sources.json'
     if path.exists():assert json.loads(path.read_text())==src

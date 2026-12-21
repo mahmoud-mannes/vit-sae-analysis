@@ -18,7 +18,7 @@ import gate_data
 import intervene
 import offset
 import pets
-from common import ROOT, TOP, check, model, provenance, save, setup, sha
+from recovery_common import ROOT, TOP, check, model, provenance, save, setup, sha
 from coords import load_state
 
 ARMS = ("clean", "none", "m", "cz", "fixed", "scaled", "mirror")

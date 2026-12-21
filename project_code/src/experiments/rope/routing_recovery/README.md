@@ -145,7 +145,9 @@ The two timm checkpoints and one ImageNet repack validation shard are pinned in 
 
 ## Use an external frozen evaluator
 
-For the ordinary baselines use the same backbone and head throughout. Start a fresh evaluator process with this directory first on `PYTHONPATH`. The standalone experiments and the repository's older scripts each have a module named `common`, so changing the search path after importing the other module will not work. Supply the team's own evaluation function and loader.
+For the ordinary baselines use the same backbone and head throughout. Add this directory to `PYTHONPATH` and supply the team's evaluation function and loader. The adapters use `recovery_common.py` so the host evaluator can keep its own `common` import.
+
+The [original Phase 1 snapshot](https://github.com/Ehdunhackme/vit-sae-analysis/tree/23ea471231cde731fb2163e766730a9495506ee9/project_code/src/experiments/rope/routing_recovery) records the pre-rename source hashes. Use that revision when verifying its raw GPU files. For fresh runs use the current manifest and a new scratch directory. Replaying the published tables from paired arrays works with either revision.
 
 ```python
 import torch

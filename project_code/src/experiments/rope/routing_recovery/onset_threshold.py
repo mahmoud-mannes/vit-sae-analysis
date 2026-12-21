@@ -12,7 +12,7 @@ import intervene
 import onset
 import onset_data
 import pets
-from common import ROOT, check, embed, model, provenance, save, setup
+from recovery_common import ROOT, check, embed, model, provenance, save, setup
 from onset_eval import rope_condition
 
 KEYS = ("normal", "off", "from_4", "from_5", "from_6", "edit_6_m", "edit_6_cz")

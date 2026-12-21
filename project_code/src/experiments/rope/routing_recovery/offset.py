@@ -14,7 +14,7 @@ import distance
 import fresh_pets
 import intervene
 import pets
-from common import ROOT, TOP, check, images, model, provenance, save, setup, sha
+from recovery_common import ROOT, TOP, check, images, model, provenance, save, setup, sha
 from coords import load_state, permute_cache
 
 OUT = ROOT / "offset"

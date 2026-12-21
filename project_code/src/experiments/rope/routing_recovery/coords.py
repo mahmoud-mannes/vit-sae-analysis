@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from common import ROOT, TOP, check, images, model, provenance, save, setup, sim, ssdc
+from recovery_common import ROOT, TOP, check, images, model, provenance, save, setup, sim, ssdc
 from dense import npwrite
 from intervene import early, edit, late
 from routes import make_mode
@@ -14,7 +14,7 @@ from routes import make_mode
 CLASSES = (196, 14, 14)
 OUT = ROOT / "coords"
 KEYS = ("clean", "m", "cz", "none", "col_m", "col_cz")
-SOURCES = ["common.py", "env.sh", "fetch.py", "routes.py", "intervene.py", "dense.py",
+SOURCES = ["recovery_common.py", "env.sh", "fetch.py", "routes.py", "intervene.py", "dense.py",
            "coords.py", "COORDINATES.md"]
 
 

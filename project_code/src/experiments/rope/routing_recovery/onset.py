@@ -12,7 +12,7 @@ import dense
 import intervene
 import onset_data
 import pets
-from common import (
+from recovery_common import (
     ROOT,
     TOP,
     check,
@@ -28,7 +28,7 @@ from common import (
 from onset_design import ALL, conditions
 
 SOURCES = [
-    "common.py",
+    "recovery_common.py",
     "coords.py",
     "dense.py",
     "env.sh",

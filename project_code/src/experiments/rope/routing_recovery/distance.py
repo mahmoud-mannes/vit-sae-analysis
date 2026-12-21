@@ -9,7 +9,7 @@ import torch
 import dense
 import fresh_pets
 import pets
-from common import ROOT, TOP, check, embed, images, model, provenance, save, setup, sha, sim, ssdc
+from recovery_common import ROOT, TOP, check, embed, images, model, provenance, save, setup, sha, sim, ssdc
 from coords import load_state, permute_cache, score
 from intervene import early, edit, late
 from localize import apply_readout, centroid
@@ -17,7 +17,7 @@ from partition import region, replace
 
 OUT = ROOT / "distance"
 REGIONS = ("r2", "random", "r1", "r4")
-SOURCE = ["common.py", "env.sh", "intervene.py", "dense.py", "pets.py", "routes.py",
+SOURCE = ["recovery_common.py", "env.sh", "intervene.py", "dense.py", "pets.py", "routes.py",
           "coords.py", "localize.py", "partition.py", "distance.py", "DISTANCE.md",
           "fresh_pets.py", "results/distance_split.json", "results/pets.json"]
 

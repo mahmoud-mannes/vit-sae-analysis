@@ -462,7 +462,7 @@ def gate(root, paired):
 
 
 def bias_terms(root):
-    # Same head order as common.TOP and the six-head RB-7 study.
+    # Same head order as recovery_common.TOP and the six-head RB-7 study.
     blocks = {
         "small": {6: [0], 7: [2, 4, 3], 8: [4], 9: [3]},
         "base": {6: [6, 1, 2], 7: [2], 8: [10, 11]},

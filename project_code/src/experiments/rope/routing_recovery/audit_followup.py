@@ -6,7 +6,7 @@ import torch.nn.functional as F
 
 import coords
 import rb7_eval
-from common import ROOT, TOP, embed, images, model, save, setup
+from recovery_common import ROOT, TOP, embed, images, model, save, setup
 from intervene import early, edit, late
 
 

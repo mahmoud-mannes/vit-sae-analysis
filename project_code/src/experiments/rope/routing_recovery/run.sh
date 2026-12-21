@@ -23,7 +23,7 @@ if [[ ! -f deps/.ready ]]; then
     touch deps/.ready
 fi
 python3 - <<'PY'
-from common import *
+from recovery_common import *
 import torchvision
 assert torch.cuda.is_available() and timm.__version__=='1.0.29'
 assert torch.__version__.split('+')[0]=='2.7.0' and torchvision.__version__.split('+')[0]=='0.22.0'

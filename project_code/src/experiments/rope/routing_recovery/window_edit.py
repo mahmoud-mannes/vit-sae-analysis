@@ -5,7 +5,7 @@ from functools import partial
 from unittest.mock import patch
 
 import torch
-from common import TOP
+from recovery_common import TOP
 from rb7_eval import _early_off, routing
 from timm.layers import apply_rot_embed_cat as rotate
 from torch.nn.functional import scaled_dot_product_attention as sdpa

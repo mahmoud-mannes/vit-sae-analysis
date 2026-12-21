@@ -12,7 +12,7 @@ import intervene
 import onset
 import onset_data
 import pets
-from common import ROOT, check, embed, images, model, provenance, save, setup
+from recovery_common import ROOT, check, embed, images, model, provenance, save, setup
 from onset_eval import all_conditions, rope_condition
 
 

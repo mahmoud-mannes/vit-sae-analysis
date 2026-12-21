@@ -8,7 +8,7 @@ import torch
 import torch.nn.functional as F
 
 import pets
-from common import ROOT, TOP, check, embed, model, provenance, save, setup, sha
+from recovery_common import ROOT, TOP, check, embed, model, provenance, save, setup, sha
 from dense import dataset, npwrite
 from intervene import early, edit
 from routes import make_mode
@@ -16,7 +16,7 @@ from routes import make_mode
 OUT = ROOT / "localize"
 POSITIONS = ((1, 3), (5, 3), (3, 1), (3, 5))
 PENALTIES = (0.001, 0.01, 0.1, 1.0, 10.0, 100.0)
-SOURCES = ["common.py", "env.sh", "dense.py", "pets.py", "intervene.py", "routes.py",
+SOURCES = ["recovery_common.py", "env.sh", "dense.py", "pets.py", "intervene.py", "routes.py",
            "localize.py", "LOCALIZATION.md", "results/pets.json"]
 
 

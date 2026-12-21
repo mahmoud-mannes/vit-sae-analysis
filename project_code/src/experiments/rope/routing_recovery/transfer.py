@@ -5,7 +5,7 @@ def test(name):
     chunks=images(tf,3512,1024,64)
     for win in ['recover','intact']:
         folder=ROOT/'transfer'/name/win
-        src=provenance(['routes.py','transfer.py','common.py','intervene.py','env.sh','PROTOCOL.md',f'results/geometry/{name}/{win}_profiles.json'])
+        src=provenance(['routes.py','transfer.py','recovery_common.py','intervene.py','env.sh','PROTOCOL.md',f'results/geometry/{name}/{win}_profiles.json'])
         prof=readprofile(name,win)
         cache=[]
         for x,y in chunks:

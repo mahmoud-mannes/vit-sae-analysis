@@ -5,7 +5,7 @@ from functools import partial
 from unittest.mock import patch
 
 import torch
-from common import embed
+from recovery_common import embed
 from intervene import early
 from rb7_eval import routing
 from timm.layers import apply_rot_embed_cat as rotate

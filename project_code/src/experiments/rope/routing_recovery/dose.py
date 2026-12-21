@@ -2,7 +2,7 @@ from intervene import *
 from geometry import run
 @torch.no_grad()
 def dose(name):
-    src=provenance(['dose.py','geometry.py','intervene.py','common.py','fetch.py','env.sh'])
+    src=provenance(['dose.py','geometry.py','intervene.py','recovery_common.py','fetch.py','env.sh'])
     m,tf=model(name)
     chunks=images(tf,3000,512,64)
     for win in ('recover','intact'):

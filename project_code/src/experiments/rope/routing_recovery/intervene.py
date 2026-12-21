@@ -1,5 +1,5 @@
 """Patch queries only, except explicit reverse control. No spatial wrap."""
-from common import *
+from recovery_common import *
 from timm.layers import apply_rot_embed_cat as rotate
 from functools import partial
 from contextlib import contextmanager

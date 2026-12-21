@@ -13,7 +13,7 @@ import onset_data
 import onset_shuffle
 import pets
 import torch
-from common import (
+from recovery_common import (
     ROOT,
     SEED,
     check,

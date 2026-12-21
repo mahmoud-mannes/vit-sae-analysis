@@ -18,7 +18,7 @@ import intervene
 import offset
 import pets
 import scale_bias
-from common import ROOT, TOP, check, images, model, provenance, save, setup, sha
+from recovery_common import ROOT, TOP, check, images, model, provenance, save, setup, sha
 from coords import load_state
 
 OUT = ROOT / "intact_bias"

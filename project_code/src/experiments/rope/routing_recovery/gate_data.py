@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 import pets
-from common import ROOT, save, sha
+from recovery_common import ROOT, save, sha
 
 ZIP = Path("inputs/gate.zip")
 MANIFEST = ROOT / "gate_split.json"

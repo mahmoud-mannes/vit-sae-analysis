@@ -16,7 +16,7 @@ import gate_data
 import intervene
 import offset
 import pets
-from common import ROOT, TOP, check, images, model, provenance, save, setup, sha, sim, ssdc
+from recovery_common import ROOT, TOP, check, images, model, provenance, save, setup, sha, sim, ssdc
 from coords import load_state, permute_cache, score
 from localize import apply_readout, centroid
 
