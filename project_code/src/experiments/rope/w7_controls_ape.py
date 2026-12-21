@@ -88,8 +88,8 @@ MODELS = {
 RUN = os.environ.get("W7_APE_MODELS", "supervised,augreg,sam,dino,deit3").split(",")
 DATASET = load_imagenet(split="validation", streaming=True)
 
-def save(tag, obj):
-    (OUT / f"w7ape_{tag}_{STAMP}.json").write_text(json.dumps(obj, indent=2))
+def save(tag, obj, resolution=224):
+    (OUT / f"w7ape_{tag}_{resolution}_{STAMP}.json").write_text(json.dumps(obj, indent=2))
 
 # ----------------------------------------------------------------- SAE / selectivity file names
 def sae_tag(k, e):
@@ -127,12 +127,16 @@ def load_sae_and_features(seed, k, e):
     pos = load_top_features(str(sel), "APE", SAE_LAYER, axis="both")
     return sae, pos, ckpt, sel
 
-def load(m):
+def load(m, resolution=224):
     cfg = MODELS[m]
     if cfg["loader"] == "hf":
         model, proc, src = load_ape(cfg["name"], device=DEV, half=False)
+        proc.size = {"height": resolution, "width": resolution}
+        proc.crop_size = {"height": resolution, "width": resolution}
     else:
-        model, proc, src = load_ape_timm(cfg["name"], device=DEV, half=False)
+        model, proc, src = load_ape_timm(
+            cfg["name"], device=DEV, half=False, input_size=resolution
+        )
     return model.eval().float(), proc, src
 
 def npt_of(model, src):
@@ -194,19 +198,19 @@ class Null:
     def __exit__(self, *e): return False
 
 # ----------------------------------------------------------------- readouts
-def top1(model, proc, src, ctx_fn, n):
+def top1(model, proc, src, ctx_fn, n, resolution=224):
     corr = []
     with ctx_fn(), torch.inference_mode():
         for im, lab in loader(proc, src, n):
             im = im.to(DEV) if not isinstance(im, dict) else {k: v.to(DEV) for k, v in im.items()}
-            logits = model(im) if src == "timm" else model(**im).logits
+            logits = model(im) if src == "timm" else model(**im, interpolate_pos_encoding=(resolution != 224)).logits
             corr.append((logits.argmax(-1).cpu() == torch.as_tensor(lab)).to(torch.uint8))
     c = torch.cat(corr); return float(c.float().mean()), c.numpy()
 
-def ssdc(model, proc, src, ctx_fn):
+def ssdc(model, proc, src, ctx_fn, resolution=224):
     torch.manual_seed(TORCH_SEED); np.random.seed(TORCH_SEED % (2**31))
     with ctx_fn():
-        s, _ = evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_SS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0)
+        s, _ = evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_SS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
     return [float(x) for x in s]
 
 class CapIn:
@@ -243,11 +247,12 @@ def fit_probe_val(X, y, nc, n_img, T, seed=0):
     del Xg, head, opt; torch.cuda.empty_cache()
     return {"test_at_best_val": te_best, "final_test": last, "peak_test_old_protocol": peak, "best_val": best_va}
 
-def probes(model, proc, src, ctx_fn, npt, H=14, W=14):
+def probes(model, proc, src, ctx_fn, npt, resolution=224):
+    H = W = resolution // 16
     cap = CapIn(model, src, PROBE_BLOCKS, npt)
     torch.manual_seed(TORCH_SEED)
     with ctx_fn(), cap:
-        evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_PROBE, batch_size=BATCH, metric="manhattan", half=False, num_workers=0)
+        evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_PROBE, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
     out = {}
     for b in PROBE_BLOCKS:
         X = torch.cat(cap.store[b], 0); n, T, D = X.shape; X = X.reshape(-1, D)
@@ -257,7 +262,7 @@ def probes(model, proc, src, ctx_fn, npt, H=14, W=14):
     return out
 
 # ----------------------------------------------------------------- latent statistics
-def latent_stats(model, proc, src, sae, npt):
+def latent_stats(model, proc, src, sae, npt, resolution=224):
     blk = get_vit_blocks(model, src)[2]; acc = {"n": 0, "fire": None, "mass": None, "sum": None}
     def hook(mod, inp):
         x = inp[0] if isinstance(inp, tuple) else inp
@@ -270,7 +275,7 @@ def latent_stats(model, proc, src, sae, npt):
     h = blk.register_forward_pre_hook(hook)
     try:
         torch.manual_seed(TORCH_SEED)
-        evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_STATS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0)
+        evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_STATS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
     finally: h.remove()
     fire = acc["fire"] / acc["n"]; meanz = acc["sum"] / acc["n"]
     mass = meanz * sae.W_dec.detach().norm(dim=1)
@@ -294,12 +299,12 @@ def matched_draws(pos, fire, mass, n_draws=5, k_near=10, seed=0):
     return draws
 
 # ----------------------------------------------------------------- main loop
-def sae_conditions(model, src, npt, sae, pos, k, e, proc):
+def sae_conditions(model, src, npt, sae, pos, k, e, proc, resolution=224):
     """All SAE conditions for ONE SAE. Built inside a function so each SAE's lambdas keep their own sae/meanz.
     Returns (conditions, probe_names, info) where info holds the per-SAE metadata for the results JSON."""
     tag = sae_tag(k, e)
     nm = (lambda base: base) if (k, e) == DEFAULT_SAE else (lambda base: f"{base}_{tag}")
-    fire, meanz, mass = latent_stats(model, proc, src, sae, npt)
+    fire, meanz, mass = latent_stats(model, proc, src, sae, npt, resolution)
     g = torch.Generator().manual_seed(0); uni = torch.randperm(sae.d_hidden, generator=g)[:len(pos)].tolist()
     draws = matched_draws(pos, fire, mass)
     info = {"positional_features": pos,
@@ -320,14 +325,14 @@ def sae_conditions(model, src, npt, sae, pos, k, e, proc):
                                    "pos_resample_diffpos_err", "pos_resample_samepos_err")}
     return conds, probe_names, info
 
-def run_model(m, sae_configs=None):
+def run_model(m, sae_configs=None, resolution=224):
     """Run every condition on model `m` (a key of MODELS) for every (top-k, expansion) in sae_configs
     (default SAE_CONFIGS). One results JSON per model."""
     cfg = MODELS[m]; t0 = time.time()
     sae_configs = [tuple(c) for c in (SAE_CONFIGS if sae_configs is None else sae_configs)]
     res = {"model": m, "checkpoint": cfg["name"], "seed": cfg["seed"], "sae_configs": [list(c) for c in sae_configs],
            "saes": {}, "skipped_saes": {}, "conditions": {}}
-    model, proc, src = load(m); npt = npt_of(model, src); res["num_prefix_tokens"] = npt
+    model, proc, src = load(m, resolution); npt = npt_of(model, src); res["num_prefix_tokens"] = npt
     conds = [("intact", lambda: Null()), ("embed_zero", lambda: EmbedEdit(model, src, "zero")),
              ("embed_perm", lambda: EmbedEdit(model, src, "perm"))]
     probe_set = {"intact", "embed_zero", "embed_perm"}
@@ -335,7 +340,7 @@ def run_model(m, sae_configs=None):
         tag = sae_tag(k, e)
         try:
             sae, pos, ckpt, sel = load_sae_and_features(cfg["seed"], k, e)
-            new_conds, new_probes, info = sae_conditions(model, src, npt, sae, pos, k, e, proc)
+            new_conds, new_probes, info = sae_conditions(model, src, npt, sae, pos, k, e, proc, resolution)
         except Exception as ex:
             print(f"  [skip SAE {tag}] {ex}", flush=True)
             res["skipped_saes"][tag] = repr(ex); continue
@@ -350,23 +355,24 @@ def run_model(m, sae_configs=None):
     for name, cf in conds:
         t = time.time(); rec = {}
         try:
-            rec["ssdc"] = ssdc(model, proc, src, cf)
+            rec["ssdc"] = ssdc(model, proc, src, cf, resolution)
             if has_head:
-                rec["acc"], perimg[name] = top1(model, proc, src, cf, cfg["n_acc"])
+                rec["acc"], perimg[name] = top1(model, proc, src, cf, cfg["n_acc"], resolution)
             if name in probe_set:
-                rec["probes"] = probes(model, proc, src, cf, npt)
+                rec["probes"] = probes(model, proc, src, cf, npt, resolution)
         except Exception as ex:
             rec["error"] = repr(ex); traceback.print_exc()
         rec["runtime_s"] = round(time.time() - t, 1); res["conditions"][name] = rec
         print(f"  {m} {name:34s} ssdc2={rec.get('ssdc',[None]*12)[2]} acc={rec.get('acc')} {rec['runtime_s']}s", flush=True)
-        save(m, res)
-        if perimg: np.savez_compressed(PER / f"ape_{m}_correct.npz", **perimg)
-    res["runtime_s"] = round(time.time() - t0, 1); save(m, res)
+        save(m, res, resolution)
+        if perimg: np.savez_compressed(PER / f"ape_{m}_{resolution}_correct.npz", **perimg)
+    res["runtime_s"] = round(time.time() - t0, 1); save(m, res, resolution)
     del model; torch.cuda.empty_cache()
 
 if __name__ == "__main__":
+    resolution = int(os.environ.get("W7_RESOLUTION", 224))
     for m in RUN:
-        print(f"\n=== APE {m} ===", flush=True)
-        try: run_model(m)
+        print(f"\n=== APE {m} ({resolution}x{resolution}) ===", flush=True)
+        try: run_model(m, resolution=resolution)
         except Exception as ex: print("FAILED", m, repr(ex)); traceback.print_exc()
     print("W7 APE DONE", flush=True)

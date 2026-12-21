@@ -194,6 +194,7 @@ def evaluate_ssdc(
     n_prefix=None,
     half=True,
     num_workers=None,
+    interpolate_pos_encoding=False
 ):
     """Compute per layer SSDC for a model over a streamed image sample.
 
@@ -225,7 +226,7 @@ def evaluate_ssdc(
     accumulator = SSDCAccumulator(n_prefix=n_prefix, spatial_metric=metric)
     handles = _register_ssdc_accumulator_hooks(model, source, accumulator)
     try:
-        predict(model, dataloader, source, RPI, magnitude, half=half)
+        predict(model, dataloader, source, RPI, magnitude, half=half, interpolate_pos_encoding=interpolate_pos_encoding)
     finally:
         for handle in handles:
             handle.remove()

@@ -20,7 +20,8 @@ def activation_extraction(
     d_model: int = 768, 
     shuffle: bool = False,  
     dataset=None,
-    block: str = None) -> torch.Tensor:
+    block: str = None,
+    interpolate_pos_encoding: bool = False) -> torch.Tensor:
 
     """ Activation extraction from desired layer residual stream input
 
@@ -70,7 +71,7 @@ def activation_extraction(
     DL = prep_data(dataset, processor, source, number_images = number_images, batch_size = 500, half = False)
 
     # Run inference
-    predict(model, DL, source, half = False, RPI = RPI)
+    predict(model, DL, source, half = False, RPI = RPI, interpolate_pos_encoding = interpolate_pos_encoding)
     handle.remove()
 
     return torch.cat(activation_list, dim=0).reshape(-1, d_model).contiguous()
@@ -87,7 +88,8 @@ def activation_extraction_memmap(
     dataset=None, 
     block: str = None, 
     path: str = None, 
-    verbose: bool = False) -> np.memmap:
+    verbose: bool = False,
+    interpolate_pos_encoding: bool = False) -> np.memmap:
     """ Activation extraction from desired block input, appending them to a memory-mapped file
 
     layer: the layer from which input activations will be extracted 
@@ -139,7 +141,7 @@ def activation_extraction_memmap(
 
 
     # Run inference
-    predict(model, DL, source, half = False, RPI = RPI, verbose = verbose)
+    predict(model, DL, source, half = False, RPI = RPI, verbose = verbose, interpolate_pos_encoding = interpolate_pos_encoding)
     handle.remove()
     binary_file.close()
 

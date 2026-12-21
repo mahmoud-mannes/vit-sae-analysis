@@ -54,12 +54,15 @@ conditions are compared on the same images and the same permutations.
 
 Run
 ---
-    python feature_ablation_ssdc.py --model-type APE --seed 1 --sae-dir /path/to/SAE_Models --plot
+    python feature_ablation_ssdc.py --model-type APE --seed 1 --resolution 384 --sae-dir /path/to/SAE_Models --plot
     python feature_ablation_ssdc.py --model-type RoPE --sae-dir ... --k-values 8 16 35
 
 From a notebook (repo `project_code/src` on sys.path):
     from experiments.feature_ablation_ssdc import run_all
-    out = run_all(model_type="APE", seed=1, sae_dir="/content/drive/MyDrive/SAE_Models", do_plot=True)
+    out = run_all(
+        model_type="APE", seed=1, resolution=384,
+        sae_dir="/content/drive/MyDrive/SAE_Models", do_plot=True,
+    )
 
 The images are decoded once and cached, so adding conditions is cheap.
 """
@@ -128,8 +131,9 @@ class ModelSpec:
     checkpoint: str      # human readable name, stored in the results
 
 
-# RoPE models are loaded at 224 like every reference run (see
-# experiments/rope/README.md: load_rope without input_size gives DINOv3 a 16x16 grid).
+# The requested resolution is passed to each timm loader at runtime. The
+# checkpoint identifiers remain unchanged; only the input transform/grid size
+# changes.
 MODEL_SPECS = {
     ("APE", 1): ModelSpec("APE", 1, "load_ape", {}, "google/vit-base-patch16-224"),
     ("APE", 2): ModelSpec(
@@ -177,10 +181,33 @@ def get_model_spec(model_type, seed):
     return MODEL_SPECS[key]
 
 
-def load_model_from_spec(spec, device=None):
-    """Load the model in float32 (the SAEs are float32, so no half precision here)."""
+def load_model_from_spec(spec, device=None, resolution=224):
+    """Load a model and configure its image preprocessing for ``resolution``."""
+    resolution = int(resolution)
+    if resolution <= 0:
+        raise ValueError(f"resolution must be a positive integer, got {resolution}")
+
     loader = getattr(load_models, spec.loader)
-    return loader(device=device, half=False, **spec.loader_kwargs)
+    kwargs = dict(spec.loader_kwargs)
+
+    # Both timm-backed loaders accept input_size. This also overrides the
+    # 224 hard-coded in the RoPE ModelSpec entries.
+    if spec.loader in {"load_ape_timm", "load_rope"}:
+        kwargs["input_size"] = resolution
+
+    model, processor, source = loader(
+        device=device,
+        half=False,
+        **kwargs,
+    )
+
+    if source == "transformers":
+        processor.size = {
+            "height": resolution,
+            "width": resolution,
+        }
+
+    return model, processor, source
 
 
 def resolve_sae_dir(sae_dir=None):
@@ -216,11 +243,18 @@ def default_selectivity_path(block, seed):
     )
 
 
-def results_path(prefix, model_type, seed, block, layer, output_dir=None, ext=".json", tag=""):
-    """<output_dir or results/>/<prefix>_<model>_seed<seed>_<block>_layer<layer>[_<tag>].json"""
+def results_path(
+    prefix, model_type, seed, block, layer, output_dir=None,
+    ext=".json", tag="", resolution=None,
+):
+    """Build a results or figure path, optionally keyed by input resolution."""
     directory = Path(output_dir) if output_dir else Path(common.RESULTS_DIR)
-    suffix = f"_{tag}" if tag else ""
-    return directory / f"{prefix}_{model_type.lower()}_seed{seed}_{block}_layer{layer}{suffix}{ext}"
+    suffix = f"_res{int(resolution)}" if resolution is not None else ""
+    if tag:
+        suffix += f"_{tag}"
+    return directory / (
+        f"{prefix}_{model_type.lower()}_seed{seed}_{block}_layer{layer}{suffix}{ext}"
+    )
 
 
 def write_results(obj, path):
@@ -436,38 +470,68 @@ def install_seeded_rpi_hook(model, source, seed):
 
 
 def run_forward(model, source, batches):
-    """One forward pass over the cached batches (hooks do the work)."""
+    """One forward pass over cached batches (hooks do the work)."""
+
     with torch.no_grad():
         for pixel_values, _labels in batches:
-            pixel_values = common.prepare_pixel_values(pixel_values, model, half=False)
+
+            pixel_values = common.prepare_pixel_values(
+                pixel_values, model, half=False
+            )
+
             common.forward_logits(model, source, pixel_values)
 
 
-def evaluate_ssdc_on_batches(model, source, batches, RPI=True, rpi_seed=0, metric="manhattan"):
-    """Per-layer SSDC (same quantity as metrics.ssdc.evaluate_ssdc) on cached batches."""
-    accumulator = SSDCAccumulator(n_prefix=num_prefix_tokens(model, source), spatial_metric=metric)
-    handles = _register_ssdc_accumulator_hooks(model, source, accumulator)
+def evaluate_ssdc_on_batches(
+    model,
+    source,
+    batches,
+    RPI=True,
+    rpi_seed=0,
+    metric="manhattan",
+):
+    accumulator = SSDCAccumulator(
+        n_prefix=num_prefix_tokens(model, source),
+        spatial_metric=metric,
+    )
+
+    handles = _register_ssdc_accumulator_hooks(
+        model, source, accumulator
+    )
+
     if RPI:
-        handles.append(install_seeded_rpi_hook(model, source, rpi_seed))
+        handles.append(
+            install_seeded_rpi_hook(model, source, rpi_seed)
+        )
+
     try:
         run_forward(model, source, batches)
     finally:
         for handle in handles:
             handle.remove()
-    return [float(accumulator.ssdc(i)) for i in sorted(accumulator.keys())]
+
+    return [
+        float(accumulator.ssdc(i))
+        for i in sorted(accumulator.keys())
+    ]
 
 
 def run_condition(
     model, source, model_type, batches, sae, layer, block, condition,
-    RPI=True, rpi_seed=0, metric="manhattan",
+    RPI=True,
+    rpi_seed=0,
+    metric="manhattan",
 ):
-    """Run one condition and return its per-layer SSDC curve.
-
-    The model is only modified inside the ablation context and is restored afterwards.
-    """
-    with ablation_context(model, source, model_type, sae, layer, block, condition):
+    with ablation_context(
+        model, source, model_type, sae, layer, block, condition
+    ):
         return evaluate_ssdc_on_batches(
-            model, source, batches, RPI=RPI, rpi_seed=rpi_seed, metric=metric
+            model,
+            source,
+            batches,
+            RPI=RPI,
+            rpi_seed=rpi_seed,
+            metric=metric,
         )
 
 
@@ -485,6 +549,7 @@ class Experiment:
     model: Any
     processor: Any
     source: str
+    resolution: int
     n_layers: int
     n_prefix: int
     sae: Any
@@ -508,6 +573,7 @@ class Experiment:
             "seed": self.seed,
             "model_checkpoint": self.spec.checkpoint,
             "source": self.source,
+            "resolution": self.resolution,
             "layer": self.layer,
             "block": self.block,
             "n_layers": self.n_layers,
@@ -562,6 +628,7 @@ def setup_experiment(
     data_seed,
     number_images,
     batch_size,
+    resolution=224,
 ):
     """Resolve paths, load model + SAE, build conditions, cache the image batches.
 
@@ -569,6 +636,9 @@ def setup_experiment(
     """
     model_type = normalize_model_type(model_type)
     seed = int(seed)
+    resolution = int(resolution)
+    if resolution <= 0:
+        raise ValueError(f"resolution must be a positive integer, got {resolution}")
     spec = get_model_spec(model_type, seed)
     layer = DEFAULT_LAYER[model_type] if layer is None else int(layer)
     if block not in BLOCKS:
@@ -596,7 +666,10 @@ def setup_experiment(
         k_values = default_k_values(len(positional_features))
 
     # -- heavy loading --------------------------------------------------------
-    model, processor, source = load_model_from_spec(spec)
+    model, processor, source = load_model_from_spec(
+        spec,
+        resolution=resolution,
+    )
     n_layers = num_blocks(model, source)
     layer = common.validate_layer_indices([layer], n_layers, name="layer")[0]
 
@@ -623,7 +696,8 @@ def setup_experiment(
 
     return Experiment(
         model_type=model_type, seed=seed, spec=spec, layer=layer, block=block,
-        model=model, processor=processor, source=source, n_layers=n_layers,
+        model=model, processor=processor, source=source, resolution=resolution,
+        n_layers=n_layers,
         n_prefix=num_prefix_tokens(model, source), sae=sae, sae_path=sae_path,
         architecture=architecture, sae_topk=sae_topk, selectivity_path=selectivity_path,
         axis=axis, positional_features=positional_features, conditions=conditions,
@@ -659,6 +733,7 @@ def run_all(
     exclude_positional_from_random=False,
     condition_seed=0,
     # evaluation
+    resolution=224,
     number_images=1000,
     batch_size=128,
     RPI=True,
@@ -677,6 +752,7 @@ def run_all(
     """Run every condition and return {metadata, conditions, curves, summary}.
 
     dataset               a streamed dataset of {'image', 'label'}; None streams ImageNet-1k validation.
+    resolution            square model input size in pixels; default 224.
     layer                 None -> 2 for APE, 4 for RoPE (the layers the SAEs were trained on).
     k_values              how many top positional features to ablate. None -> five doses ending at
                           all positional features; [] -> baselines (and random controls) only.
@@ -698,10 +774,12 @@ def run_all(
         condition_seed=condition_seed, dataset=dataset, hf_token=hf_token,
         shuffle_dataset=shuffle_dataset, data_seed=data_seed,
         number_images=number_images, batch_size=batch_size,
+        resolution=resolution,
     )
     print(
         f"{exp.model_type} seed {exp.seed} | {exp.block} @ layer {exp.layer} | "
-        f"{exp.number_images} images | {len(exp.positional_features)} positional features | "
+        f"{exp.resolution}x{exp.resolution} | {exp.number_images} images | "
+        f"{len(exp.positional_features)} positional features | "
         f"{len(exp.conditions)} conditions"
     )
 
@@ -733,12 +811,16 @@ def run_all(
     if save:
         write_results(
             out,
-            results_path(output_filename, exp.model_type, exp.seed, exp.block, exp.layer, output_dir, tag=tag),
+            results_path(
+                output_filename, exp.model_type, exp.seed, exp.block, exp.layer,
+                output_dir, tag=tag, resolution=exp.resolution,
+            ),
         )
     if do_plot:
         figure = results_path(
             output_filename, exp.model_type, exp.seed, exp.block, exp.layer,
             output_dir=common.FIGURES_DIR, ext=".png", tag=tag,
+            resolution=exp.resolution,
         )
         make_plots(out, save_path=figure)
     return out
@@ -789,7 +871,11 @@ def make_plots(out, save_path=None):
             styles[name] = dict(color=cmap(0.85 * i / max(len(group) - 1, 1)))
         common.plot_curves(
             {**baselines, **group},
-            title=f"{out['model_type']} seed {out['seed']} ({out['block']}, layer {out['layer']}): {title}",
+            title=(
+                f"{out['model_type']} seed {out['seed']} "
+                f"({out['resolution']}x{out['resolution']}, {out['block']}, "
+                f"layer {out['layer']}): {title}"
+            ),
             ylabel=ylabel, ax=ax, styles=styles,
         )
         ax.axvline(out["layer"], color="0.6", linestyle=":", linewidth=1)
@@ -832,6 +918,8 @@ def add_shared_cli_args(parser):
     parser.add_argument("--exclude-positional-from-random", action="store_true")
     parser.add_argument("--condition-seed", type=int, default=0)
 
+    parser.add_argument("--resolution", type=int, default=224,
+                        help="square input resolution in pixels (e.g. 224 or 384)")
     parser.add_argument("--number-images", type=int, default=1000)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--no-rpi", action="store_true", help="evaluate on unpermuted (clean) inputs")
@@ -856,8 +944,9 @@ def shared_kwargs_from_args(args):
         k_values=args.k_values, random_k_values=args.random_k_values,
         random_draws=args.random_draws,
         exclude_positional_from_random=args.exclude_positional_from_random,
-        condition_seed=args.condition_seed, number_images=args.number_images,
-        batch_size=args.batch_size, RPI=not args.no_rpi, rpi_seed=args.rpi_seed,
+        condition_seed=args.condition_seed, resolution=args.resolution,
+        number_images=args.number_images, batch_size=args.batch_size,
+        RPI=not args.no_rpi, rpi_seed=args.rpi_seed,
         data_seed=args.data_seed, hf_token=args.hf_token, output_dir=args.output_dir,
         tag=args.tag, save=not args.no_save, do_plot=args.plot,
     )

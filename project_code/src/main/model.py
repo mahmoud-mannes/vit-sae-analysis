@@ -1,6 +1,6 @@
 import torch
 
-def predict(model, dataloader, source, RPI= False, magnitude = 1.0, half = True, verbose = False):
+def predict(model, dataloader, source, RPI= False, magnitude = 1.0, half = True, verbose = False, interpolate_pos_encoding=False):
   device = "cuda" if torch.cuda.is_available() else "cpu"
 
   # Attach hook to apply RPI intervention
@@ -43,7 +43,7 @@ def predict(model, dataloader, source, RPI= False, magnitude = 1.0, half = True,
     for images, labels in dataloader:
       images = images.to(device)
       if source == "transformers":
-        outputs = model(**images)
+        outputs = model(**images, interpolate_pos_encoding=interpolate_pos_encoding)
         logits = outputs.logits
       elif source == "timm":
         logits = model(images)

@@ -152,11 +152,33 @@ def as_tensor(output):
 
 
 def forward_logits(model, source, pixel_values):
-    """Run either supported ViT and return its classification logits."""
+    """Run either supported ViT and return its classification logits.
+
+    Hugging Face ViT requires an explicit interpolation flag when the input
+    spatial size differs from the checkpoint's configured image size. Infer
+    that condition from the actual tensor, so callers only need to configure
+    the input resolution in their image processor.
+
+    timm models configured with dynamic_img_size=True handle positional
+    embedding resampling inside their own forward pass.
+    """
     if source == "transformers":
-        return model(pixel_values=pixel_values).logits
+        configured_size = model.config.image_size
+        if isinstance(configured_size, int):
+            configured_hw = (configured_size, configured_size)
+        else:
+            configured_hw = tuple(configured_size)
+
+        input_hw = tuple(pixel_values.shape[-2:])
+        interpolate = input_hw != configured_hw
+        return model(
+            pixel_values=pixel_values,
+            interpolate_pos_encoding=interpolate,
+        ).logits
+
     if source == "timm":
         return model(pixel_values)
+
     raise ValueError(f"unknown model source {source!r}")
 
 
