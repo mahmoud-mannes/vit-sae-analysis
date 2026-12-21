@@ -1,5 +1,7 @@
 # Does segmentation recover when RoPE comes back?
 
+**[Follow-up on blocks 6–8](WINDOW.md)** separates the effect of RoPE on patch choice from its effects on the weight given to CLS and on the CLS query itself.
+
 [How the six-head edits work](README.md#what-did-we-change) · [Fixed-offset experiment](FOLLOWUP.md) · [Replay the baselines](../../../../../project_code/src/experiments/rope/routing_recovery/README.md)
 
 **Yes, with the original segmentation head.** Turning RoPE back on at block 6 closed **92%** of the all-off to normal gap on ViT-B and **56%** on ViT-S. The same patch features can also support a different head. On ViT-B, fitting the head on all-off features raised the all-off score from 75.09 to 90.97. That changes how we should interpret the size of the drop.
