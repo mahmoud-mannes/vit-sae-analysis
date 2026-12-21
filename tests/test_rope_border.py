@@ -159,3 +159,15 @@ def test_exploratory_contrasts_pair_by_source():
     for name, mean in (("gate_gain", 7), ("gate_vs_reverse", 6), ("gate_interaction", 2)):
         assert results[name]["mean"] == mean
         assert results[name]["se"] == 0
+
+
+def test_middle_control_is_symmetric_and_blank_for_both_placements():
+    from experiments.rope.p4_offsets.border.middle import validate
+
+    groups = validate()
+    coords = {divmod(k, 14) for k in groups["inner"]}
+    assert len(coords) == 28
+    assert all(3 <= i <= 10 and j in (1, 2, 11, 12) for i, j in coords)
+    assert coords == {(13 - i, j) for i, j in coords}
+    assert coords == {(i, 13 - j) for i, j in coords}
+    assert groups["outer"] == [*range(14), *range(182, 196)]
