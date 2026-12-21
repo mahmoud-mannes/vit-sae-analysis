@@ -61,6 +61,16 @@ def test_architecture_and_cleanup(name):
             result[:, 1, 1:], full @ v[:, 1], atol=2e-6, rtol=1e-5
         )
 
+        for arm, first in (("late_none", 6), ("late_both", 6), ("intact_both", 0)):
+            expanded = {i: tables[6] for i in range(first, 12)}
+            with att.intervention(model, name, arm, expanded):
+                assert [
+                    i for i, b in enumerate(model.blocks) if "forward" in vars(b.attn)
+                ] == list(range(first, 12))
+                assert [
+                    i for i, b in enumerate(model.blocks) if b._forward_pre_hooks
+                ] == list(range(first))
+                assert model(x).shape == (1, 1000)
         with att.intervention(model, name, "both", tables, [(6, 1)]):
             assert "forward" in vars(a) and "forward" not in vars(model.blocks[7].attn)
             assert model(x).shape == (1, 1000)
@@ -94,6 +104,14 @@ def test_signed_offset_controls():
     assert row[14, 1] == 1 and col[14, 1] == -100
     assert row[0, 195] == -13 and col[0, 195] == -1300
     shuffled = att.lookup(table, "scrambled")[0]
+    asymmetric = table.float().square() + table
+    both = att.lookup(asymmetric, "both")
+    torch.testing.assert_close(
+        att.lookup(asymmetric, "flipped"), both.transpose(-2, -1)
+    )
+    torch.testing.assert_close(
+        att.lookup(asymmetric, "symmetric"), (both + both.transpose(-2, -1)) / 2
+    )
     assert not torch.equal(shuffled, row + col)
     assert torch.equal(shuffled, -shuffled.T)
     assert sorted(shuffled[::14, 0].tolist()) == list(range(14))
@@ -191,12 +209,14 @@ def test_driver_resume_and_anchors(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "intervention", lambda *a: nullcontext())
     monkeypatch.setattr(run, "ssdc11", lambda *a: 0.1)
     monkeypatch.setattr(
-        run, "fit_tables", lambda *a: {b: torch.zeros(2, 6, 27) for b in att.BLOCKS}
+        run,
+        "fit_tables",
+        lambda *a, blocks, intact: {b: torch.zeros(2, 6, 27) for b in blocks},
     )
     args = (model, "small", batches, batches, anchors, singles, refs, tmp_path, [])
     run.lock_run(tmp_path, {"revision": 1})
     summary = run.evaluate(*args)
-    assert len(summary["top1_pct"]) == 26
+    assert len(summary["top1_pct"]) == 31
     assert all(abs(v - truth.mean() * 100) < 1e-7 for v in summary["top1_pct"].values())
     assert all(v["estimate"] == 0 for v in summary["paired_points"].values())
     monkeypatch.setattr(
@@ -228,7 +248,7 @@ def test_environment_stops_before_loading(monkeypatch):
 def test_effect_scales_and_overshoot():
     yes = np.ones(10, dtype=np.int8)
     no = np.zeros_like(yes)
-    scores = {k: yes for k in (*att.BASELINES, *att.EDITS)}
+    scores = {k: yes for k in (*att.BASELINES, *att.EDITS, *att.EXTENDED)}
     scores.update(
         floor=np.array([1] * 5 + [0] * 5), none=no, both=np.array([1] * 9 + [0])
     )
@@ -247,3 +267,43 @@ def test_effect_scales_and_overshoot():
         ]
         is None
     )
+
+
+def test_paper_decision_thresholds():
+    def hits(k):
+        return (np.arange(5000) < k).astype(np.int8)
+
+    scores = {
+        "window": hits(4000),
+        "none": hits(1000),
+        "scrambled": hits(2000),
+        "flipped": hits(2500),
+        "symmetric": hits(2999),
+    }
+    for k, expected in [
+        (1999, "no"),
+        (2000, "partial"),
+        (2999, "partial"),
+        (3000, "passes"),
+    ]:
+        scores["both"] = hits(k)
+        assert protocol.reading(scores)["decision"] == expected
+    scores["flipped"] = hits(2999)
+    assert protocol.reading(scores)["decision"] == "inconclusive_controls"
+    scores["none"] = scores["window"]
+    assert protocol.reading(scores)["decision"] == "undefined"
+
+
+def test_a100_anchor_fallback():
+    anchors = {k: np.zeros(5000, dtype=np.int8) for k in att.BASELINES}
+    results = {k: {"hits": v.copy(), "batch": 0.001} for k, v in anchors.items()}
+    refs = {k: {"ssdc": [0.0] * 12} for k in ("baseline", "floor", "Cref")}
+    results["window"]["hits"][:5] = 1
+    assert run.validate_anchors(results, anchors, refs)["window"]["mismatches"] == 5
+    results["window"]["hits"][5] = 1
+    with pytest.raises(AssertionError):
+        run.validate_anchors(results, anchors, refs)
+    results["window"]["hits"][5] = 0
+    results["floor"]["batch"] = 0.00101
+    with pytest.raises(AssertionError):
+        run.validate_anchors(results, anchors, refs)
