@@ -1,5 +1,47 @@
 # RoPE recovery, patch choice and the weight a patch gives CLS
 
+## Phase 1 · Location, patch scores and the CLS reference
+
+Read the [report](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/FRAME.md),
+[design](FRAME.md), [refit protocol](FRAME_REFIT.md) and
+[directional check](FRAME_CONFLICT.md). To rebuild all seven tables on CPU
+from the repository root, run
+
+```bash
+src="$PWD/project_code/src/experiments/rope/routing_recovery"
+(
+    cd results/runs/imagenet1k_val/rope_interventions/routing_recovery
+    python "$src/frame_stats.py" --from-pairs
+    python "$src/frame_plot.py"  # optional, needs Matplotlib
+)
+python -m pytest -q tests/test_rope_frame.py -k 'not mechanics'
+```
+
+For a GPU replay, use the private copy below and run `bash run.sh frame`
+instead of `bash run.sh baselines`. This needs 3.8 GB of free scratch
+and only the Pet archives and the two verified checkpoints. The four
+stages save one file per completed condition or group, with source hashes
+for restarts. Run in a fresh directory if a dependency changes.
+
+1. `frame_run.py` trains the intact readouts and runs the eight
+   combinations in the short and full windows. The ordinary recovery
+   result is shared by the two windows.
+2. `frame_extra.py` splits the score change into three parts, separates
+   patch and CLS phases, and varies the distance to the frame.
+3. `frame_refit.py` trains new readouts on each condition and tests
+   whether they transfer to different distances.
+4. `frame_conflict.py` shifts the two CLS directions independently
+   on a second set of source images.
+
+The backbone tap is the normalized input to block 11 in all four stages.
+The computation ends there for these readouts. `full_off` therefore
+disables RoPE in all blocks that affect these measurements. In the public
+archive, arrays ending in `test`, `dev` or `original` have axes image,
+placement (up, down, left, right), readout (pooled, CLS) and coordinate
+(row, column). The natural-image predictions replace placement with target
+type (centroid, box). Only the new translation experiments use artificial
+canvases. All binary mIoUs use the unmodified images.
+
 ## All heads and both axes
 
 See the [results](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/WINDOW.md),
@@ -85,7 +127,7 @@ The paired tests recompute contrasts and 95% intervals from per-image counts, in
 
 Use a fresh private working directory on Linux with a CUDA GPU. The recorded run used one A100 PCIe 40 GB, Python 3.10.12, torch 2.7.0 and torchvision 0.22.0 with CUDA 12.8. See [the environment record](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/environment.json). Provide the base Python stack including requests. The runner installs ten additional packages from hash-pinned Linux wheels in a temporary local directory. This isolates timm 1.0.29 and the other run dependencies from the repository environment.
 
-From the repository root, use an executable scratch filesystem with 4.5 GB free for baselines or window (5.5 GB for all suites together) and at least 32 GB free RAM. The following copies the scripts into a private folder. Change the scratch location if /dev/shm is mounted noexec.
+From the repository root, use an executable scratch filesystem with 4.5 GB free for baselines or window (6 GB for all suites together) and at least 32 GB free RAM. The following copies the scripts into a private folder. Change the scratch location if /dev/shm is mounted noexec.
 
 ```bash
 umask 077
@@ -95,7 +137,7 @@ cd "$work"
 bash run.sh baselines
 ```
 
-`bash run.sh baselines` runs the [switch points](ONSET.md), [refit and block 5 checks](ONSET_CONTROL.md), [SSDC comparison with RB-0](ONSET_SHUFFLE.md) and [threshold check](ONSET_THRESHOLD.md) in order. It writes `onset_pairs.npz` and six `onset_*.csv` tables. `bash run.sh` or `bash run.sh original` runs the original eight stages. `bash run.sh followup` runs the eight follow-up stages. `bash run.sh all` runs all four suites in order. Start only one runner per directory, on an idle GPU.
+`bash run.sh baselines` runs the [switch points](ONSET.md), [refit and block 5 checks](ONSET_CONTROL.md), [SSDC comparison with RB-0](ONSET_SHUFFLE.md) and [threshold check](ONSET_THRESHOLD.md) in order. It writes `onset_pairs.npz` and six `onset_*.csv` tables. `bash run.sh` or `bash run.sh original` runs the original eight stages. `bash run.sh followup` runs the eight follow-up stages. `bash run.sh all` runs all five suites in order. Start only one runner per directory, on an idle GPU.
 
 The runner checks source hashes, dependency versions, model and dataset digests, and GPU availability. It writes model files under inputs/, checkpoints and logs under results/, and summary CSVs and paired arrays in the working directory. For an interruptible node, copy the scripts, results/ directory, logs, CSVs and `*.npz` outputs to durable storage regularly. To resume on matching hardware and software, restore the scripts and results/ together in a private directory and rerun the same command. The runner can refetch missing inputs and skips completed stages. Use a clean directory for changed code, hardware or environment. An interrupted original audit needs a fresh audit directory to ensure a new fit. Cross-machine numerical equivalence has not been established.
 

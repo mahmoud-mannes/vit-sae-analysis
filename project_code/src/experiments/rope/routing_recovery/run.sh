@@ -4,8 +4,8 @@ set -euo pipefail
 umask 077
 suite="${1:-original}"
 case "$suite" in
-    original|followup|baselines|window|all) ;;
-    *) echo "Usage: bash run.sh [original|followup|baselines|window|all]" >&2; exit 2 ;;
+    original|followup|baselines|window|frame|all) ;;
+    *) echo "Usage: bash run.sh [original|followup|baselines|window|frame|all]" >&2; exit 2 ;;
 esac
 [[ "$(stat -c %u .)" == "$UID" && "$(stat -c %a .)" == 700 ]]
 [[ -f PROTOCOL.md && -f ADAPTIVE.md && -f wheels.lock ]]
@@ -14,7 +14,8 @@ source env.sh
 guard
 if [[ ! -f deps/.ready ]]; then
     case "$suite" in
-        all) guard 5500000000 ;;
+        all) guard 6000000000 ;;
+        frame) guard 3800000000 ;;
         baselines|window) guard 4500000000 ;;
         *) guard 4300000000 ;;
     esac
@@ -28,8 +29,8 @@ assert torch.cuda.is_available() and timm.__version__=='1.0.29'
 assert torch.__version__.split('+')[0]=='2.7.0' and torchvision.__version__.split('+')[0]=='0.22.0'
 check()
 PY
-python3 -u fetch.py >fetch.log
-if [[ "$suite" != baselines && "$suite" != window ]]; then
+if [[ "$suite" != frame ]]; then python3 -u fetch.py >fetch.log; fi
+if [[ "$suite" != baselines && "$suite" != window && "$suite" != frame ]]; then
     python3 -u pets.py >results/pets.log
     echo 'b13c67a62051f66623e1f6d09162a4db3914d07b84d2a5530aac05d74068df47  inputs/pets.zip' | sha256sum -c -
 fi
@@ -75,5 +76,10 @@ fi
 if [[ "$suite" == window || "$suite" == all ]]; then
     run_stages window_run window_check
     python3 window_stats.py
+fi
+if [[ "$suite" == frame || "$suite" == all ]]; then
+    python3 -u frame_data.py >results/frame_inputs.log
+    run_stages frame_run frame_extra frame_refit frame_conflict
+    python3 frame_stats.py
 fi
 echo "Completed routing recovery ($suite)"
