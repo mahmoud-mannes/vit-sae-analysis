@@ -86,6 +86,31 @@ Once all three official classification runs are complete, recheck the anchors an
 python -m experiments.rope.p4_offsets.controls.verdict "$durable" "$rb0"
 ```
 
+## Pinned offline classification
+
+The A100 run staged the first 5,000 examples of the official validation split from two SHA-256 verified Parquet shards. The dataset revision and file hashes are pinned in [stage.py](controls/stage.py). For local staging, sign in to Hugging Face with an account authorized for ImageNet. Use the same file and row order as the streaming loader. Keep the images in private scratch storage. The classifier, intervention, bootstrap, ranking and anchor checks are shared with the streaming runner.
+
+Prepare the weights and the public spatial data as above. When using a temporary cache, make the existing Hugging Face login available to the staging command through the account's usual local configuration. The GPU evaluation can then run offline. The A100 transfer used temporary file links and ran the same `stage.combine` function directly on the two verified source shards.
+
+```bash
+python -m experiments.rope.p4_offsets.controls.stage "$scratch/inputs"
+for m in naver small reg1_gap; do
+  HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 \
+    python -m experiments.rope.p4_offsets.controls.staged --model "$m" \
+      --inputs "$scratch/inputs" --rb0 "$rb0" --output "$durable/paper"
+done
+python -m experiments.rope.p4_offsets.controls.classification "$durable/classification" \
+  --raw "$durable/paper" --rb0 "$rb0"
+```
+
+To replay the committed paired classification results on CPU, use NumPy and the following commands from the repository root. The replay verifies every paired contrast against the GPU summary, including the image bootstrap for the held-out head groups.
+
+```bash
+export PYTHONPATH="$PWD/project_code/src"
+python -m experiments.rope.p4_offsets.controls.classification \
+  results/runs/imagenet1k_val/rope_interventions/p4_offsets/classification
+```
+
 ## Shared frozen evaluator
 
 Use the same model and saved tables as the corresponding classification run. Keep the image order, normalization, readout and threshold fixed. Disable cross-arm feature caching.

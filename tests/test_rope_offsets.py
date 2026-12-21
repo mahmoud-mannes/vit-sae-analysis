@@ -348,3 +348,65 @@ def test_paired_summary_miou():
     assert ARMS == (*att.BASELINES, *att.EDITS, *att.EXTENDED)
     matrix = np.array([[10, 0, 0, 10], [10, 10, 10, 10]], dtype=np.uint16)
     np.testing.assert_allclose(miou(matrix), [100, 100 / 3])
+
+
+def test_staged_slice_order_and_provenance(tmp_path, monkeypatch):
+    import json
+
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    pytest.importorskip("datasets")
+    from experiments.rope.p4_offsets.controls import stage, staged
+
+    (tmp_path / "data").mkdir()
+    items = []
+    for i, (filename, _) in enumerate(stage.SHARDS):
+        p = tmp_path / filename
+        pq.write_table(pa.table({"id": np.arange(3572) + 3572 * i}), p)
+        items.append((filename, stage.sha(p)))
+    with pytest.raises(ValueError, match="pinned"):
+        stage.combine(tmp_path, items)
+    monkeypatch.setattr(stage, "SHARDS", tuple(items))
+    monkeypatch.setattr(staged, "SHARDS", tuple(items))
+    stage.combine(tmp_path, items)
+    info = staged.verify(tmp_path)
+    assert [s["rows"] for s in info["shards"]] == [3572, 1428]
+    np.testing.assert_array_equal(
+        pq.read_table(tmp_path / "official.parquet")["id"].to_numpy(), np.arange(5000)
+    )
+    info["shards"].reverse()
+    (tmp_path / "official.json").write_text(json.dumps(info))
+    with pytest.raises(ValueError, match="validation slice"):
+        staged.verify(tmp_path)
+    (tmp_path / items[1][0]).write_bytes(b"bad shard")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        stage.combine(tmp_path, items)
+
+
+def test_reassemble_held_out_groups(tmp_path, monkeypatch):
+    import json
+
+    from experiments.rope.p4_offsets.controls import classification as c
+
+    x = (np.arange(5000) % 3 == 0).astype(np.int8)
+    refs = {"window": x}
+    singles = {(i, h): x for i in (6, 7, 8) for h in range(6)}
+    monkeypatch.setattr(c, "read_references", lambda *_: (refs, singles))
+    fold = protocol.split_folds(5000)
+    plans = [protocol.groups(x, singles, fold, held) for held in (0, 1)]
+    selection = {"held_out_fold": fold.tolist(), "heads_by_held_out_fold": plans}
+    path = tmp_path / "selection.json"
+    path.write_text(json.dumps(selection))
+    for arm in c.ARMS:
+        np.savez(tmp_path / f"{arm}.npz", hits=x)
+    for label in c.GROUPS:
+        for arm in ("none", "both"):
+            for held in (0, 1):
+                np.savez(tmp_path / f"{label}_{arm}_{held}.npz", hits=x[fold == held])
+    np.testing.assert_array_equal(
+        c.collect(tmp_path, tmp_path, "small"), np.tile(x, (len(c.NAMES), 1))
+    )
+    plans[1]["ranked"].pop()
+    path.write_text(json.dumps(selection))
+    with pytest.raises(ValueError, match="groups changed"):
+        c.collect(tmp_path, tmp_path, "small")
