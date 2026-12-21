@@ -1,5 +1,19 @@
 # Can the model use the outer rows to track movement?
 
+**Start with the [revised test](REVISION.md).** Use the same environment, weights and data preparation below. Replace the loop over `probe placement split` with `for method in refit middle; do`, and choose a separate empty durable directory. `refit` trains only coordinate probes. `middle` keeps the functional heads frozen and reruns the matched comparison with blank side patches. The original frozen and adjacent-row pilot remains reproducible below. The two tests share images.
+
+In the combined archive, run these commands for the revised results. The original pilot lives in the separate `pilot/out` directory. Use that path instead of `out` for the original `report.py` command below.
+
+```bash
+b=project_code/src/experiments/rope/p4_offsets/border
+python "$b/revised_report.py" out revised
+python "$b/revised_figure.py" revised
+```
+
+The new `effects.csv` labels the control as middle. The raw NPZ names retain the runner's original key `inner`. See each model's `sites.json` for the exact zero-based indices. Frozen counts and per-condition counts are paired on the same images. Raw per-condition NPZ files also include validation results, selected epochs, standardization and learned linear weights.
+
+## Original pilot
+
 The primary test uses intact ViT-B with fixed signed relative offsets for conditional patch choice. See [the protocol](PROTOCOL.md), [the decisions fixed before scoring](READING.md) and [the later exploratory decomposition](DIAGNOSTIC.md). We ran the preplanned secondary comparisons after the primary test failed. The exploratory analysis cannot override it.
 
 ## Replay the paired statistics

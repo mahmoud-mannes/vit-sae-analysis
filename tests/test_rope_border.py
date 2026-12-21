@@ -171,3 +171,23 @@ def test_middle_control_is_symmetric_and_blank_for_both_placements():
     assert coords == {(13 - i, j) for i, j in coords}
     assert coords == {(i, 13 - j) for i, j in coords}
     assert groups["outer"] == [*range(14), *range(182, 196)]
+
+
+def test_revised_probe_keeps_matched_images_and_intact_reference(tmp_path):
+    import numpy as np
+    from experiments.rope.p4_offsets.border import revised_report as r
+
+    folder = tmp_path / "probe"
+    folder.mkdir()
+    (folder / "manifest.json").write_text('{"stage":"per_condition"}')
+    x = np.arange(1000)[:, None] % 11 + np.ones((1000, 3), dtype=int)
+    for arm in r.report.ARMS:
+        counts = x + (arm == "tables")
+        np.savez(folder / arm, counts=counts, frozen=x, epochs=np.ones(3))
+    rows = {(v["stage"], v["arm"], v["metric"]): v for v in r.probe_rows(tmp_path)}
+    gain = rows["refit_minus_frozen", "tables", "row"]
+    assert gain["mean"] == pytest.approx(100 / 196)
+    assert gain["se"] == pytest.approx(0, abs=1e-12)
+    np.savez(folder / "baseline", counts=x + 1, frozen=x, epochs=np.ones(3))
+    with pytest.raises(AssertionError):
+        list(r.probe_rows(tmp_path))
