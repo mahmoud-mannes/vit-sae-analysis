@@ -191,3 +191,17 @@ def test_revised_probe_keeps_matched_images_and_intact_reference(tmp_path):
     np.savez(folder / "baseline", counts=x + 1, frozen=x, epochs=np.ones(3))
     with pytest.raises(AssertionError):
         list(r.probe_rows(tmp_path))
+
+
+def test_middle_diagnostics_use_impaired_baseline(tmp_path):
+    import numpy as np
+    from experiments.rope.p4_offsets.border import revised_report as r
+
+    for stage in ("tables", "native"):
+        (tmp_path / stage).mkdir()
+        for arm, y in (("y_row", -3), ("b8_inner", -2), ("matched_inner", -1)):
+            pred = np.zeros((768, 2, 3, 2))
+            pred[:, 1, 0, 0] = y / 700
+            np.savez(tmp_path / stage / f"{arm}.npz", pred=pred)
+    rows = list(r.middle_diagnostics(tmp_path))
+    assert [v["mean"] for v in rows] == pytest.approx([1, 2, 1, 2])

@@ -65,6 +65,23 @@ def relabel(obj):
     return obj
 
 
+def middle_diagnostics(parent):
+    """Post hoc reference to the impaired run for the middle copy, outside the gate."""
+    for mode in ("tables", "native"):
+        def pooled(key):
+            with np.load(parent / mode / f"{key}.npz") as saved:
+                return report.movement(saved["pred"])
+
+        impaired = pooled("y_row")
+        effects = report.stats({
+            "middle_copy_gain": pooled("b8_inner") - impaired,
+            "matched_middle_copy_gain": pooled("matched_inner") - impaired,
+        })
+        for arm, values in effects.items():
+            yield dict(model=parent.name, stage=mode, metric="exploratory_pool",
+                       arm=arm, **values)
+
+
 def replay(raw, output, names=report.MODELS):
     for name in names:
         validate_sites(raw / name)
@@ -76,6 +93,7 @@ def replay(raw, output, names=report.MODELS):
             r["stage"] = "refit"
     for name in names:
         rows.extend(probe_rows(raw / name))
+        rows.extend(middle_diagnostics(raw / name))
         nulls = [
             r for r in rows if r["model"] == name and r["stage"] == "refit"
             and r["metric"] == "row"
