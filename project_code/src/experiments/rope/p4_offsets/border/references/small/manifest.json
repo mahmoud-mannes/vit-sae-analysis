@@ -1,0 +1,43 @@
+{
+  "code": {
+    "PAPER.md": "a0d44335a835b3d7ecd4d0403b9b9a79adf6e89fc4f3aa007eb8dcaf7cea04f7",
+    "__init__.py": "a5717406aa936319ebafd6b8a2e8b02397e7acf12e18372e94a378e8affa6377",
+    "attention.py": "2f438c2a75704d34b5d3776954457a634aefac936c53df631b88bf8a57173beb",
+    "coords.py": "c3c42a826016a0e8892abee8ded9ef8cb2b2047d50d23899176d5a2a1dfe158e",
+    "environment.py": "f85725dbaa9337875815d933e6c577b765c993003acc052c591b707782b361b0",
+    "protocol.py": "c2b3bf0226d4171a08b6af1d52143dd798e275b7ca6fc58fe04172a4f8cdef08",
+    "run.py": "e8f0a102d2944cb1dfe8d7f2c704777dcabfc09dcd41d4ca072ea5c40d4ed2a8",
+    "shuffle.py": "856898473087ca413d7b1329b3ba573453e3d7aa8aa9fe46711e8cd4aba80234",
+    "spatial.py": "ea6ab04ea696d4da7d4b28cc8c8604d9bc847abded83d69901d8be85d057ef27",
+    "ssdc.py": "e58a6c9f23a04770002b828b8ebf4983d4f11566a9ebbb923ed38542cf6b2424",
+    "w8_partA_small.json": "be01ed6297ef819a8fc219853c07fc9a81a76d2c6ffbe9da8501379fdf6acbbb"
+  },
+  "env": {
+    "cuda": "12.8",
+    "cuda_available": true,
+    "cudnn": 91002,
+    "cudnn_tf32": true,
+    "datasets": "5.1.0",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "matmul_tf32": false,
+    "numpy": "2.4.6",
+    "nvidia-cudnn-cu12": "9.10.2.21",
+    "pillow": "13.0.0",
+    "python": "3.11",
+    "requests": "2.32.5",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.1",
+    "timm": "1.0.29",
+    "torch": "2.10.0+cu128",
+    "torch_runtime": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128"
+  },
+  "inputs": [
+    "2615e6ecde9816a282b6733daac7e6cc74b2173e24cb74e6c83b4b44cf673361",
+    "399ae54c309fa71f99b6f3c121ad4507ae3103f0205923e6695b6a6bac52c6eb",
+    "1dd7ee99ea8ce47b882d10473c2ce2e35be5dd2c9e126dd6740559108993d844"
+  ],
+  "name": "small",
+  "test": "f03de7c020c1e5916dabe2bc56a276c15cd5c32c62715058a0cb9e8a2588be0d",
+  "training": "584187f4913f81d5c27a3fb9997f43ac58f6c287056a8fbbd8ee30d5075091b8"
+}
