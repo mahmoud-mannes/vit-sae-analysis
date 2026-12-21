@@ -4,8 +4,8 @@ set -euo pipefail
 umask 077
 suite="${1:-original}"
 case "$suite" in
-    original|followup|baselines|all) ;;
-    *) echo "Usage: bash run.sh [original|followup|baselines|all]" >&2; exit 2 ;;
+    original|followup|baselines|window|all) ;;
+    *) echo "Usage: bash run.sh [original|followup|baselines|window|all]" >&2; exit 2 ;;
 esac
 [[ "$(stat -c %u .)" == "$UID" && "$(stat -c %a .)" == 700 ]]
 [[ -f PROTOCOL.md && -f ADAPTIVE.md && -f wheels.lock ]]
@@ -15,7 +15,7 @@ guard
 if [[ ! -f deps/.ready ]]; then
     case "$suite" in
         all) guard 5500000000 ;;
-        baselines) guard 4500000000 ;;
+        baselines|window) guard 4500000000 ;;
         *) guard 4300000000 ;;
     esac
     python3 -m pip install --no-compile --no-deps --only-binary=:all: --require-hashes -t deps -r wheels.lock >setup.log 2>&1
@@ -29,7 +29,7 @@ assert torch.__version__.split('+')[0]=='2.7.0' and torchvision.__version__.spli
 check()
 PY
 python3 -u fetch.py >fetch.log
-if [[ "$suite" != baselines ]]; then
+if [[ "$suite" != baselines && "$suite" != window ]]; then
     python3 -u pets.py >results/pets.log
     echo 'b13c67a62051f66623e1f6d09162a4db3914d07b84d2a5530aac05d74068df47  inputs/pets.zip' | sha256sum -c -
 fi
@@ -64,10 +64,16 @@ if [[ "$suite" == followup || "$suite" == all ]]; then
     python3 validate_followup.py
     python3 followup_stats.py
 fi
-if [[ "$suite" == baselines || "$suite" == all ]]; then
+if [[ "$suite" == baselines || "$suite" == window || "$suite" == all ]]; then
     python3 -u onset_data.py >results/onset_inputs.log
     echo 'fb87a947a3af6521c80b5fb52576863cb9735664cb006a05d81c8f159d0082fb  inputs/onset_pets.zip' | sha256sum -c -
+fi
+if [[ "$suite" == baselines || "$suite" == all ]]; then
     run_stages onset onset_control onset_shuffle onset_threshold
     python3 onset_stats.py
+fi
+if [[ "$suite" == window || "$suite" == all ]]; then
+    run_stages window_run window_check
+    python3 window_stats.py
 fi
 echo "Completed routing recovery ($suite)"
