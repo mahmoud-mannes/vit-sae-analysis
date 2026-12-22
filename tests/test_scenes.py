@@ -132,3 +132,22 @@ def test_runner_record(data, tmp_path, monkeypatch, capsys):
     assert f"### Scene parsing on ADE20K ({data.size} px)" in out and "Backbone unchanged: 1 of 1" in out
     for value in (saved["results"]["own/intact"], saved["cost"]["own/from_6"]):
         assert tables.pm(value["miou"]) in out
+
+
+def test_refit_under_recovery(data, tmp_path, monkeypatch, capsys):
+    backbone = tiny("rope")
+    monkeypatch.setattr(run_scenes, "load_backbone", lambda name: backbone)
+    monkeypatch.setattr(scenes, "load", lambda root, size: data)
+    arguments = ["run_scenes", "--models", "naver", "--out", str(tmp_path), "--size", str(data.size)]
+    monkeypatch.setattr("sys.argv", [*arguments, "--refit", "from_6", "--batch-size", "4"])
+    run_scenes.main()
+    assert "PASS backbone unchanged" in capsys.readouterr().out
+    stem = "naver_refit_from_6" if data.size == 224 else f"naver_{data.size}_refit_from_6"
+    saved = json.loads((tmp_path / "scenes" / f"{stem}.json").read_text())
+    head = scenes.fit_head(backbone, data, "from_6", batch_size=4)
+    direct = scenes.predict(backbone, data, head, "from_6", batch_size=4)
+    with np.load(tmp_path / "scenes" / "outputs" / f"{stem}.npz") as arrays:
+        assert np.array_equal(arrays["from_6_refit"], direct["counts"])
+    monkeypatch.setattr("sys.argv", ["tables", str(tmp_path / "scenes")])
+    tables.main()
+    assert tables.pm(saved["results"]["from_6_refit"]["miou"]) in capsys.readouterr().out

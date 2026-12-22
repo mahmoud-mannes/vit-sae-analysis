@@ -104,6 +104,8 @@ same interventions as the Pets tasks.
 - **Score.** Mean IoU over the 150 classes and pixel accuracy, on labels squashed to 448 x 448 at every input size.
   Published linear probes use crops or sliding windows at 512 px, so ours will sit below them.
 - **Refit.** A head trained and tested without position, at 224 px only. It shows what content alone can do.
+- **Refit under recovery.** Added after the frozen 224 px results were in: `--refit from_6` trains and tests a
+  head on the recovering model. It asks whether what recovery misses is lost or only unreadable for the old head.
 - **Larger inputs.** The rules above hold here too: the 224 head carried over, next to one trained at that size.
 
 How to read it: the intact-minus-edit difference in mean IoU, with its paired error, is the main number. The

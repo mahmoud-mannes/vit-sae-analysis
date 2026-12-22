@@ -117,6 +117,9 @@ def refits(found, condition="from_6"):
     rows = []
     for r in found:
         scores = r["results"][f"{condition}_refit"]
+        if "class_iou" in r:  # ADE20K has no coordinate tasks
+            rows.append([NAMES[r["model"]], pm(scores["miou"]), "", ""])
+            continue
         rows.append([NAMES[r["model"]], pm(scores["segmentation"]["miou"]),
                      *(pm(scores["placement"][f"tracking_pooled_{axis}"]) for axis in "yx")])
     return table(["Model", "mIoU", "Tracking, rows", "Tracking, columns"], rows)
