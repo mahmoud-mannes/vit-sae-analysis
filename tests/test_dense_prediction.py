@@ -329,6 +329,15 @@ def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, c
 
 
 
+@pytest.mark.parametrize("name", backbones.MODELS)
+def test_the_shipped_heads_are_the_recorded_ones(name):
+    import json
+
+    heads = suite.load_heads(name)
+    record = json.loads((suite.HEADS.parent / f"{name}.json").read_text())
+    assert heads.digest() == record["heads"] and all(passed for passed, _ in record["gates"].values())
+
+
 def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
     import json
 

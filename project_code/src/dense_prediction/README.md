@@ -75,4 +75,5 @@ export DENSE_DATA=/some/scratch/pets      # arrays, about 1.4 GB, plus the 810 M
 python -m dense_prediction.run_baselines --out OUT
 ```
 
-The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`.
+The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`, next to the
+[results](../../../results/runs/oxford_pets/dense_prediction/README.md).
