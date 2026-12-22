@@ -459,6 +459,35 @@ def test_runner_at_448_scores_its_own_and_the_224_heads(fitted, larger, tmp_path
         assert arrays["heads_224/off/placement/prediction"].shape == (13, 4, 2, 2)
 
 
+def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_baselines, tables
+
+    families = {"dino": "ape", "naver": "rope", "rope_ape": "hybrid"}
+    monkeypatch.setattr(run_baselines, "load_backbone", lambda name: tiny(families[name]))
+    saved = {name: run_baselines.run(name, data, tmp_path, batch_size=8) for name in families}
+    seeds = {str(s): [0.1 * s] * 12 for s in (1, 3)}
+    curves = {condition: {"batch": seeds, "image": seeds} for condition in ("intact", "off")}
+    (tmp_path / "ssdc").mkdir()
+    (tmp_path / "ssdc" / "dino.json").write_text(
+        json.dumps({"model": "dino", "curves": curves, "gap_to_published": {"a": 2e-6}})
+    )
+    monkeypatch.setattr("sys.argv", ["tables", str(tmp_path), str(tmp_path / "ssdc")])
+    tables.main()
+    out = capsys.readouterr().out
+    assert out.index("RoPE-B (naver)") < out.index("APE-B (DINO)")
+    for name, record in saved.items():
+        assert f"{record['results']['intact']['segmentation']['miou'][0]:.2f}" in out
+        assert tables.pm(record["results"]["intact"]["placement"]["tracking_pooled_y"]) in out
+    assert "0.200 (0.100 to 0.300)" in out and "largest gap 2.0e-06" in out
+    blocks = [block.splitlines() for block in out.split("\n\n") if block.startswith("| ")]
+    assert [len(block) for block in blocks] == [5, 5, 6, 5, 3]  # header, rule and one row per model or condition
+    turns = saved["rope_ape"]["results"]["rope_off"]["placement"]
+    assert blocks[2][4].startswith("| Rotations off | ") and tables.pm(turns["tracking_pooled_x"]) in blocks[2][4]
+    assert all(len({line.count("|") for line in block}) == 1 for block in blocks)
+
+
 @pytest.mark.parametrize("size", [224, 320])
 @pytest.mark.parametrize("family", ["rope", "transformers"])
 def test_ssdc_rules_use_the_published_shuffles(family, size):
