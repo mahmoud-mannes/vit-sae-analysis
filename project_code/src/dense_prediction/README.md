@@ -28,7 +28,7 @@ error if an edit leaves a hook, a patched forward or a changed weight behind.
 | Task | Head reads | Question | Main numbers |
 |---|---|---|---|
 | `segmentation` | each patch token | pet or background, per pixel | `miou` |
-| `box_centre` | pooled patches, or the first prefix token | where is the centre of the pet, in y and x | `error`, `gain` over a constant guess |
+| `box_centre` | pooled patches, or the first prefix token | where is the centre of the pet, in y and x | `error`, `gain` over always guessing the training median |
 | `placement` | same | the same pet at four places on a plain canvas: how far, and which way, did it move | `tracking`, `direction`, `side` |
 
 A per-patch head knows each token's slot, so segmentation mostly tests content. The other two heads see one

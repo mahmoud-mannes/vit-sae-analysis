@@ -283,6 +283,18 @@ def test_several_heads_share_one_pass(fitted, larger, family):
             assert all(np.array_equal(output[t][k], alone[t][k]) for t in alone for k in alone[t])
 
 
+def test_box_centre_gain_is_over_the_training_median(fitted, data):
+    backbone, heads = fitted["rope"]
+    output = suite.predict(backbone, data, heads, ("box_centre",), batch_size=8)["box_centre"]
+    boxes = data.centres[data.rows("train", valid_only=True)]
+    guess = np.median(boxes, 0)
+    assert np.array_equal(output["guess"], guess)
+    assert (np.abs(boxes - guess).mean(0) <= np.abs(boxes - boxes.mean(0)).mean(0)).all()
+    always = {**output, "prediction": np.broadcast_to(guess, output["prediction"].shape)}
+    values = suite.summarise("box_centre", always, heads)
+    assert all(value == 0 for key, (value, _) in values.items() if key.startswith("gain"))
+
+
 def test_metrics_on_known_answers(fitted):
     heads = fitted["rope"][1]
     target = np.tile((pets.LAYOUTS[224].test_placements() + 4) / 14, (5, 1, 1))

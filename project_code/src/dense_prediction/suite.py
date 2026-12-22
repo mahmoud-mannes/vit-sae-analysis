@@ -44,7 +44,7 @@ class Heads:
     segmentation_b: np.ndarray  # []
     box_centre_w: np.ndarray  # [readout, D, axis]
     box_centre_b: np.ndarray  # [readout, axis]
-    box_centre_constant: np.ndarray  # [axis] mean training target, the guess to beat
+    box_centre_constant: np.ndarray  # [axis] mean training target
     box_centre_penalty: np.ndarray  # [readout]
     placement_w: np.ndarray
     placement_b: np.ndarray
@@ -274,12 +274,14 @@ def predict(backbone, data, heads, tasks=TASKS, intervention=None, limit=None, b
                 if "box_centre" in tasks:
                     guesses.append(coordinates("box_centre", _pool(backbone, tokens)))
             ok = data.valid[rows]
+            # The best constant guess under absolute error is the median, not the mean.
+            guess = np.median(data.centres[data.rows("train", valid_only=True)], 0)
             for h, out in enumerate(outs):
                 if "segmentation" in tasks:
                     out["segmentation"] = {"rows": rows, "confusion": np.concatenate([c[h] for c in counts])}
                 if "box_centre" in tasks:
                     out["box_centre"] = {"rows": rows[ok], "prediction": np.concatenate([g[h] for g in guesses])[ok],
-                                         "target": data.centres[rows][ok]}
+                                         "target": data.centres[rows][ok], "guess": guess}
         if "placement" in tasks:
             rows = data.rows("test", limit or N_PLACEMENT_TEST, valid_only=True)
             guesses, targets, layout = [], [], data.layout
@@ -305,7 +307,7 @@ def per_image(task, output, heads):
     """One value per test image for each metric, in percent.
 
     error      absolute error, as a share of the image side
-    gain       box_centre: how much closer than always guessing the mean training position
+    gain       box_centre: how much closer than always guessing the median training position
     tracking   placement: predicted move over true move, along the axis that moved
     leak       placement: predicted move along the other axis
     direction  placement: the predicted move points the right way (no move counts as 50)
@@ -315,14 +317,13 @@ def per_image(task, output, heads):
     if task == "segmentation":
         return values
     error = output["prediction"] - output["target"][..., None, :]
-    guess = heads.box_centre_constant if task == "box_centre" else heads.placement_constant
     for r, readout in enumerate(READOUTS):
         for a, axis in enumerate(AXES):
             key = f"{readout}_{axis}"
             if task == "box_centre":
                 values[f"error_{key}"] = 100 * np.abs(error[:, r, a])
                 values[f"gain_{key}"] = 100 * (
-                    np.abs(output["target"][:, a] - guess[a]) - np.abs(error[:, r, a])
+                    np.abs(output["target"][:, a] - output["guess"][a]) - np.abs(error[:, r, a])
                 )
                 continue
             low, high = PAIRS[axis]
