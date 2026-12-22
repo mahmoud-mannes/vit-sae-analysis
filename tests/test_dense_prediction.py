@@ -328,6 +328,33 @@ def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, c
         assert arrays["off/placement/prediction"].shape == (13, 4, 2, 2)
 
 
+
+def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_baselines, tables
+
+    monkeypatch.setattr(run_baselines, "load_backbone", lambda name: tiny({"naver": "rope", "dino": "ape"}[name]))
+    saved = {name: run_baselines.run(name, data, tmp_path, batch_size=8) for name in ("dino", "naver")}
+    seeds = {str(s): [0.1 * s] * 12 for s in (1, 3)}
+    curves = {condition: {"batch": seeds, "image": seeds} for condition in ("intact", "off")}
+    (tmp_path / "ssdc").mkdir()
+    (tmp_path / "ssdc" / "dino.json").write_text(
+        json.dumps({"model": "dino", "curves": curves, "gap_to_published": {"a": 2e-6}})
+    )
+    monkeypatch.setattr("sys.argv", ["tables", str(tmp_path), str(tmp_path / "ssdc")])
+    tables.main()
+    out = capsys.readouterr().out
+    assert out.index("RoPE-B (naver)") < out.index("APE-B (DINO)")
+    for name, record in saved.items():
+        assert f"{record['results']['intact']['segmentation']['miou'][0]:.2f}" in out
+        assert tables.pm(record["results"]["intact"]["placement"]["tracking_pooled_y"]) in out
+    assert "0.200 (0.100 to 0.300)" in out and "largest gap 2.0e-06" in out
+    blocks = [block.splitlines() for block in out.split("\n\n") if block.startswith("| ")]
+    assert [len(block) for block in blocks] == [4, 4, 4, 3]  # header, rule and one row per model
+    assert all(len({line.count("|") for line in block}) == 1 for block in blocks)
+
+
 @pytest.mark.parametrize("family", ["rope", "transformers"])
 def test_ssdc_rules_use_the_published_shuffles(family):
     """The per-batch curve equals evaluate_ssdc's, and the per-image one uses per_image=True."""
