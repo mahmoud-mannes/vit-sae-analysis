@@ -53,3 +53,50 @@ def test_prefix_update_changes_only_cls_and_restores_original():
         reference = block(r.crossed(donor, z, "patches"), rope=rope)
         torch.testing.assert_close(result[:, :1], reference[:, :1])
         torch.testing.assert_close(block(z, rope=rope), original)
+
+
+def test_movement_is_signed_and_paired():
+    from experiments.rope.p4_offsets.border import replica_report as replay
+
+    pred = np.zeros((768, 2, 4, 2))
+    pred[:, 1, 0, 0] = 2 / 14
+    np.testing.assert_allclose(replay.delta(pred, 0), 100)
+    np.testing.assert_allclose(replay.delta(pred[:, ::-1], 0), -100)
+    x = dict(tables=np.array([1., -1, 1, 1]), row=np.array([-1., -1, 1, -1]),
+             col=np.array([1., 1, 1, 0]))
+    assert replay.signs(x) == dict(n=4, initially_positive=3, reversed_row=2,
+                                   reversed_col=0, reversed_row_only=1)
+
+
+def test_control_and_wrong_axis_differences():
+    from experiments.rope.p4_offsets.border import replica_report as replay
+
+    x = {"native": 30, "global": 10, "middle_row_inner": 26,
+         "middle_row_outer": 24, "middle_col_inner": 28, "middle_col_outer": 27}
+    for kind in ("copy", "matched"):
+        for arm, score in (("outer", 9), ("inner", 6), ("opposite", 3)):
+            x[f"middle_{kind}_{arm}"] = score
+    effects = replay.control_contrasts(x, "middle")
+    assert effects["extra_cost"] == 2
+    assert effects["specificity"] == 1
+    assert effects["over_control"] == 3
+    assert effects["over_opposite"] == 6
+    assert effects["copy_gain"] == -1
+
+
+def test_split_duplicate_protection():
+    from experiments.rope.p4_offsets.border import replica_report as replay
+
+    seq = iter(range(4032))
+    parts = {k: [next(seq) for _ in range(192 if k == "dev" else 768)]
+             for k in ("test", "train", "dev", "pilot", "original")}
+    hashes = {k: k for k in range(4032)}
+    info = dict(parts=parts, decoded_sha256=hashes)
+    replay.audit_split(info)
+    hashes[4031] = hashes[0]
+    with pytest.raises(ValueError):
+        replay.audit_split(info)
+    hashes[4031] = 4031
+    parts["test"][0] = parts["pilot"][0]
+    with pytest.raises(ValueError):
+        replay.audit_split(info)
