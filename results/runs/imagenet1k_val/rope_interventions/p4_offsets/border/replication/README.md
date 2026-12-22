@@ -61,7 +61,22 @@ We crossed the residual states immediately after block 8 of the fixed-table and 
 | Flipped patches, clean CLS | −12.13 | 1.77 |
 | Clean patches from opposite placement, flipped CLS | −18.28 | −3.22 |
 
-The pooled signal followed the patch donor. For CLS, restoring its own state helped more than restoring all patch states, by 2.15 points. This suggests some of the CLS signal was already present by block 8.
+The pooled signal followed the patch donor. On the CLS readout, restoring patches improved tracking by 1.85 points. Restoring CLS improved it by 4.00 points. The difference was **2.15 ± 0.12 paired SE**. This suggests some of the CLS signal was already present by block 8.
+
+To check the swaps directly, run this from the directory containing [paired_y.npz](paired_y.npz). Each array contains the two normalized y predictions for each of 768 sources, ordered by placement and then by readout (pooled, CLS).
+
+```python
+import numpy as np
+
+with np.load("paired_y.npz", allow_pickle=False) as data:
+    movement = {k: 700 * (v[:, 1].astype(float) - v[:, 0]) for k, v in data.items()}
+for k, v in movement.items():
+    print(k, v.mean(0))
+diff = movement["cross_prefix"][:, 1] - movement["cross_patches"][:, 1]
+print("CLS advantage and paired SE", diff.mean(), diff.std(ddof=1) / np.sqrt(len(diff)))
+positive = movement["tables"][:, 0] > 0
+print(positive.sum(), *(sum(movement[k][positive, 0] < 0) for k in ("row", "col")))
+```
 
 Separately, we kept the flipped patch trajectory fixed and supplied clean patch keys or values only to the CLS query in blocks 9 and 10. Same-placement keys alone changed the CLS score by −0.46 points, values alone by +2.99 and both by +1.98. The joint substitution beat the opposite placement by 2.98 ± 0.16 points. Opposite-placement keys or values in isolation produced extreme scores (+19.31 and −82.24). Mixing keys and values from different placements can disrupt their correspondence. A values-only explanation would overstate these data. These swaps measure location readout, and do not determine what CLS uses for ImageNet classification.
 
