@@ -14,8 +14,11 @@ MODELS = {
     "reg1_gap": "vit_base_patch16_rope_reg1_gap_256.sbb_in1k",
 }
 BLOCKS = (6, 7, 8)
+LATE = tuple(range(6, 12))
+ALL = tuple(range(12))
 BASELINES = ("baseline", "floor", "window")
-EDITS = ("none", "row", "col", "both", "scrambled")
+EDITS = ("none", "row", "col", "both", "scrambled", "flipped", "symmetric")
+EXTENDED = ("late_none", "late_both", "intact_both")
 SIDE = 14
 
 
@@ -82,11 +85,15 @@ def _rotate(t, r):
 
 def lookup(table, arm):
     """table[axis, head, query minus key + 13]. No changes to the token grid."""
-    if arm not in EDITS[1:] or table.shape[::2] != (2, 27):
+    if arm not in EDITS[1:] or table.ndim != 3 or table.shape[::2] != (2, 27):
         raise ValueError("Expected row and column tables of 27 signed offsets")
     pos = torch.arange(SIDE**2, device=table.device)
     idx = torch.stack([pos // SIDE, pos % SIDE])
     delta = idx[:, :, None] - idx[:, None, :]
+    if arm == "flipped":
+        table = table.flip(-1)
+    elif arm == "symmetric":
+        table = (table + table.flip(-1)) * 0.5
     if arm == "scrambled":
         # Same deterministic permutation in every head. Preserve sign and zero.
         rng = torch.Generator().manual_seed(41963)
@@ -102,6 +109,9 @@ def signed_tables(q, k, rope):
     """Mean queries/keys [H,1,D]. Verify additive separability on the actual phases."""
     if rope.shape != (196, 128):
         raise ValueError("Expected the 14 by 14 RoPE table")
+    # Subtract nearly equal dot products in double precision, especially at
+    # zero displacement. Model forwards and the released tables stay FP32.
+    q, k, rope = q.double(), k.double(), rope.double()
     q = q * (q.shape[-1] ** -0.5)
     prior = apply_rot_embed_cat(q, rope) @ apply_rot_embed_cat(k, rope).transpose(
         -2, -1
@@ -114,11 +124,11 @@ def signed_tables(q, k, rope):
         )
     table = torch.stack(axes)
     torch.testing.assert_close(lookup(table, "both"), prior, atol=1e-5, rtol=1e-5)
-    return table
+    return table.float()
 
 
 @torch.no_grad()
-def fit_tables(model, name, batches, *, expected=512):
+def fit_tables(model, name, batches, *, expected=512, blocks=BLOCKS, intact=False):
     """Fit only from training batches during ordinary recovery. Inputs already preprocessed."""
     sums = {}
     phases = {}
@@ -131,8 +141,11 @@ def fit_tables(model, name, batches, *, expected=512):
         if i not in phases:
             phases[i] = kwargs["rope"].detach().clone()
 
-    with intervention(model, name, "window"), ExitStack() as stack:
-        for i in BLOCKS:
+    with (
+        intervention(model, name, "baseline" if intact else "window"),
+        ExitStack() as stack,
+    ):
+        for i in blocks:
             stack.enter_context(
                 model.blocks[i].attn.register_forward_pre_hook(
                     partial(collect, i), with_kwargs=True
@@ -147,7 +160,7 @@ def fit_tables(model, name, batches, *, expected=512):
         i: signed_tables(
             *(sums[i][:, :, None, :] / (count * 196)).float(), phases[i]
         ).cpu()
-        for i in BLOCKS
+        for i in blocks
     }
 
 
@@ -186,23 +199,30 @@ def _forward(
 def intervention(model, name, arm, tables=None, selected=None):
     """Full forward context. Unselected heads and blocks 9–11 keep native attention."""
     _check(model, name)
-    if arm not in (*BASELINES, *EDITS) or (selected is not None and arm in BASELINES):
+    if arm not in (*BASELINES, *EDITS, *EXTENDED) or (
+        selected is not None and arm not in EDITS
+    ):
         raise ValueError("Unknown condition or a head subset on an unedited baseline")
+    blocks = (
+        ALL if arm == "intact_both" else LATE if arm.startswith("late_") else BLOCKS
+    )
+    stop = {"baseline": 0, "floor": 12, "intact_both": 0}.get(arm, 6)
+    if arm in EXTENDED:
+        arm = arm.split("_", 1)[1]
     n = model.blocks[6].attn.num_heads
-    eligible = {(i, h) for i in BLOCKS for h in range(n)}
+    eligible = {(i, h) for i in blocks for h in range(n)}
     chosen = eligible if selected is None else set(map(tuple, selected))
     if not chosen or not chosen <= eligible:
         raise ValueError("Choose heads only in 6–8")
     with ExitStack() as stack:
         stack.enter_context(patch.object(model, "_p4_active", True, create=True))
         stack.enter_context(model.register_forward_pre_hook(_inputs))
-        stop = {"baseline": 0, "floor": 12}.get(arm, 6)
         for block in model.blocks[:stop]:
             stack.enter_context(
                 block.register_forward_pre_hook(_disable, with_kwargs=True)
             )
         if arm in EDITS:
-            for i in BLOCKS:
+            for i in blocks:
                 heads = sorted(h for b, h in chosen if b == i)
                 if not heads:
                     continue
@@ -211,6 +231,7 @@ def intervention(model, name, arm, tables=None, selected=None):
                 if arm != "none":
                     if (
                         tables is None
+                        or i not in tables
                         or tables[i].shape != (2, n, 27)
                         or not torch.isfinite(tables[i]).all()
                     ):

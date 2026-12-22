@@ -1,0 +1,20 @@
+{
+  "baseline": {
+    "mismatches": 0,
+    "ssdc_delta": 2.0294142372145885e-07,
+    "top1_delta_pp": 0.0,
+    "within_2e_6": true
+  },
+  "floor": {
+    "mismatches": 0,
+    "ssdc_delta": -3.985994302471707e-07,
+    "top1_delta_pp": 0.0,
+    "within_2e_6": true
+  },
+  "window": {
+    "mismatches": 0,
+    "ssdc_delta": 3.5844916168592533e-07,
+    "top1_delta_pp": 0.0,
+    "within_2e_6": true
+  }
+}

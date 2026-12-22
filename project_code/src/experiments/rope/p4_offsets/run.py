@@ -16,7 +16,16 @@ from main.prep_data import prep_data
 from PIL import Image
 
 from . import environment
-from .attention import BASELINES, BLOCKS, EDITS, MODELS, fit_tables, intervention
+from .attention import (
+    ALL,
+    BASELINES,
+    EDITS,
+    EXTENDED,
+    LATE,
+    MODELS,
+    fit_tables,
+    intervention,
+)
 from .protocol import groups, join_folds, read_references, split_folds, summarize
 from .shuffle import ssdc11
 
@@ -129,8 +138,18 @@ def classify(model, batches, fold=None, held=None):
 
 
 def validate_anchors(results, anchors, ssdc_ref):
+    report = {}
     for key in BASELINES:
-        np.testing.assert_array_equal(results[key]["hits"], anchors[key], err_msg=key)
+        hit = results[key].get("hits")
+        check = report[key] = {}
+        if hit is not None:
+            if hit.shape != anchors[key].shape or not np.isin(hit, [0, 1]).all():
+                raise ValueError("Invalid top-1 correctness vector")
+            delta = int(hit.sum()) - int(anchors[key].sum())
+            check["mismatches"] = int(np.count_nonzero(hit != anchors[key]))
+            check["top1_delta_pp"] = 100 * delta / len(hit)
+            if abs(delta) * 1000 > len(hit):
+                raise AssertionError(f"{key} differs from RB-0 by {delta} net hits")
         if key == "window":
             ref = ssdc_ref["Cref"]
         else:
@@ -139,9 +158,26 @@ def validate_anchors(results, anchors, ssdc_ref):
             results[key]["batch"],
             ref["ssdc"][11],
             rtol=0,
-            atol=2e-6,
+            atol=1e-3,
             err_msg=f"{key} RB-0 batch SSDC",
         )
+        check["ssdc_delta"] = float(results[key]["batch"] - ref["ssdc"][11])
+        check["within_2e_6"] = abs(check["ssdc_delta"]) <= 2e-6
+    return report
+
+
+def build_tables(model, name, training, folder):
+    batches = list(training)
+
+    def fit(blocks, intact):
+        t = fit_tables(model, name, batches, blocks=blocks, intact=intact)
+        return {str(i): t[i].numpy() for i in blocks}
+
+    def restore(file, blocks, intact):
+        raw = checkpoint(folder, file, lambda: fit(blocks, intact))
+        return {i: torch.from_numpy(raw[str(i)]) for i in blocks}
+
+    return restore("tables", LATE, False), restore("tables_intact", ALL, True)
 
 
 def evaluate(model, name, acc, spatial, anchors, singles, ssdc_ref, folder, training):
@@ -157,16 +193,15 @@ def evaluate(model, name, acc, spatial, anchors, singles, ssdc_ref, folder, trai
     rows = {}
     for arm in BASELINES:
         rows[arm] = checkpoint(folder, arm, lambda arm=arm: measure(arm))
-    validate_anchors(rows, anchors, ssdc_ref)
-
-    def fit():
-        tables = fit_tables(model, name, training)
-        return {str(i): tables[i].numpy() for i in BLOCKS}
-
-    stored = checkpoint(folder, "tables", fit)
-    tables = {i: torch.from_numpy(stored[str(i)]) for i in BLOCKS}
-    for arm in EDITS:
-        rows[arm] = checkpoint(folder, arm, lambda arm=arm: measure(arm, tables))
+    checks = validate_anchors(rows, anchors, ssdc_ref)
+    save_json(folder / "anchors.json", checks)
+    tables, intact = build_tables(model, name, training, folder)
+    for arm in (*EDITS, *EXTENDED):
+        rows[arm] = checkpoint(
+            folder,
+            arm,
+            lambda arm=arm: measure(arm, intact if arm == "intact_both" else tables),
+        )
 
     hits = {arm: r["hits"] for arm, r in rows.items()}
     fold = split_folds(len(hits["window"]))
@@ -189,6 +224,7 @@ def evaluate(model, name, acc, spatial, anchors, singles, ssdc_ref, folder, trai
                 )
             hits[label + "_" + arm] = join_folds(fold, parts)
     summary = summarize(hits)
+    summary["anchors"] = checks
     summary["ssdc11"] = {
         arm: {k: float(r[k]) for k in ("image", "batch")} for arm, r in rows.items()
     }

@@ -1,0 +1,64 @@
+{
+  "ILSVRC/imagenet-1k": "80627b6d9a61acf1a0d8737a900f32c51f54962d7b6c25f3906f7f276eb5dc7d",
+  "benjamin-paine/imagenet-1k-256x256": "f03de7c020c1e5916dabe2bc56a276c15cd5c32c62715058a0cb9e8a2588be0d",
+  "environment": {
+    "cuda": "12.8",
+    "cuda_available": true,
+    "cudnn": 91002,
+    "cudnn_tf32": true,
+    "datasets": "5.1.0",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "matmul_tf32": false,
+    "numpy": "2.4.6",
+    "nvidia-cudnn-cu12": "9.10.2.21",
+    "pillow": "13.0.0",
+    "python": "3.11",
+    "requests": "2.32.5",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.1",
+    "timm": "1.0.29",
+    "torch": "2.10.0+cu128",
+    "torch_runtime": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128"
+  },
+  "frame": "2615e6ecde9816a282b6733daac7e6cc74b2173e24cb74e6c83b4b44cf673361",
+  "model": "naver",
+  "source_and_refs": {
+    "PAPER.md": "a0d44335a835b3d7ecd4d0403b9b9a79adf6e89fc4f3aa007eb8dcaf7cea04f7",
+    "__init__.py": "a5717406aa936319ebafd6b8a2e8b02397e7acf12e18372e94a378e8affa6377",
+    "attention.py": "2f438c2a75704d34b5d3776954457a634aefac936c53df631b88bf8a57173beb",
+    "environment.py": "f85725dbaa9337875815d933e6c577b765c993003acc052c591b707782b361b0",
+    "prep_data.py": "1ad98c0d265b6806ea6df6bc23cc22774f9910964f372dd177e3ce7d273e85f9",
+    "protocol.py": "c2b3bf0226d4171a08b6af1d52143dd798e275b7ca6fc58fe04172a4f8cdef08",
+    "requirements.txt": "79aad3fefbe99fa0c4271dc54826b0d8b8c60032f5738503b852944c54567bd0",
+    "run.py": "e8f0a102d2944cb1dfe8d7f2c704777dcabfc09dcd41d4ca072ea5c40d4ed2a8",
+    "shuffle.py": "856898473087ca413d7b1329b3ba573453e3d7aa8aa9fe46711e8cd4aba80234",
+    "spatial.py": "ea6ab04ea696d4da7d4b28cc8c8604d9bc847abded83d69901d8be85d057ef27",
+    "ssdc.py": "e58a6c9f23a04770002b828b8ebf4983d4f11566a9ebbb923ed38542cf6b2424",
+    "stage.py": "70abd3a41bd5304638dba0f2750f5a11882d3b3efb8d65e2b4def7068edb81b4",
+    "staged.py": "9a8321932b318560ef6de6b77b8c6e4581a9ad6fde99ad0c75589fbf3b50f421",
+    "w8_partA_naver.json": "f50b694d24279ce63b8dac8da1906b7e60ab6522ce8de4c992b1c87ceed10914",
+    "w8_perimage_naver.npz": "5fe4a53ecbf99bc583c56ef6ec9f774c5bd6027e1734dce16fe0c230c36358c6"
+  },
+  "validation": {
+    "revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+    "sha256": "dfd8db531ae09079ad94331a49b75013ddd5c5cbf41c3d9aa82b337af8d6f6be",
+    "shards": [
+      {
+        "available": 3572,
+        "file": "data/validation-00000-of-00014.parquet",
+        "rows": 3572,
+        "sha256": "5c5ebbf7dacc851d646cf343bf12412adfb79992ae4b4f245a6ed7bd935b7e96"
+      },
+      {
+        "available": 3572,
+        "file": "data/validation-00001-of-00014.parquet",
+        "rows": 1428,
+        "sha256": "eb6ded350ef050296dec56969998b4d2d51075439afd18a661ed5bc77fc46110"
+      }
+    ],
+    "source": "ILSVRC/imagenet-1k",
+    "split": "validation"
+  },
+  "weights": "34d8c0b43e43c878e3c89cd6a69cf51a70da5e5b06625597874adde97b4770fe"
+}
