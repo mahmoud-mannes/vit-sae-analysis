@@ -57,6 +57,18 @@ def placement(found, readout="pooled"):
                   "Recovery, rows", "Recovery, columns"], rows)
 
 
+def hybrid(found):
+    """The RoPE+APE model with each position code switched off on its own."""
+    rows = []
+    for r in (r for r in found if "rope_off" in r["results"]):
+        for condition, name in (("intact", "Intact"), ("ape_off", "Learned embedding off"),
+                                ("rope_off", "Rotations off"), ("off", "Both off")):
+            scores = r["results"][condition]
+            rows.append([name, f"{scores['segmentation']['miou'][0]:.2f}",
+                         *(pm(scores["placement"][f"tracking_pooled_{axis}"]) for axis in "yx")])
+    return table([NAMES["rope_ape"], "mIoU", "Tracking, rows", "Tracking, columns"], rows)
+
+
 def box_centre(found, readout="pooled"):
     rows = []
     for r in found:
@@ -90,6 +102,7 @@ def shuffles(found):
 def main():
     found = records(sys.argv[1])
     for title, text in (("Segmentation", segmentation(found)), ("Placement, tracking in %", placement(found)),
+                        ("One position code at a time", hybrid(found)),
                         ("Box centre, in % of the image side", box_centre(found))):
         print(f"\n### {title}\n\n{text}")
     failed = [f"{r['model']}: {gate} ({detail})" for r in found for gate, (ok, detail) in r["gates"].items() if not ok]
