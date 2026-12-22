@@ -1,0 +1,113 @@
+{
+  "naver": {
+    "env": {
+      "cuda": "12.8",
+      "cuda_available": true,
+      "cudnn": 91002,
+      "cudnn_tf32": true,
+      "datasets": "5.1.0",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "matmul_tf32": false,
+      "numpy": "2.4.6",
+      "nvidia-cudnn-cu12": "9.10.2.21",
+      "pillow": "13.0.0",
+      "python": "3.11",
+      "requests": "2.32.5",
+      "safetensors": "0.8.0",
+      "scipy": "1.17.1",
+      "timm": "1.0.29",
+      "torch": "2.10.0+cu128",
+      "torch_runtime": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128"
+    },
+    "files": {
+      "NATIVE_CLS.md": "d684f9a135b46a92b214b9c3d8bfe98c85fd1bb75c1a75f967fdd27a4c9ee97c",
+      "attention.py": "2f438c2a75704d34b5d3776954457a634aefac936c53df631b88bf8a57173beb",
+      "backbones.py": "269a364d2c6856be67cd93817659f719af52464ee309d2aa0c585e03179f8e08",
+      "core.py": "f62387fe120214ac788223d280a26387cc22f1d03e22a6d93d03ce6577487cf7",
+      "native_axes.py": "7c8e71091ae5a95ae8839971943fda201e9e2e89bd4d61442eeaac53104e11a4",
+      "naver.json": "943b82339fe3801fcf9b2a112b14eec70db05e569a0a1fcac4e40af3f585192c",
+      "pets.json": "6efe27743306f706599c07ab58c2359f75a09d715fe6902d0f3d12643edb1596",
+      "pets.py": "36e30a235c92e75135020ec63554c3295439781afb9b7a803d02fa452748866c",
+      "suite.py": "9d16721b9aa64d954fec2955eb024c95ea6a1c93ce6b276dc9baef7fe96e0975",
+      "tables_intact.npz": "79992f56bc773456436c9d615efaaa8eef5daad70b0736e94976bbfbda2342d5"
+    },
+    "heads": "54794d4ebb681816",
+    "name": "naver",
+    "weights": "dceceb74a1201af5006126c87020717d784a9f554b320c12f886402dc43173bc"
+  },
+  "small": {
+    "env": {
+      "cuda": "12.8",
+      "cuda_available": true,
+      "cudnn": 91002,
+      "cudnn_tf32": true,
+      "datasets": "5.1.0",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "matmul_tf32": false,
+      "numpy": "2.4.6",
+      "nvidia-cudnn-cu12": "9.10.2.21",
+      "pillow": "13.0.0",
+      "python": "3.11",
+      "requests": "2.32.5",
+      "safetensors": "0.8.0",
+      "scipy": "1.17.1",
+      "timm": "1.0.29",
+      "torch": "2.10.0+cu128",
+      "torch_runtime": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128"
+    },
+    "files": {
+      "NATIVE_CLS.md": "d684f9a135b46a92b214b9c3d8bfe98c85fd1bb75c1a75f967fdd27a4c9ee97c",
+      "attention.py": "2f438c2a75704d34b5d3776954457a634aefac936c53df631b88bf8a57173beb",
+      "backbones.py": "269a364d2c6856be67cd93817659f719af52464ee309d2aa0c585e03179f8e08",
+      "core.py": "f62387fe120214ac788223d280a26387cc22f1d03e22a6d93d03ce6577487cf7",
+      "native_axes.py": "7c8e71091ae5a95ae8839971943fda201e9e2e89bd4d61442eeaac53104e11a4",
+      "pets.json": "6efe27743306f706599c07ab58c2359f75a09d715fe6902d0f3d12643edb1596",
+      "pets.py": "36e30a235c92e75135020ec63554c3295439781afb9b7a803d02fa452748866c",
+      "small.json": "992d8ca7e3815e7ac132e3197c5e42f16c73344ac0a98aa1e2119596f1034429",
+      "suite.py": "9d16721b9aa64d954fec2955eb024c95ea6a1c93ce6b276dc9baef7fe96e0975",
+      "tables_intact.npz": "5300f8cb45c129f248b4685e92ae7e226b51cf9db024cb05f6023458794d495b"
+    },
+    "heads": "1f8535574e727b14",
+    "name": "small",
+    "weights": "1dd7ee99ea8ce47b882d10473c2ce2e35be5dd2c9e126dd6740559108993d844"
+  },
+  "reg1_gap": {
+    "env": {
+      "cuda": "12.8",
+      "cuda_available": true,
+      "cudnn": 91002,
+      "cudnn_tf32": true,
+      "datasets": "5.1.0",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "matmul_tf32": false,
+      "numpy": "2.4.6",
+      "nvidia-cudnn-cu12": "9.10.2.21",
+      "pillow": "13.0.0",
+      "python": "3.11",
+      "requests": "2.32.5",
+      "safetensors": "0.8.0",
+      "scipy": "1.17.1",
+      "timm": "1.0.29",
+      "torch": "2.10.0+cu128",
+      "torch_runtime": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128"
+    },
+    "files": {
+      "NATIVE_CLS.md": "d684f9a135b46a92b214b9c3d8bfe98c85fd1bb75c1a75f967fdd27a4c9ee97c",
+      "attention.py": "2f438c2a75704d34b5d3776954457a634aefac936c53df631b88bf8a57173beb",
+      "backbones.py": "269a364d2c6856be67cd93817659f719af52464ee309d2aa0c585e03179f8e08",
+      "core.py": "f62387fe120214ac788223d280a26387cc22f1d03e22a6d93d03ce6577487cf7",
+      "native_axes.py": "7c8e71091ae5a95ae8839971943fda201e9e2e89bd4d61442eeaac53104e11a4",
+      "pets.json": "6efe27743306f706599c07ab58c2359f75a09d715fe6902d0f3d12643edb1596",
+      "pets.py": "36e30a235c92e75135020ec63554c3295439781afb9b7a803d02fa452748866c",
+      "reg1_gap.json": "a727bfaf043378e4e356ea4887f967dd9b17fcbe529089fe24355bc641b0eb40",
+      "suite.py": "9d16721b9aa64d954fec2955eb024c95ea6a1c93ce6b276dc9baef7fe96e0975",
+      "tables_intact.npz": "98370520aecab6378a152532bcc2008e0c22df60dfef27c1cea86a3a0433390b"
+    },
+    "heads": "d34a296fc2b41c22",
+    "name": "reg1_gap",
+    "weights": "80b312781474989302c9ed3e8d603acf91c26cb725ef0cb37252a5d05172c0f3"
+  }
+}
