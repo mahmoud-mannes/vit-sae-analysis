@@ -1,0 +1,13 @@
+model,head,n,initially_positive,reversed_row,reversed_col,reversed_row_only
+naver,pool,768,756,712,0,712
+naver,prefix,768,718,539,5,535
+naver,natural_box,768,670,199,22,188
+naver,tile_box,768,758,703,0,703
+small,pool,768,447,101,1,101
+small,prefix,768,561,356,1,355
+small,natural_box,768,264,123,2,122
+small,tile_box,768,455,117,2,116
+reg1_gap,pool,768,125,40,21,31
+reg1_gap,prefix,768,303,71,29,62
+reg1_gap,natural_box,768,518,58,53,47
+reg1_gap,tile_box,768,143,34,37,24
