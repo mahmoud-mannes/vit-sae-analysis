@@ -151,3 +151,10 @@ def test_refit_under_recovery(data, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["tables", str(tmp_path / "scenes")])
     tables.main()
     assert tables.pm(saved["results"]["from_6_refit"]["miou"]) in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name", run_scenes.MODELS)
+def test_the_shipped_heads_load(name):
+    for size in (224, 448):
+        head = scenes.load_head(name, size)
+        assert head.w.shape[0] == head.b.shape[0] == scenes.CLASSES and np.isfinite(head.w).all()

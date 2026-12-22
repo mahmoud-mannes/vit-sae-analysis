@@ -100,14 +100,14 @@ def shuffles(found):
     return table(["Model", *header], rows)
 
 
-def two_heads(found, condition):
+def two_heads(found, condition, readout="pooled"):
     """A larger input, scored with the frozen 224 px heads and with heads trained at that size."""
     rows = []
     for r in found:
         pair = [kind["results"].get(condition) for kind in (r["heads_224"], r)]
         if None not in pair:
             cells = [pm(t["segmentation"]["miou"]) for t in pair]
-            cells += [pm(t["placement"][f"tracking_pooled_{axis}"]) for axis in "yx" for t in pair]
+            cells += [pm(t["placement"][f"tracking_{readout}_{axis}"]) for axis in "yx" for t in pair]
             rows.append([NAMES[r["model"]], *cells])
     names = [f"{what}, {kind} heads" for what in ("mIoU", "Rows", "Columns") for kind in ("224", "own")]
     return table(["Model", *names], rows)
@@ -161,6 +161,7 @@ def sections(folder, size):
             yield "Box centre, in % of the image side", box_centre(pets)
         else:
             yield "224 heads against own heads, intact", two_heads(pets, "intact")
+            yield "224 heads against own heads, intact, prefix token", two_heads(pets, "intact", "prefix")
             yield "224 heads against own heads, after recovery", two_heads(pets, "from_6")
         failed = [f"{r['model']}: {g} ({detail})" for r in pets for g, (ok, detail) in r["gates"].items() if not ok]
         yield "", f"Checks: {sum(len(r['gates']) for r in pets)} in total, failed: {failed or 'none'}"

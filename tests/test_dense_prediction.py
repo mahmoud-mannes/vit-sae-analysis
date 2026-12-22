@@ -289,7 +289,7 @@ def test_box_centre_gain_is_over_the_training_median(fitted, data):
     boxes = data.centres[data.rows("train", valid_only=True)]
     guess = np.median(boxes, 0)
     assert np.array_equal(output["guess"], guess)
-    assert (np.abs(boxes - guess).mean(0) <= np.abs(boxes - boxes.mean(0)).mean(0)).all()
+    assert (np.abs(boxes - guess).mean(0) <= np.abs(boxes - boxes.mean(0)).mean(0) + 1e-12).all()
     always = {**output, "prediction": np.broadcast_to(guess, output["prediction"].shape)}
     values = suite.summarise("box_centre", always, heads)
     assert all(value == 0 for key, (value, _) in values.items() if key.startswith("gain"))
@@ -490,6 +490,10 @@ def test_the_shipped_heads_are_the_recorded_ones(name):
     heads = suite.load_heads(name)
     record = json.loads((suite.HEADS.parent / f"{name}.json").read_text())
     assert heads.digest() == record["heads"] and all(passed for passed, _ in record["gates"].values())
+    larger = json.loads((suite.HEADS.parent / f"{name}_448.json").read_text())
+    assert suite.load_heads(name, 448).digest() == larger["heads"]
+    assert larger["heads_224"]["digest"] == record["heads"]
+    assert all(passed for passed, _ in larger["gates"].values())
 
 
 def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
