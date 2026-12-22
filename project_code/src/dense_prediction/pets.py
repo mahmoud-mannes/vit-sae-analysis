@@ -31,8 +31,8 @@ HOSTS = (
     "https://www.robots.ox.ac.uk/~vgg/data/pets/data/",
 )
 ARCHIVES = {
-    "annotations.tar.gz": (19173078, "95a8c909bbe2e81eed6a22bccdf3f68f"),
-    "images.tar.gz": (791918971, "5c4f3ee8e5d25df40f4fd59a7f44e54c"),
+    "annotations.tar.gz": "95a8c909bbe2e81eed6a22bccdf3f68f",
+    "images.tar.gz": "5c4f3ee8e5d25df40f4fd59a7f44e54c",
 }
 
 
@@ -117,36 +117,32 @@ def decode(jpg, png, size):
     )
 
 
-def _download(name, folder):
-    size, digest = ARCHIVES[name]
-    path = folder / name
+def fetch(urls, path, digest, algorithm):
+    """Download a file and check it. Tries every address twice."""
     errors = []
-    for host in HOSTS * 2:
+    for url in urls * 2:
         if not path.exists():
             partial = path.with_suffix(".part")
-            request = urllib.request.Request(host + name, headers={"User-Agent": "Mozilla/5.0"})
+            request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             try:
                 with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as out:
                     while block := response.read(2**22):
                         out.write(block)
             except OSError as error:
-                errors.append(f"{host}: {error}")
+                errors.append(f"{url}: {error}")
                 time.sleep(2)
                 continue
             partial.replace(path)
-        if path.stat().st_size == size and _md5(path) == digest:
-            return path
-        errors.append(f"{host}: wrong checksum")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, algorithm).hexdigest() == digest:
+                return path
+        errors.append(f"{url}: wrong checksum")
         path.unlink()
-    raise RuntimeError(f"could not fetch {name}: {errors}")
+    raise RuntimeError(f"could not fetch {path.name}: {errors}")
 
 
-def _md5(path):
-    digest = hashlib.md5()
-    with path.open("rb") as stream:
-        while block := stream.read(2**22):
-            digest.update(block)
-    return digest.hexdigest()
+def _archive(name, folder):
+    return fetch([host + name for host in HOSTS], folder / name, ARCHIVES[name], "md5")
 
 
 def prepare(root, size=SIZE):
@@ -163,7 +159,7 @@ def prepare(root, size=SIZE):
     if size != SIZE:
         prepare(root)
     folder.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(_download("annotations.tar.gz", root), "r:gz") as tar:
+    with tarfile.open(_archive("annotations.tar.gz", root), "r:gz") as tar:
         def names(split):
             lines = tar.extractfile(f"annotations/{split}.txt").read().decode().splitlines()
             return [line.split()[0] for line in lines if line.strip()]
@@ -193,7 +189,7 @@ def prepare(root, size=SIZE):
         seen.add(name)
 
     pending = deque()
-    with tarfile.open(_download("images.tar.gz", root), "r|gz") as tar, ThreadPoolExecutor() as pool:
+    with tarfile.open(_archive("images.tar.gz", root), "r|gz") as tar, ThreadPoolExecutor() as pool:
         for member in tar:
             name = Path(member.name).stem
             if member.isfile() and member.name.endswith(".jpg") and name in row:

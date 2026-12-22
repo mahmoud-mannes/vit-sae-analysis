@@ -89,6 +89,23 @@ How to read it: a drop with the 224 heads but not with the own heads means the f
 information in a form the old head cannot read. A drop with both means the features lost it. Losses under
 `off` and `from_6` are compared between sizes within one model, on the same test images.
 
+## Scene parsing on ADE20K, fixed on 22 December 2026 before its first run
+
+`scenes.do_scene_parsing(model, intervention)` scores 150 classes on the 2,000 validation images. It takes the
+same interventions as the Pets tasks.
+
+- **Head.** One linear layer on the patch tokens at the same tap, trained on all 20,210 training images with
+  the class shares of each patch as targets (AdamW, 10 epochs, fixed seed), then frozen. Pixels labelled
+  "other" are never trained on or scored.
+- **Score.** Mean IoU over the 150 classes and pixel accuracy, on labels squashed to 448 x 448 at every input size.
+  Published linear probes use crops or sliding windows at 512 px, so ours will sit below them.
+- **Refit.** A head trained and tested without position, at 224 px only. It shows what content alone can do.
+- **Larger inputs.** The rules above hold here too: the 224 head carried over, next to one trained at that size.
+
+How to read it: the intact-minus-edit difference in mean IoU, with its paired error, is the main number. The
+per-class table is for describing where a loss sits. Before any claim about classes, rank them by how well
+their position alone predicts them in the training labels, and test the ranking against the loss.
+
 ## Reproduce
 
 ```bash

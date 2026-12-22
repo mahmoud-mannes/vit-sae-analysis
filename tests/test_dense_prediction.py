@@ -358,7 +358,7 @@ def test_prepare_from_archives(tmp_path, monkeypatch):
         add(images, "images/unused.mat", b"junk")
     monkeypatch.setattr(pets, "HOSTS", ("file:///nowhere/", f"file://{remote}/"))
     monkeypatch.setattr(pets, "ARCHIVES", {
-        p.name: (p.stat().st_size, hashlib.md5(p.read_bytes()).hexdigest()) for p in remote.iterdir()
+        p.name: hashlib.md5(p.read_bytes()).hexdigest() for p in remote.iterdir()
     })
     monkeypatch.setattr(pets, "N_TRAIN", 5)
     monkeypatch.setattr(pets, "N_DEV", 2)
