@@ -1,5 +1,7 @@
 # Can fixed row and column offsets recover classification in blocks 6–8?
 
+The [late CLS and native direction tests](../../../../../results/runs/imagenet1k_val/rope_interventions/p4_offsets/late/README.md) measure how much patch rescue survives edits confined to CLS reads and compare both axes on the shared placement task. See the [decision rules](NATIVE_CLS.md).
+
 For the follow-up, see the [finite-grid probes](../../../../../results/runs/imagenet1k_val/rope_interventions/p4_offsets/border/middle/README.md), [translation replication and CLS swaps](../../../../../results/runs/imagenet1k_val/rope_interventions/p4_offsets/border/replication/README.md), [ImageNet slot test](../../../../../results/runs/imagenet1k_val/rope_interventions/p4_offsets/means/README.md) and [comparison with prior work](LITERATURE.md).
 
 The [earlier fixed-bias test](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/FRAME.md) used blocks 6–10 on 768 Pets images. The [18.01-point loss](../../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/WINDOW.md) used 6–8 on 3,669. These controls compare loss and restoration under the same schedule. See the [decision rule and probe protocol](PAPER.md).
