@@ -1,0 +1,364 @@
+"""Dense suite on tiny random models and synthetic pets. No downloads, CPU only."""
+
+import hashlib
+import io
+import os
+import sys
+import tarfile
+
+import numpy as np
+import pytest
+import torch
+import torch.nn.functional as F
+from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "project_code", "src"))
+
+from dense_prediction import backbones, compare, do_dense_prediction, fit_heads, pets, suite  # noqa: E402
+
+ALL_FAMILIES = ("rope", "hybrid", "ape", "transformers")
+
+
+def tiny(family):
+    torch.manual_seed(3)
+    half = (0.5, 0.5, 0.5)
+    if family == "transformers":
+        from transformers import ViTConfig, ViTForImageClassification
+
+        config = ViTConfig(hidden_size=32, num_hidden_layers=12, num_attention_heads=2, intermediate_size=64)
+        model = ViTForImageClassification(config)
+        torch.nn.init.normal_(model.vit.embeddings.position_embeddings)
+        return backbones.Backbone("tiny", model, "transformers", "ape", half, half)
+    shape = dict(img_size=224, patch_size=16, embed_dim=32, depth=12, num_heads=2, num_classes=10)
+    if family == "ape":
+        from timm.models.vision_transformer import VisionTransformer
+
+        model = VisionTransformer(**shape, dynamic_img_size=True)
+    else:
+        from timm.models.eva import Eva
+
+        model = Eva(**shape, use_rot_pos_emb=True, use_abs_pos_emb=family == "hybrid", dynamic_img_size=True)
+    if model.pos_embed is not None:
+        torch.nn.init.normal_(model.pos_embed)
+    return backbones.Backbone("tiny", model, "timm", family, half, half)
+
+
+@pytest.fixture(scope="module")
+def data():
+    """Bright rectangles on noise. The trimap has a border ring, and one image has no pet."""
+    rng = np.random.default_rng(0)
+    n = 40
+    images = rng.integers(0, 90, (n, 224, 224, 3), dtype=np.uint8)
+    masks = np.full((n, 224, 224), pets.BACKGROUND, np.uint8)
+    for i in range(n):
+        height, width = rng.integers(60, 120, 2)
+        top, left = rng.integers(0, 224 - height), rng.integers(0, 224 - width)
+        images[i, top : top + height, left : left + width] = rng.integers(150, 255, 3)
+        masks[i, top : top + height, left : left + width] = pets.BORDER
+        masks[i, top + 4 : top + height - 4, left + 4 : left + width - 4] = pets.FOREGROUND
+    masks[-1] = pets.BACKGROUND
+    thumbs = np.stack([np.asarray(Image.fromarray(x).resize((128, 128))) for x in images])
+    found = [pets.box_centre(m) for m in masks]
+    return pets.Pets(
+        images=images,
+        masks=masks,
+        thumbs=thumbs,
+        centres=np.array([c or (np.nan, np.nan) for c in found]),
+        valid=np.array([c is not None for c in found]),
+        parts={"train": np.arange(20), "dev": np.arange(20, 26), "test": np.arange(26, 40)},
+    )
+
+
+@pytest.fixture(scope="module")
+def fitted(data):
+    return {f: (b := tiny(f), fit_heads(b, data, batch_size=8)) for f in ALL_FAMILIES}
+
+
+@pytest.mark.parametrize("family", ALL_FAMILIES)
+def test_no_position_means_no_movement(fitted, data, family):
+    backbone, heads = fitted[family]
+    rows = data.rows("test", valid_only=True)
+    offsets = np.repeat(suite.TEST_PLACEMENTS[None], len(rows), 0)
+    gaps = {}
+    for condition in ("intact", "off"):
+        with torch.no_grad(), suite.applied(backbone, condition):
+            pooled, _ = suite._placed(backbone, data, rows, offsets)
+        gaps[condition] = float((pooled - pooled[:, :1]).abs().max())
+    assert gaps["off"] < 1e-5 < 1e-3 < gaps["intact"]
+    # A head can amplify that rounding, more so on random weights, but both sides still tie.
+    for used in (heads, fit_heads(backbone, data, "off", batch_size=8)):
+        off = suite.predict(backbone, data, used, ("placement",), "off", batch_size=8)["placement"]
+        values = suite.per_image("placement", off, used)
+        assert all((v == 50).all() for k, v in values.items() if k.startswith("side"))
+        assert max(np.abs(v).max() for k, v in values.items() if k.startswith("tracking")) < 5
+
+
+@pytest.mark.parametrize("family", ALL_FAMILIES)
+def test_conditions_leave_the_model_and_the_heads_alone(fitted, data, family):
+    backbone, heads = fitted[family]
+    digest = heads.digest()
+    first = suite.predict(backbone, data, heads, batch_size=8)
+    for condition in backbones.BASELINES[backbone.family][1:]:
+        changed = suite.predict(backbone, data, heads, intervention=condition, batch_size=8)
+        assert not np.array_equal(changed["placement"]["prediction"], first["placement"]["prediction"])
+    again = suite.predict(backbone, data, heads, batch_size=8)
+    for task in suite.TASKS:
+        for key in first[task]:
+            assert np.array_equal(first[task][key], again[task][key]), (task, key)
+    assert heads.digest() == digest
+
+
+def test_leaky_interventions_are_caught(data, fitted):
+    from contextlib import nullcontext
+
+    backbone, heads = tiny("rope"), fitted["rope"][1]
+
+    def forgotten_hook(model):
+        model.blocks[0].register_forward_hook(lambda *a: None)
+        return nullcontext()
+
+    def changed_weight(model):
+        model.blocks[3].mlp.fc1.weight.data.add_(1)
+        return nullcontext()
+
+    # The check compares the model before and after the context, so the change must happen inside it.
+    def inside(change):
+        from contextlib import contextmanager
+
+        @contextmanager
+        def context(model):
+            change(model)
+            yield
+
+        return context
+
+    for change in (forgotten_hook, changed_weight):
+        with pytest.raises(RuntimeError, match="left a hook"):
+            do_dense_prediction(backbone, "placement", inside(change), data, heads, limit=2)
+
+
+def test_a_custom_context_manager_gets_the_raw_model(fitted, data):
+    backbone, heads = fitted["rope"]
+    from contextlib import contextmanager
+
+    @contextmanager
+    def silence_block_9(model):
+        assert model is backbone.model
+        handle = model.blocks[9].register_forward_hook(lambda m, a, out: a[0])
+        yield
+        handle.remove()
+
+    edited = do_dense_prediction(backbone, "segmentation", silence_block_9, data, heads)
+    intact = do_dense_prediction(backbone, "segmentation", None, data, heads)
+    assert edited["heads"] == intact["heads"] == heads.digest()
+    assert not np.array_equal(edited["output"]["confusion"], intact["output"]["confusion"])
+    same = compare("segmentation", intact["output"], intact["output"], heads)
+    assert same["miou"] == (0.0, 0.0)
+
+
+def test_named_conditions_equal_the_p4_ones(data):
+    """intact / off / from_6 against p4_offsets' baseline / floor / window on the real ViT-S layout."""
+    import timm
+    from experiments.rope.p4_offsets.attention import intervention
+
+    torch.manual_seed(0)
+    model = timm.create_model("vit_small_patch16_rope_224.naver_in1k", pretrained=False, dynamic_img_size=True)
+    backbone = backbones.Backbone("small", model, "timm", "rope", (0.5,) * 3, (0.5,) * 3)
+    x = backbone.normalise(data.images[:2])
+    with torch.no_grad():
+        for ours, theirs in (("intact", "baseline"), ("off", "floor"), ("from_6", "window")):
+            with suite.applied(backbone, ours):
+                a = backbone.features(x)
+            with suite.applied(backbone, lambda m, arm=theirs: intervention(m, "small", arm)):
+                assert torch.equal(a, backbone.features(x)), ours
+
+
+def test_box_centre_uses_the_tight_foreground_box():
+    mask = np.full((224, 224), pets.BORDER, np.uint8)
+    mask[10:30, 100:180] = pets.FOREGROUND
+    mask[29, 199] = pets.FOREGROUND
+    assert pets.box_centre(mask) == [20 / 224, 150 / 224]
+    assert pets.box_centre(np.full((224, 224), pets.BORDER)) is None
+
+
+def test_placements_move_the_same_patches(fitted, data):
+    backbone, _ = fitted["rope"]
+    seen = []
+    handle = backbone.model.register_forward_pre_hook(lambda m, a: seen.append(a[0].clone()))
+    offsets = np.repeat(suite.TEST_PLACEMENTS[None], 2, 0)
+    _, target = suite._placed(backbone, data, data.rows("test", 2), offsets)
+    handle.remove()
+    patches = F.unfold(seen[0], 16, stride=16).transpose(1, 2)  # [8, 196, 768]
+    keys = [sorted(hashlib.md5(p.numpy().tobytes()).hexdigest() for p in image) for image in patches]
+    assert keys[0] == keys[1] == keys[2] == keys[3] != keys[4]
+    assert np.allclose(target[:, 1] - target[:, 0], [suite.SHIFT / 14, 0])
+    assert np.allclose(target[:, 3] - target[:, 2], [0, suite.SHIFT / 14])
+    train = suite.training_placements(300)
+    assert train.min() == 0 and train.max() == 6
+    assert all(len({tuple(p) for p in four}) == 4 for four in train)
+    assert np.array_equal(train[:50], suite.training_placements(50))
+
+
+def test_metrics_on_known_answers(fitted):
+    heads = fitted["rope"][1]
+    target = np.tile((suite.TEST_PLACEMENTS + 4) / 14, (5, 1, 1))
+    output = {"rows": np.arange(5), "target": target}
+    perfect = np.repeat(target[:, :, None], 2, 2)
+    values = suite.summarise("placement", {**output, "prediction": perfect}, heads)
+    for key, (value, _) in values.items():
+        expected = {"error": 0, "leak": 0, "tracking": 100, "direction": 100, "side": 100}[key.split("_")[0]]
+        assert abs(value - expected) < 1e-9, key
+    constant = {**output, "prediction": np.full_like(perfect, 0.5)}
+    values = suite.summarise("placement", constant, heads)
+    assert values["tracking_pooled_y"][0] == 0
+    assert values["direction_pooled_y"][0] == values["side_prefix_x"][0] == 50
+
+
+def test_confusion_and_miou_by_brute_force():
+    torch.manual_seed(1)
+    patches, w, b = torch.randn(3, 196, 8), torch.randn(8), torch.tensor(0.1)
+    masks = torch.randint(1, 4, (3, 224, 224))
+    counts = suite.confusion(patches, w, b, masks)
+    guess = F.interpolate((patches @ w + b).view(3, 1, 14, 14), size=224, mode="bilinear")[:, 0] > 0
+    for i in range(3):
+        for column, (truth, called) in enumerate(((2, False), (2, True), (1, False), (1, True))):
+            assert counts[i, column] == ((masks[i] == truth) & (guess[i] == called)).sum()
+    tn, fp, fn, tp = counts.sum(0).tolist()
+    assert abs(suite.miou(counts.numpy().sum(0)) - 50 * (tp / (tp + fp + fn) + tn / (tn + fp + fn))) < 1e-9
+
+
+def test_segmentation_fit_is_the_weighted_ridge_solution():
+    torch.manual_seed(2)
+    patches = torch.randn(6, 196, 5) * torch.tensor([1.0, 3.0, 0.2, 1.0, 10.0]) + 2
+    masks = torch.randint(1, 4, (6, 224, 224))
+    fit = suite._SegmentationFit()
+    for part in (slice(0, 4), slice(4, 6)):
+        fit.add(patches[part], masks[part])
+    w, b = fit.solve()
+    # Minimise  mean(weight * (x w + b - y)^2) + 0.01 * |scale * w|^2  with y = target / weight.
+    x = patches.flatten(0, 1).double().numpy()
+    area = [F.avg_pool2d((masks == k).float(), 16).flatten().double().numpy() for k in (1, 2)]
+    weight, y = area[0] + area[1], (area[0] - area[1]) / (area[0] + area[1])
+    share = weight / weight.sum()
+    mean = share @ x
+    scale = np.sqrt(share @ (x - mean) ** 2)
+    rows = np.vstack([np.sqrt(share)[:, None] * np.c_[x, np.ones(len(x))], 0.1 * np.c_[np.diag(scale), np.zeros(5)]])
+    solution = np.linalg.lstsq(rows, np.r_[np.sqrt(share) * y, np.zeros(5)], rcond=None)[0]
+    assert np.allclose(np.r_[w, b], solution, atol=1e-6)
+
+
+def test_paired_errors(fitted):
+    heads = fitted["rope"][1]
+    rng = np.random.default_rng(0)
+    counts = rng.integers(100, 5000, (400, 4))
+    better = counts + [0, -90, 0, 90]
+    difference, error = compare(
+        "segmentation", {"rows": np.arange(400), "confusion": better}, {"rows": np.arange(400), "confusion": counts}, heads
+    )["miou"]
+    alone = suite.summarise("segmentation", {"confusion": counts}, heads)["miou"][1]
+    assert difference > 0 and 0 < error < alone / 5  # sharing the images removes most of the noise
+    with pytest.raises(ValueError, match="different images"):
+        compare("segmentation", {"rows": np.arange(3)}, {"rows": np.arange(1, 4)}, heads)
+
+
+def test_prepare_from_archives(tmp_path, monkeypatch):
+    """The real download path on a small archive served from disk."""
+    rng = np.random.default_rng(4)
+    names = {"trainval": [f"Cat_{i}" for i in range(7)], "test": [f"dog_{i}" for i in range(5)]}
+    remote = tmp_path / "remote"
+    remote.mkdir()
+
+    def add(tar, name, raw):
+        info = tarfile.TarInfo(name)
+        info.size = len(raw)
+        tar.addfile(info, io.BytesIO(raw))
+
+    def picture(array, kind):
+        stream = io.BytesIO()
+        Image.fromarray(array).save(stream, kind)
+        return stream.getvalue()
+
+    with tarfile.open(remote / "annotations.tar.gz", "w:gz") as notes, tarfile.open(
+        remote / "images.tar.gz", "w:gz"
+    ) as images:
+        for split, members in names.items():
+            add(notes, f"annotations/{split}.txt", "".join(f"{m} 1 1 1\n" for m in members).encode())
+            for m in members:
+                height, width = rng.integers(100, 300, 2)
+                trimap = np.full((height, width), 2, np.uint8)
+                trimap[height // 4 : height // 2, width // 2 :] = 1
+                add(notes, f"annotations/trimaps/{m}.png", picture(trimap, "PNG"))
+                add(notes, f"annotations/trimaps/._{m}.png", b"junk")
+                add(images, f"images/{m}.jpg", picture(rng.integers(0, 255, (height, width, 3), np.uint8), "JPEG"))
+        add(images, "images/unused.mat", b"junk")
+    monkeypatch.setattr(pets, "HOSTS", ("file:///nowhere/", f"file://{remote}/"))
+    monkeypatch.setattr(pets, "ARCHIVES", {
+        p.name: (p.stat().st_size, hashlib.md5(p.read_bytes()).hexdigest()) for p in remote.iterdir()
+    })
+    monkeypatch.setattr(pets, "N_TRAIN", 5)
+    monkeypatch.setattr(pets, "N_DEV", 2)
+    monkeypatch.setattr(pets.time, "sleep", lambda s: None)
+    data = pets.load(tmp_path / "pets")
+    assert {k: len(v) for k, v in data.parts.items()} == {"train": 5, "dev": 2, "test": 5}
+    assert data.images.shape == (12, 224, 224, 3) and data.thumbs.shape == (12, 128, 128, 3)
+    assert data.valid.all() and np.allclose(data.centres, [0.375, 0.75], atol=0.01)
+    order = np.random.default_rng(pets.SPLIT_SEED)
+    trainval, test = (order.permutation(sorted(names[k])).tolist() for k in ("trainval", "test"))
+    assert pets.split_ids(names["trainval"], names["test"]) == {
+        "train": trainval[:5], "dev": trainval[5:7], "test": test,
+    }
+    assert np.array_equal(pets.load(tmp_path / "pets").masks, data.masks)
+
+
+def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_baselines
+
+    monkeypatch.setattr(run_baselines, "load_backbone", lambda name: tiny("hybrid"))
+    record = run_baselines.run("rope_ape", data, tmp_path, batch_size=8)
+    run_baselines.show(record)
+    assert "PASS backbone unchanged" in capsys.readouterr().out
+    saved = json.loads((tmp_path / "rope_ape.json").read_text())
+    assert set(saved["results"]) == {"intact", "off", "rope_off", "ape_off", "off_refit"}
+    assert set(saved["cost"]) == {"off", "rope_off", "ape_off"}
+    assert suite.Heads.load(tmp_path / "heads" / "rope_ape.npz").digest() == saved["heads"]
+    with np.load(tmp_path / "outputs" / "rope_ape.npz") as arrays:
+        assert arrays["intact/segmentation/confusion"].shape == (14, 4)
+        assert arrays["off/placement/prediction"].shape == (13, 4, 2, 2)
+
+
+@pytest.mark.parametrize("family", ["rope", "transformers"])
+def test_ssdc_rules_use_the_published_shuffles(family):
+    """The per-batch curve equals evaluate_ssdc's, and the per-image one uses per_image=True."""
+    from experiments import ssdc_rpi_rules as rules
+    from main.model import predict
+    from main.prep_data import Data
+    from metrics.ssdc import evaluate_ssdc
+    from transformers import ViTImageProcessor
+
+    assert predict is rules.predict
+    backbone = tiny(family)
+    rng = np.random.default_rng(1)
+    images = [{"image": Image.fromarray(rng.integers(0, 255, (256, 256, 3), np.uint8)), "label": 0} for _ in range(10)]
+    if family == "transformers":
+        processor = ViTImageProcessor()
+    else:
+        import timm
+
+        processor = timm.data.create_transform((3, 224, 224), is_training=False)
+    items = list(Data(images, processor, backbone.source, half=False))
+    for rule in rules.RULES:
+        torch.manual_seed(rules.SEEDS[0])
+        expected, _ = evaluate_ssdc(backbone.model, processor, images, backbone.source, RPI=True, number_images=10,
+                                    batch_size=4, half=False, num_workers=0, per_image=rule == "image")
+        assert np.allclose(rules.ssdc_curve(backbone, items, rule, rules.SEEDS[0], 4), expected, atol=1e-6)
+
+
+def test_ssdc_anchors_are_found_for_every_model():
+    from experiments.ssdc_rpi_rules import SEEDS, anchors
+
+    assert len(anchors("naver")) == len(anchors("small")) == 24
+    assert all(len(anchors(name)) == 2 for name in backbones.MODELS if name not in ("naver", "small"))
+    assert abs(anchors("naver")["intact", "batch", SEEDS[0]] - 0.455148) < 1e-5
+    assert abs(anchors("naver")["from_6", "image", SEEDS[0]] - 0.692687) < 1e-5
