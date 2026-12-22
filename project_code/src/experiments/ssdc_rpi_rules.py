@@ -9,7 +9,12 @@ model without position, and for RoPE models the recovery after rotations are off
 
 With --heads it scans single heads instead: rotations off in blocks 0-5 and in one head of blocks
 6-10, the arms of RB-0 (224 px) and RB-7a (320 px), with one permutation per image. The question is
-whether a head's SSDC cost still predicts its published top-1 cost at 320 px.
+whether a head's SSDC cost still predicts its published top-1 cost at 320 px. Per batch, the rank
+correlation there is 0.09 on naver, 0.28 on small and 0.69 on reg1_gap.
+
+How to read the scan, fixed on 22 December 2026 before the first run: SSDC's sensitivity at 320 px is
+RESTORED if the correlation with one shuffle per image is at least 0.5 on all three models, PARTLY
+RESTORED if it rises by at least 0.2 on both naver and small, and NOT RESTORED otherwise.
 """
 
 import argparse
@@ -108,7 +113,7 @@ def published_heads(name, size):
 
 
 def scan_heads(name, images, size=224, seed=SEEDS[0], blocks=range(6, 11), check=3):
-    """Block 11 SSDC with one more head off, per image. The first `check` heads are also run per batch."""
+    """Block 11 SSDC with one more head off, per image. The first few heads (check) also run per batch."""
     start = time.time()
     backbone = load_backbone(name, size=size)
     items = list(Data(images, backbone.processor, backbone.source, half=False))
