@@ -19,7 +19,7 @@ Use intact-fit signed tables for conditional patch choice throughout, with all r
 | Frozen placement readout | Native RoPE | Tables | Row flip | Column flip |
 |---|---:|---:|---:|---:|
 | ViT-B, primary | 63.99 | 18.33 | −12.32 | 19.73 |
-| ViT-S | 78.13 | 2.94 | 10.99 | 2.97 |
+| ViT-S | 78.13 | 2.93 | 10.99 | 2.97 |
 | reg1-gap | 58.17 | −8.96 | −5.24 | −9.45 |
 
 On ViT-B the row flip cost **30.65 points [29.92, 31.39]** versus unchanged tables. The column-flip score exceeded the row-flip score by **32.05 points [31.30, 32.82]**. All five checks passed. Of 756 initially positive predictions, 712 became negative under the row flip and zero under the column flip. The counts are descriptive. The paired tests use all 768 images. ViT-S and reg1-gap did not show this pattern on the pooled readout. The auxiliary CLS readout on S did show a reversal, from 3.43 to −2.12.
