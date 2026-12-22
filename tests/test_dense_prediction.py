@@ -417,6 +417,15 @@ def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, c
         assert arrays["off/placement/prediction"].shape == (13, 4, 2, 2)
 
 
+def printed_tables(folder, monkeypatch, capsys):
+    from dense_prediction import tables
+
+    monkeypatch.setattr("sys.argv", ["tables", str(folder)])
+    capsys.readouterr()
+    tables.main()
+    return capsys.readouterr().out
+
+
 def test_refit_under_one_condition(fitted, data, tmp_path, monkeypatch, capsys):
     import json
 
@@ -435,6 +444,7 @@ def test_refit_under_one_condition(fitted, data, tmp_path, monkeypatch, capsys):
     direct = do_dense_prediction(backbone, "placement", "from_6", data, heads, batch_size=8)["metrics"]
     found = saved["results"]["from_6_refit"]["placement"]
     assert found["tracking_pooled_y"] == pytest.approx(direct["tracking_pooled_y"])
+    assert "{:.1f} ± {:.1f}".format(*found["tracking_pooled_y"]) in printed_tables(tmp_path, monkeypatch, capsys)
 
 
 def test_runner_at_448_scores_its_own_and_the_224_heads(fitted, larger, tmp_path, monkeypatch, capsys):
@@ -457,6 +467,10 @@ def test_runner_at_448_scores_its_own_and_the_224_heads(fitted, larger, tmp_path
     assert not any(gate.startswith("P4") for gate in saved["gates"])
     with np.load(tmp_path / "outputs" / "naver_448.npz") as arrays:
         assert arrays["heads_224/off/placement/prediction"].shape == (13, 4, 2, 2)
+    out = printed_tables(tmp_path, monkeypatch, capsys)
+    assert "### 224 heads against own heads, after recovery (448 px)" in out and "failed: none" in out
+    for kind in (saved, saved["heads_224"]):
+        assert "{:.1f} ± {:.1f}".format(*kind["results"]["from_6"]["placement"]["tracking_pooled_x"]) in out
 
 
 def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
@@ -548,3 +562,8 @@ def test_head_scan_on_a_tiny_model(fitted, monkeypatch):
     assert set(record["ssdc"]) == {"from_6", "6_0", "6_1", "7_0", "7_1"} and len(set(record["ssdc"].values())) == 5
     assert set(record["gap_to_published"]) == {f"from_6/batch/{rules.SEEDS[0]}", f"6_0/batch/{rules.SEEDS[0]}"}
     rules.show(record)
+    from dense_prediction import tables
+
+    lowest = min((v, head) for head, v in record["ssdc"].items() if head != "from_6")
+    first = f"{lowest[1].replace('_', '.')} ({record['ssdc']['from_6'] - lowest[0]:.3f})"
+    assert f"| {record['ssdc']['from_6']:.3f} | {first}, " in tables.head_scan([record])

@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from test_dense_prediction import tiny  # noqa: E402
 
-from dense_prediction import run_scenes, scenes  # noqa: E402
+from dense_prediction import run_scenes, scenes, tables  # noqa: E402
 
 COLOURS = {1: (230, 20, 20), 5: (20, 230, 20), 150: (20, 20, 230)}
 
@@ -126,3 +126,9 @@ def test_runner_record(data, tmp_path, monkeypatch, capsys):
     expected |= {"own/off_refit"} if data.size == 224 else {"224/intact", "224/off", "224/from_6"}
     assert set(saved["results"]) == set(saved["class_iou"]) == expected
     assert (tmp_path / "heads" / scenes.head_name("naver", data.size)).exists()
+    monkeypatch.setattr("sys.argv", ["tables", str(tmp_path)])
+    tables.main()
+    out = capsys.readouterr().out
+    assert f"### Scene parsing on ADE20K ({data.size} px)" in out and "Backbone unchanged: 1 of 1" in out
+    for value in (saved["results"]["own/intact"], saved["cost"]["own/from_6"]):
+        assert tables.pm(value["miou"]) in out
