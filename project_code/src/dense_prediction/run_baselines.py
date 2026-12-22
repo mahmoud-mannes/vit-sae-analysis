@@ -2,6 +2,7 @@
 
     python -m dense_prediction.run_baselines --models naver small --out OUT
     python -m dense_prediction.run_baselines --models naver small --out OUT --size 448
+    python -m dense_prediction.run_baselines --models naver small --out OUT --refit from_6
 
 Writes OUT/heads/<model>.npz, OUT/outputs/<model>.npz (per-image arrays) and OUT/<model>.json, with
 _<size> after the model name for sizes other than 224. Finished models are skipped, so a stopped run
@@ -9,6 +10,8 @@ can be started again with the same command.
 
 At 320 and 448 px the frozen 224 px heads from the repo are scored too, on the same features. They
 answer the extrapolation question: does everything learned at 224 px still work on a larger grid?
+
+--refit trains and tests every head under one condition instead, and writes OUT/<model>_refit_<condition>.json.
 """
 
 import argparse
@@ -144,6 +147,20 @@ def run(name, data, out, batch_size=64, limit=None, carried=None):
     return record
 
 
+def refit(name, data, out, condition, batch_size=64, limit=None):
+    """Heads trained and tested under one condition: what a linear head can still find in the edited model."""
+    start = time.time()
+    backbone = load_backbone(name)
+    heads = fit_heads(backbone, data, condition, batch_size)
+    output = predict(backbone, data, heads, TASKS, condition, limit, batch_size)
+    record = {"model": name, "checkpoint": MODELS[name][0], "family": backbone.family, "size": data.size,
+              "condition": condition, "heads": heads.digest(),
+              "results": {f"{condition}_refit": {t: summarise(t, o, heads) for t, o in output.items()}},
+              "usable": {}, "gates": {}, "minutes": round((time.time() - start) / 60, 2), "environment": environment()}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{label(name, data.size)}_refit_{condition}.json").write_text(json.dumps(record, indent=1))
+
+
 def show(record):
     print(f"\n{record['model']} ({record['family']}) at {record['size']} px, {record['minutes']} min, "
           f"heads {record['heads']}")
@@ -173,14 +190,17 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--data", type=Path, default=None, help="prepared Pets folder, or $DENSE_DATA")
     parser.add_argument("--size", type=int, choices=sorted(pets.LAYOUTS), default=pets.SIZE)
+    parser.add_argument("--refit", choices=("off", "from_6"), help="train and test the heads under this condition")
     parser.add_argument("--batch-size", type=int, default=None, help="default 64 at 224 px, fewer at larger sizes")
     args = parser.parse_args()
     torch.backends.cudnn.deterministic = True
     data = pets.load(args.data, args.size)
     batch_size = args.batch_size or 64 * pets.SIZE**2 // args.size**2
     for name in args.models:
-        path = args.out / f"{label(name, args.size)}.json"
-        if not path.exists():
+        path = args.out / f"{label(name, args.size)}{f'_refit_{args.refit}' if args.refit else ''}.json"
+        if args.refit and not path.exists():
+            refit(name, data, args.out, args.refit, batch_size)
+        elif not path.exists():
             carried = None if args.size == pets.SIZE else load_heads(name)
             run(name, data, args.out, batch_size, carried=carried)
         show(json.loads(path.read_text()))

@@ -417,6 +417,26 @@ def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, c
         assert arrays["off/placement/prediction"].shape == (13, 4, 2, 2)
 
 
+def test_refit_under_one_condition(fitted, data, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_baselines
+
+    backbone, _ = fitted["rope"]
+    monkeypatch.setattr(run_baselines, "load_backbone", lambda name: backbone)
+    monkeypatch.setattr(pets, "load", lambda root, size: data)
+    arguments = ["run_baselines", "--models", "naver", "--out", str(tmp_path), "--refit", "from_6", "--batch-size", "8"]
+    monkeypatch.setattr("sys.argv", arguments)
+    run_baselines.main()
+    assert "from_6_refit" in capsys.readouterr().out
+    saved = json.loads((tmp_path / "naver_refit_from_6.json").read_text())
+    heads = fit_heads(backbone, data, "from_6", batch_size=8)
+    assert saved["heads"] == heads.digest()
+    direct = do_dense_prediction(backbone, "placement", "from_6", data, heads, batch_size=8)["metrics"]
+    found = saved["results"]["from_6_refit"]["placement"]
+    assert found["tracking_pooled_y"] == pytest.approx(direct["tracking_pooled_y"])
+
+
 def test_runner_at_448_scores_its_own_and_the_224_heads(fitted, larger, tmp_path, monkeypatch, capsys):
     import json
 
@@ -490,7 +510,8 @@ def test_head_scan_on_a_tiny_model(fitted, monkeypatch):
     import timm
 
     rng, backbone = np.random.default_rng(1), fitted["rope"][0]
-    images = [{"image": Image.fromarray(rng.integers(0, 255, (256, 256, 3), np.uint8)), "label": 0} for _ in range(6)]
+    noise = [rng.integers(0, 255, (256, 256, 3), np.uint8) for _ in range(6)]
+    images = [{"image": Image.fromarray(array), "label": 0} for array in noise]
     processor = timm.data.create_transform((3, 224, 224), is_training=False)
     monkeypatch.setattr(backbone, "processor", processor)
     monkeypatch.setattr(rules, "load_backbone", lambda name, size: backbone)

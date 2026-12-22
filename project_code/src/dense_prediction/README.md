@@ -52,6 +52,10 @@ rotations, zeroed embedding, or both on the hybrid), `rope_off`, `ape_off`, and 
 - **Refit.** Only a side check, and only for the coordinate tasks: heads trained and tested without position.
   It separates "position is gone" from "the frozen head cannot find it".
 
+Added later on 22 December, after the frozen results of the RoPE models at 224 px were in, so read it as a
+follow-up: `--refit from_6` trains and tests the heads on the recovering model. It asks whether that model holds
+position in some linear form that the frozen head misses.
+
 Checks:
 
 1. mIoU on naver ViT-B and ViT-S within 0.1 of the P4 runs, for intact, off and from_6.
