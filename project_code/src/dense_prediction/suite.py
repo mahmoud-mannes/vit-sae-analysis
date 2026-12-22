@@ -20,13 +20,8 @@ TASKS = ("segmentation", "box_centre", "placement")
 READOUTS = ("pooled", "prefix")  # mean of the patch tokens; first prefix token (CLS or register)
 AXES = ("y", "x")
 
-PATCH, SIDE = 16, pets.SIZE // 16
-OBJECT = pets.THUMB // PATCH
-SHIFT = 4  # patches between the two placements of a pair
-# Top-left patch of the object. Two pairs: down by 4 with x fixed, right by 4 with y fixed.
-TEST_PLACEMENTS = np.array([(1, 3), (5, 3), (3, 1), (3, 5)])
-PAIRS = {"y": (0, 1), "x": (2, 3)}
-NO_MOVEMENT = 1.0  # percent of the shift, 0.64 pixels: a smaller predicted move counts as none
+PAIRS = {"y": (0, 1), "x": (2, 3)}  # rows of Layout.test_placements
+NO_MOVEMENT = 1.0  # percent of the shift, 0.64 pixels at 224: a smaller predicted move counts as none
 N_PLACEMENT_TEST = 1000
 PLACEMENT_SEED = 20261222
 PENALTIES = (0.001, 0.01, 0.1, 1.0, 10.0, 100.0)
@@ -73,9 +68,9 @@ class Heads:
             return cls(**{f.name: archive[f.name] for f in fields(cls)})
 
 
-def load_heads(name):
-    """The frozen heads kept in the repo. Everyone should score with these."""
-    path = HEADS / f"{name}.npz"
+def load_heads(name, size=pets.SIZE):
+    """The frozen heads kept in the repo, by the input size they were trained at. Score with these."""
+    path = HEADS / (f"{name}.npz" if size == pets.SIZE else f"{name}_{size}.npz")
     if not path.exists():
         raise FileNotFoundError(f"no frozen heads at {path}; train them once with fit_heads()")
     return Heads.load(path)
@@ -131,7 +126,7 @@ class _SegmentationFit:
 @torch.no_grad()
 def fit_heads(backbone, data, intervention=None, batch_size=64):
     """Train every head once. Pass an intervention only for the refit diagnostic."""
-    offsets = training_placements(len(data.valid))
+    offsets = training_placements(len(data.valid), data.layout)
     segmentation = _SegmentationFit()
     features = {(task, part): [] for task in TASKS[1:] for part in ("train", "dev")}
     targets = {key: [] for key in features}
@@ -172,10 +167,10 @@ def _batches(rows, size):
     return [rows[i : i + size] for i in range(0, len(rows), size)]
 
 
-def training_placements(n):
-    """Four different object positions per training image, out of the 49 patch-aligned ones."""
+def training_placements(n, layout):
+    """Four different patch-aligned positions of the pet per training image (out of 49 at 224 px)."""
     rng = np.random.default_rng(PLACEMENT_SEED)
-    slots = SIDE - OBJECT + 1
+    slots = layout.side - layout.object + 1
     picks = np.stack([rng.choice(slots * slots, 4, replace=False) for _ in range(n)])
     return np.stack(np.divmod(picks, slots), -1)
 
@@ -191,13 +186,13 @@ def _placed(backbone, data, rows, offsets):
     Moves are whole patches, so every placement of an image holds the same set of patches.
     """
     objects = backbone.normalise(data.thumbs[rows])
-    count, size = offsets.shape[1], pets.THUMB
-    canvas = objects.new_zeros(len(rows), count, 3, pets.SIZE, pets.SIZE)
+    count, size = offsets.shape[1], objects.shape[-1]
+    canvas = objects.new_zeros(len(rows), count, 3, data.size, data.size)
     for b in range(len(rows)):
-        for k, (top, left) in enumerate(offsets[b] * PATCH):
+        for k, (top, left) in enumerate(offsets[b] * pets.PATCH):
             canvas[b, k, :, top : top + size, left : left + size] = objects[b]
     pooled = _pool(backbone, backbone.features(canvas.flatten(0, 1))).unflatten(0, (len(rows), count))
-    target = (offsets * PATCH + size * data.centres[rows][:, None]) / pets.SIZE
+    target = (offsets * pets.PATCH + size * data.centres[rows][:, None]) / data.size
     return pooled, target
 
 
@@ -247,18 +242,25 @@ def applied(backbone, intervention):
 
 @torch.no_grad()
 def predict(backbone, data, heads, tasks=TASKS, intervention=None, limit=None, batch_size=64):
-    """Per-image outputs for each task. Tasks on natural images share one forward pass."""
+    """Per-image outputs for each task. Tasks on natural images share one forward pass.
+
+    Give a list of heads to score them all on the same features and get a list back.
+    """
+    several = isinstance(heads, (list, tuple))
     unknown = set(tasks) - set(TASKS)
     if unknown:
         raise ValueError(f"unknown tasks {sorted(unknown)}; choose from {TASKS}")
-    tensor = {f.name: torch.as_tensor(getattr(heads, f.name)).to(backbone.device) for f in fields(heads)
-              if f.name.endswith(("_w", "_b"))}
+    tensors = [
+        {f.name: torch.as_tensor(getattr(h, f.name)).to(backbone.device) for f in fields(h)
+         if f.name.endswith(("_w", "_b"))}
+        for h in (heads if several else [heads])
+    ]
 
     def coordinates(task, pooled):
-        w, b = tensor[f"{task}_w"], tensor[f"{task}_b"]
-        return (torch.einsum("...rd,rda->...ra", pooled, w) + b).cpu().numpy()
+        return [(torch.einsum("...rd,rda->...ra", pooled, t[f"{task}_w"]) + t[f"{task}_b"]).cpu().numpy()
+                for t in tensors]
 
-    out = {}
+    outs = [{} for _ in tensors]
     with applied(backbone, intervention):
         natural = [t for t in tasks if t != "placement"]
         if natural:
@@ -267,27 +269,30 @@ def predict(backbone, data, heads, tasks=TASKS, intervention=None, limit=None, b
                 tokens = backbone.features(backbone.normalise(data.images[batch]))
                 if "segmentation" in tasks:
                     masks = torch.as_tensor(data.masks[batch]).to(tokens.device)
-                    counts.append(confusion(tokens[:, backbone.n_prefix :], tensor["segmentation_w"],
-                                            tensor["segmentation_b"], masks).cpu().numpy())
+                    counts.append([confusion(tokens[:, backbone.n_prefix :], t["segmentation_w"],
+                                             t["segmentation_b"], masks).cpu().numpy() for t in tensors])
                 if "box_centre" in tasks:
                     guesses.append(coordinates("box_centre", _pool(backbone, tokens)))
-            if "segmentation" in tasks:
-                out["segmentation"] = {"rows": rows, "confusion": np.concatenate(counts)}
-            if "box_centre" in tasks:
-                ok = data.valid[rows]
-                out["box_centre"] = {"rows": rows[ok], "prediction": np.concatenate(guesses)[ok],
-                                     "target": data.centres[rows][ok]}
+            ok = data.valid[rows]
+            for h, out in enumerate(outs):
+                if "segmentation" in tasks:
+                    out["segmentation"] = {"rows": rows, "confusion": np.concatenate([c[h] for c in counts])}
+                if "box_centre" in tasks:
+                    out["box_centre"] = {"rows": rows[ok], "prediction": np.concatenate([g[h] for g in guesses])[ok],
+                                         "target": data.centres[rows][ok]}
         if "placement" in tasks:
             rows = data.rows("test", limit or N_PLACEMENT_TEST, valid_only=True)
-            guesses, targets = [], []
+            guesses, targets, layout = [], [], data.layout
             for batch in _batches(rows, batch_size // 4):
-                offsets = np.repeat(TEST_PLACEMENTS[None], len(batch), 0)
+                offsets = np.repeat(layout.test_placements()[None], len(batch), 0)
                 pooled, target = _placed(backbone, data, batch, offsets)
                 guesses.append(coordinates("placement", pooled))
                 targets.append(target)
-            out["placement"] = {"rows": rows, "prediction": np.concatenate(guesses),
-                                "target": np.concatenate(targets)}
-    return out
+            for h, out in enumerate(outs):
+                out["placement"] = {"rows": rows, "prediction": np.concatenate([g[h] for g in guesses]),
+                                    "target": np.concatenate(targets),
+                                    "shift": np.array(layout.shift / layout.side)}
+    return outs if several else outs[0]
 
 
 def miou(counts):
@@ -323,7 +328,7 @@ def per_image(task, output, heads):
             low, high = PAIRS[axis]
             pair = output["prediction"][:, [low, high], r]
             middle = output["target"][:, [low, high], a].mean(1)
-            moved = 100 * (pair[:, 1] - pair[:, 0]) / (SHIFT / SIDE)
+            moved = 100 * (pair[:, 1] - pair[:, 0]) / float(output["shift"])
             values[f"tracking_{key}"] = moved[:, a]
             values[f"leak_{key}"] = moved[:, 1 - a]
             clear = np.where(np.abs(moved[:, a]) < NO_MOVEMENT, 0, moved[:, a])
@@ -366,21 +371,24 @@ def compare(task, first, second, heads):
     }
 
 
-def do_dense_prediction(model, task, intervention=None, data=None, heads=None, limit=None, batch_size=64):
+def do_dense_prediction(model, task, intervention=None, data=None, heads=None, limit=None, batch_size=64,
+                        size=pets.SIZE):
     """Score one dense task with its frozen head.
 
     model         a key of backbones.MODELS, or a Backbone.
     task          "segmentation", "box_centre" or "placement".
     intervention  None for the unedited model, a name in backbones.CONDITIONS, or a function
                   that takes the raw model and returns a context manager.
-    data, heads   default to the prepared Pets arrays and the frozen heads in the repo.
+    data, heads   default to the prepared Pets arrays and the frozen heads in the repo, both at
+                  this input size. Pass load_heads(name) to use the 224 px heads at another size.
     limit         use only the first images of the test order.
+    size          input size in pixels: 224, 320 or 448.
 
     Returns {"metrics": {name: (value, standard error)}, "output": per-image arrays,
     "heads": digest}. Pass two outputs to compare() for a paired difference.
     """
     backbone = model if isinstance(model, Backbone) else load_backbone(model)
-    data = pets.load() if data is None else data
-    heads = load_heads(backbone.name) if heads is None else heads
+    data = pets.load(size=size) if data is None else data
+    heads = load_heads(backbone.name, data.size) if heads is None else heads
     output = predict(backbone, data, heads, (task,), intervention, limit, batch_size)[task]
     return {"metrics": summarise(task, output, heads), "output": output, "heads": heads.digest()}

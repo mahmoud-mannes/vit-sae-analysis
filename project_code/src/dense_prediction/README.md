@@ -36,7 +36,7 @@ vector per image with no slot information, so position has to come from the feat
 the column axis, which makes both of them axis-specific. The prefix token is CLS, except on reg1-gap, where it
 is the register. `suite.per_image` defines every metric.
 
-Models: the ten of the RB runs (`backbones.MODELS`), at 224 px in float32. Named conditions: `off` (no
+Models: the ten of the RB runs (`backbones.MODELS`), in float32, at 224 px unless you pass a `size`. Named conditions: `off` (no
 rotations, zeroed embedding, or both on the hybrid), `rope_off`, `ape_off`, and `from_6` (rotations off in blocks 0-5).
 
 ## Protocol, fixed on 22 December 2026 before the first run
@@ -67,12 +67,35 @@ How to read a result:
 - `error` on a frozen head also rises when an edit shifts all predictions by the same amount. `tracking` does
   not, so it is the main number for position.
 
+## Larger inputs, fixed on 22 December 2026 before the first run at 320 or 448 px
+
+`pets.load(size=448)` and `do_dense_prediction(..., size=448)` run the same tasks on a 28 x 28 grid (320 px: 20 x 20).
+
+- **Same targets.** Splits, box centres and the list of usable images come from the 224 px arrays.
+- **Placement.** At 448 px the scene is the 224 px one at twice the resolution: a pet of 16 patches that moves
+  by 8. The 20 x 20 grid cannot hold it exactly, so 320 px uses a pet of 12 patches that moves by 6. `tracking`
+  is a share of the true move, so it can be compared between sizes.
+- **Two heads on the same features.** The *224 heads* are the frozen ones, carried over unchanged. They ask the
+  extrapolation question: does what was learned at 224 px still work on a larger grid? The *own* heads are
+  trained on the intact model at the new size. They ask what the features contain there.
+- **Position code.** Learned embeddings are interpolated to the new grid. In the three naver models (`naver`,
+  `small`, `rope_ape`) the rotations count in patches, so a larger grid holds offsets they never saw. `reg1_gap`
+  and `DINOv3` rescale their coordinates to the image, so their offsets stay in the range they know. Read these
+  two groups separately.
+
+Checks: 2 and 3 above at every size, and the per-batch SSDC at 320 px within 0.001 of RB-7a.
+
+How to read it: a drop with the 224 heads but not with the own heads means the features still hold the
+information in a form the old head cannot read. A drop with both means the features lost it. Losses under
+`off` and `from_6` are compared between sizes within one model, on the same test images.
+
 ## Reproduce
 
 ```bash
 cd project_code/src
 export DENSE_DATA=/some/scratch/pets      # arrays, about 1.4 GB, plus the 810 MB download
 python -m dense_prediction.run_baselines --out OUT
+python -m dense_prediction.run_baselines --out OUT --size 448      # 5.5 GB of arrays more; needs the 224 heads
 ```
 
 The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`.

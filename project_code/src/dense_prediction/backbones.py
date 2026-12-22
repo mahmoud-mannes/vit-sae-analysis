@@ -1,4 +1,4 @@
-"""The ten 224 px backbones, one place to read them, and the position-removal conditions."""
+"""The ten backbones, one place to read them, and the position-removal conditions."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -69,7 +69,10 @@ class Backbone:
         seen = []
         handle = self.tap.register_forward_hook(lambda module, args, out: seen.append(out))
         try:
-            self.model(x) if self.source == "timm" else self.model(pixel_values=x)
+            if self.source == "timm":
+                self.model(x)  # loaded with dynamic_img_size, so any multiple of 16 px works
+            else:
+                self.model(pixel_values=x, interpolate_pos_encoding=x.shape[-1] != 224)
         finally:
             handle.remove()
         if len(seen) != 1:
@@ -77,17 +80,18 @@ class Backbone:
         return seen[0]
 
 
-def load_backbone(name, device=None):
-    """Load one of MODELS at 224 px in float32."""
+def load_backbone(name, device=None, size=224):
+    """Load one of MODELS in float32. size only sets the model's own ImageNet preprocessing."""
     checkpoint, family = MODELS[name]
     if name == "supervised":
         model, processor, source = load_ape(checkpoint, device)
+        processor.size = {"height": size, "width": size}
         mean, std = processor.image_mean, processor.image_std
     else:
         import timm
 
         loader = load_ape_timm if family == "ape" else load_rope
-        model, processor, source = loader(checkpoint, device, input_size=224)
+        model, processor, source = loader(checkpoint, device, input_size=size)
         config = timm.data.resolve_model_data_config(model)
         mean, std = config["mean"], config["std"]
     return Backbone(name, model, source, family, tuple(mean), tuple(std), processor)
