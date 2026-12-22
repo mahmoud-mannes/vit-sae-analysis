@@ -209,7 +209,26 @@ def test_which_rotations_count_in_patches():
         rope = timm.create_model(checkpoint, pretrained=False, depth=1, dynamic_img_size=True).eval().rope
         per_patch = torch.allclose(turns(rope, 14, 1), turns(rope, 28, 1), atol=1e-4)
         per_share = torch.allclose(turns(rope, 14, 1), turns(rope, 28, 2), atol=1e-4)
-        assert (per_patch, per_share) == ((name in ("naver", "small", "rope_ape")), name in ("reg1_gap", "DINOv3")), name
+        assert per_patch == (name in ("naver", "small", "rope_ape")), name
+        assert per_share == (name in ("reg1_gap", "DINOv3")), name
+
+
+def test_single_heads_lose_their_rotations(fitted, data):
+    backbone, _ = fitted["rope"]
+    x = backbone.normalise(data.images[:2])
+
+    def tokens(heads, window=range(6)):
+        with torch.no_grad(), suite.applied(backbone, lambda model: backbones.heads_off(backbone, heads, window)):
+            return backbone.features(x)
+
+    with torch.no_grad(), suite.applied(backbone, "from_6"):
+        recovery = backbone.features(x)
+    assert torch.equal(tokens({}), recovery)
+    one = tokens({7: [0]})
+    assert not torch.allclose(one, recovery, atol=1e-5) and not torch.allclose(one, tokens({7: [1]}), atol=1e-5)
+    with torch.no_grad(), backbones.rope_off(backbone, [0, 1, 2, 3, 4, 5, 7]):
+        whole_block = backbone.features(x)
+    assert torch.allclose(tokens({7: [0, 1]}), whole_block, atol=1e-5)
 
 
 def test_box_centre_uses_the_tight_foreground_box():
@@ -433,7 +452,8 @@ def test_ssdc_rules_use_the_published_shuffles(family, size):
     assert predict is rules.predict
     backbone = tiny(family)
     rng = np.random.default_rng(1)
-    images = [{"image": Image.fromarray(rng.integers(0, 255, (256, 256, 3), np.uint8)), "label": 0} for _ in range(10)]
+    noise = [rng.integers(0, 255, (256, 256, 3), np.uint8) for _ in range(10)]
+    images = [{"image": Image.fromarray(array), "label": 0} for array in noise]
     if family == "transformers":
         processor = ViTImageProcessor(size={"height": size, "width": size})
     else:
@@ -458,3 +478,23 @@ def test_ssdc_anchors_are_found_for_every_model():
     assert abs(anchors("naver")["from_6", "image", SEEDS[0]] - 0.692687) < 1e-5
     assert {len(anchors(name, 320)) for name in ("naver", "small", "reg1_gap")} == {3}
     assert anchors("sam", 320) == {} and anchors("naver", 448) == {}
+
+
+def test_head_scan_on_a_tiny_model(fitted, monkeypatch):
+    from experiments import ssdc_rpi_rules as rules
+
+    for name, heads in (("naver", 12), ("small", 6), ("reg1_gap", 12)):
+        for size in (224, 320):
+            known = rules.published_heads(name, size)
+            assert {f"{b}_{h}" for b in range(6, 11) for h in range(heads)} <= set(known)
+    import timm
+
+    rng, backbone = np.random.default_rng(1), fitted["rope"][0]
+    images = [{"image": Image.fromarray(rng.integers(0, 255, (256, 256, 3), np.uint8)), "label": 0} for _ in range(6)]
+    processor = timm.data.create_transform((3, 224, 224), is_training=False)
+    monkeypatch.setattr(backbone, "processor", processor)
+    monkeypatch.setattr(rules, "load_backbone", lambda name, size: backbone)
+    record = rules.scan_heads("small", images, blocks=range(6, 8), check=1)
+    assert set(record["ssdc"]) == {"from_6", "6_0", "6_1", "7_0", "7_1"} and len(set(record["ssdc"].values())) == 5
+    assert set(record["gap_to_published"]) == {f"from_6/batch/{rules.SEEDS[0]}", f"6_0/batch/{rules.SEEDS[0]}"}
+    rules.show(record)

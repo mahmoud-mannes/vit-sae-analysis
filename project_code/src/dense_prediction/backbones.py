@@ -118,6 +118,35 @@ def rope_off(backbone, blocks=None):
 
 
 @contextmanager
+def heads_off(backbone, heads, window=range(6)):
+    """No rotations in the window and, after it, in single heads: {block: [head, ...]} (RB-0 and RB-7a arms)."""
+
+    def hook_for(chosen):
+        def hook(module, args, kwargs):
+            table = kwargs["rope"]  # [patches, sines then cosines], shared by the heads
+            if table.dim() != 2:
+                raise RuntimeError("expected one rotary table for all heads")
+            sin, cos = table.chunk(2, -1)
+            still = torch.cat([torch.zeros_like(sin), torch.ones_like(cos)], -1)
+            pick = torch.zeros(module.num_heads, 1, 1, dtype=torch.bool, device=table.device)
+            pick[list(chosen)] = True
+            return args, {**kwargs, "rope": torch.where(pick, still, table)}
+
+        return hook
+
+    with rope_off(backbone, window):
+        handles = [
+            backbone.blocks[block].attn.register_forward_pre_hook(hook_for(chosen), with_kwargs=True)
+            for block, chosen in heads.items()
+        ]
+        try:
+            yield
+        finally:
+            for handle in handles:
+                handle.remove()
+
+
+@contextmanager
 def ape_off(backbone):
     """The whole learned position embedding set to zero, as in the RB runs."""
     model = backbone.model
