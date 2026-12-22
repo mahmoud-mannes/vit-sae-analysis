@@ -88,6 +88,7 @@ def evaluate_effective_rank(
     center=False,
     half=True,
     num_workers=None,
+    per_image=False,
 ):
     """Per layer effective rank over a streamed image sample.
 
@@ -106,7 +107,7 @@ def evaluate_effective_rank(
     store = {"sum": {}, "count": {}}
     handles = _register_block_hooks(model, source, store, center)
     try:
-        predict(model, dataloader, source, RPI, magnitude, half=half)
+        predict(model, dataloader, source, RPI, magnitude, half=half, per_image=per_image)
     finally:
         for handle in handles:
             handle.remove()

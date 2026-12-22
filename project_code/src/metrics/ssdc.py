@@ -194,7 +194,8 @@ def evaluate_ssdc(
     n_prefix=None,
     half=True,
     num_workers=None,
-    interpolate_pos_encoding=False
+    interpolate_pos_encoding=False,
+    per_image=False,
 ):
     """Compute per layer SSDC for a model over a streamed image sample.
 
@@ -208,6 +209,8 @@ def evaluate_ssdc(
     -----
     - RPI and magnitude are forwarded to predict, which installs the random
       permutation hook and the positional scaling for those interventions.
+    - per_image=True gives every image its own RPI permutation. The default keeps
+      the original rule, one permutation per batch.
     - number_images caps how much of the (streaming) split is consumed. The
       reference curves were produced from a sample on this order; larger samples
       give smoother estimates at higher cost.
@@ -226,7 +229,8 @@ def evaluate_ssdc(
     accumulator = SSDCAccumulator(n_prefix=n_prefix, spatial_metric=metric)
     handles = _register_ssdc_accumulator_hooks(model, source, accumulator)
     try:
-        predict(model, dataloader, source, RPI, magnitude, half=half, interpolate_pos_encoding=interpolate_pos_encoding)
+        predict(model, dataloader, source, RPI, magnitude, half=half,
+                interpolate_pos_encoding=interpolate_pos_encoding, per_image=per_image)
     finally:
         for handle in handles:
             handle.remove()

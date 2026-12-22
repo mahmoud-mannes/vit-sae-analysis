@@ -21,12 +21,14 @@ def activation_extraction(
     shuffle: bool = False,  
     dataset=None,
     block: str = None,
-    interpolate_pos_encoding: bool = False) -> torch.Tensor:
+    interpolate_pos_encoding: bool = False,
+    per_image: bool = False) -> torch.Tensor:
 
     """ Activation extraction from desired layer residual stream input
 
     layer: the layer from which input activations will be extracted 
     RPI: whether Random Permutation at Inference will be applied at inference
+    per_image: under RPI, permute every image separately instead of once per batch
     block: the block from which input activations will be extracted (residual, attention, mlp) with None defaulting
     to residual stream input
 
@@ -71,7 +73,7 @@ def activation_extraction(
     DL = prep_data(dataset, processor, source, number_images = number_images, batch_size = 500, half = False)
 
     # Run inference
-    predict(model, DL, source, half = False, RPI = RPI, interpolate_pos_encoding = interpolate_pos_encoding)
+    predict(model, DL, source, half = False, RPI = RPI, interpolate_pos_encoding = interpolate_pos_encoding, per_image = per_image)
     handle.remove()
 
     return torch.cat(activation_list, dim=0).reshape(-1, d_model).contiguous()
@@ -89,11 +91,13 @@ def activation_extraction_memmap(
     block: str = None, 
     path: str = None, 
     verbose: bool = False,
-    interpolate_pos_encoding: bool = False) -> np.memmap:
+    interpolate_pos_encoding: bool = False,
+    per_image: bool = False) -> np.memmap:
     """ Activation extraction from desired block input, appending them to a memory-mapped file
 
     layer: the layer from which input activations will be extracted 
     RPI: whether Random Permutation at Inference will be applied at inference
+    per_image: under RPI, permute every image separately instead of once per batch
     block: the block from which input activations will be extracted (residual, attention, mlp) with None defaulting
     to residual stream input
 
@@ -141,7 +145,7 @@ def activation_extraction_memmap(
 
 
     # Run inference
-    predict(model, DL, source, half = False, RPI = RPI, verbose = verbose, interpolate_pos_encoding = interpolate_pos_encoding)
+    predict(model, DL, source, half = False, RPI = RPI, verbose = verbose, interpolate_pos_encoding = interpolate_pos_encoding, per_image = per_image)
     handle.remove()
     binary_file.close()
 
