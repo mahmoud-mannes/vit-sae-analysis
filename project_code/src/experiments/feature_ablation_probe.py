@@ -103,7 +103,8 @@ def resolve_probe_layers(probe_layers, layer, n_layers):
 
 
 def capture_activations(
-    model, source, batches, layer, block, n_prefix, RPI=True, rpi_seed=0, drop_prefix=False
+    model, source, batches, layer, block, n_prefix, RPI=True, rpi_seed=0, drop_prefix=False,
+    per_image=False,
 ):
     """Collect one site's activations for every cached image as a CPU float32 tensor.
 
@@ -134,7 +135,7 @@ def capture_activations(
 
     handles = [target.register_forward_hook(hook)]
     if RPI:
-        handles.append(install_seeded_rpi_hook(model, source, rpi_seed))
+        handles.append(install_seeded_rpi_hook(model, source, rpi_seed, per_image))
     try:
         run_forward(model, source, batches)
     finally:
@@ -182,6 +183,7 @@ def measure_layer(exp, probe_layer, probe_block, cfg):
         acts = capture_activations(
             exp.model, exp.source, exp.batches, probe_layer, probe_block, exp.n_prefix,
             RPI=cfg["RPI"], rpi_seed=cfg["rpi_seed"], drop_prefix=False,
+            per_image=cfg["per_image"],
         )
         detail = fit_classification_probe(
             acts, cfg["lr"], cfg["passes"], cfg["batch_size"], cfg["weight_decay"],
@@ -193,12 +195,14 @@ def measure_layer(exp, probe_layer, probe_block, cfg):
     train_acts = capture_activations(
         exp.model, exp.source, exp.batches, probe_layer, probe_block, exp.n_prefix,
         RPI=cfg["RPI"], rpi_seed=cfg["rpi_seed"], drop_prefix=True,
+        per_image=cfg["per_image"],
     ).numpy()
     if cfg["RPI"]:
         # Test on a different permutation than the one the probe was trained on.
         eval_acts = capture_activations(
             exp.model, exp.source, exp.batches, probe_layer, probe_block, exp.n_prefix,
             RPI=True, rpi_seed=cfg["rpi_seed"] + 1, drop_prefix=True,
+            per_image=cfg["per_image"],
         ).numpy()
     else:
         eval_acts = train_acts
@@ -272,6 +276,7 @@ def run_all(
     tag="",
     save=True,
     do_plot=False,
+    per_image=False,
 ):
     """Run every condition, probe it, and return {metadata, conditions, curves, summary, details}.
 
@@ -283,6 +288,7 @@ def run_all(
     probe_block     stream to read: "residual" | "attention" | "mlp"; None -> the ablated block.
     probe_*         classification probe training settings (defaults: docs/LINEAR_PROBE.md).
     alpha_grid, split_seed   regression probe: ridge alphas and the image split seed.
+    per_image       give every image its own RPI permutation instead of one per batch.
     tag             appended to the results file name, to keep runs with different probe settings apart.
 
     out["curves"][condition] is the score at each probed layer (peak accuracy, or mean test R^2);
@@ -307,7 +313,7 @@ def run_all(
     )
     layers = resolve_probe_layers(probe_layers, exp.layer, exp.n_layers)
     cfg = {
-        "mode": probe_mode, "RPI": bool(RPI), "rpi_seed": int(rpi_seed),
+        "mode": probe_mode, "RPI": bool(RPI), "rpi_seed": int(rpi_seed), "per_image": bool(per_image),
         "lr": probe_lr, "passes": probe_passes, "batch_size": probe_batch_size,
         "weight_decay": probe_weight_decay, "val_fraction": probe_val_fraction,
         "probe_seed": probe_seed, "split_seed": split_seed,
@@ -346,6 +352,7 @@ def run_all(
         **exp.metadata(),
         "RPI": bool(RPI),
         "rpi_seed": int(rpi_seed),
+        "rpi_per_image": bool(per_image),
         "probe_mode": probe_mode,
         "probe_block": probe_block,
         "probe_layers": layers,

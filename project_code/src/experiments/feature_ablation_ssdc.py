@@ -91,6 +91,7 @@ import common
 from interventions.ablation import num_blocks
 from main import load_models
 from main.load_models import get_patch_embed_conv, num_prefix_tokens
+from main.model import permute_patches
 from metrics.ssdc import SSDCAccumulator, _register_ssdc_accumulator_hooks
 from SAE_causal.feature_ablation import ablate_features, load_top_features
 
@@ -450,21 +451,19 @@ def ablation_context(model, source, model_type, sae, layer, block, condition):
 # Running the model on cached batches
 # --------------------------------------------------------------------------- #
 
-def install_seeded_rpi_hook(model, source, seed):
+def install_seeded_rpi_hook(model, source, seed, per_image=False):
     """Random Permutation at Inference, like main.model.predict, but seeded.
 
     Every forward pass (one batch) draws a fresh permutation of the patch tokens
-    right after the patch embedding. Because the generator is created from `seed`
+    right after the patch embedding, or one per image with per_image=True.
+    Because the generator is created from `seed`
     here, every condition (and every layer probed) sees the same sequence of
     permutations as long as it runs the same batches.
     """
     generator = torch.Generator().manual_seed(int(seed))
 
     def hook(module, inputs, output):
-        batch, channels, height, width = output.shape
-        flat = output.reshape(batch, channels, -1)
-        permutation = torch.randperm(height * width, generator=generator).to(output.device)
-        return flat[:, :, permutation].reshape(batch, channels, height, width)
+        return permute_patches(output, per_image=per_image, generator=generator)
 
     return get_patch_embed_conv(model, source).register_forward_hook(hook)
 
@@ -489,6 +488,7 @@ def evaluate_ssdc_on_batches(
     RPI=True,
     rpi_seed=0,
     metric="manhattan",
+    per_image=False,
 ):
     accumulator = SSDCAccumulator(
         n_prefix=num_prefix_tokens(model, source),
@@ -501,7 +501,7 @@ def evaluate_ssdc_on_batches(
 
     if RPI:
         handles.append(
-            install_seeded_rpi_hook(model, source, rpi_seed)
+            install_seeded_rpi_hook(model, source, rpi_seed, per_image)
         )
 
     try:
@@ -521,6 +521,7 @@ def run_condition(
     RPI=True,
     rpi_seed=0,
     metric="manhattan",
+    per_image=False,
 ):
     with ablation_context(
         model, source, model_type, sae, layer, block, condition
@@ -532,6 +533,7 @@ def run_condition(
             RPI=RPI,
             rpi_seed=rpi_seed,
             metric=metric,
+            per_image=per_image,
         )
 
 
@@ -748,6 +750,7 @@ def run_all(
     tag="",
     save=True,
     do_plot=False,
+    per_image=False,
 ):
     """Run every condition and return {metadata, conditions, curves, summary}.
 
@@ -761,6 +764,7 @@ def run_all(
     exclude_positional_from_random  draw random features only from non-positional ones.
     RPI / rpi_seed        SSDC under Random Permutation at Inference; the permutation sequence is
                           the same for every condition.
+    per_image             give every image its own RPI permutation instead of one per batch.
     output_dir            None -> <repo>/results/ (scratch, git-ignored); figures go to results/figures/.
     tag                   appended to the results file name (keeps runs with different settings apart).
     """
@@ -790,6 +794,7 @@ def run_all(
         curves[condition.name] = run_condition(
             exp.model, exp.source, exp.model_type, exp.batches, exp.sae,
             exp.layer, exp.block, condition, RPI=RPI, rpi_seed=rpi_seed, metric=metric,
+            per_image=per_image,
         )
         print("   ", [round(x, 3) for x in curves[condition.name]], f"({time.time() - start:.1f}s)")
 
@@ -798,6 +803,7 @@ def run_all(
         **exp.metadata(),
         "RPI": bool(RPI),
         "rpi_seed": int(rpi_seed),
+        "rpi_per_image": bool(per_image),
         "metric": metric,
         "conditions": {c.name: c.spec() for c in exp.conditions},
         "curves": curves,
@@ -924,6 +930,8 @@ def add_shared_cli_args(parser):
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--no-rpi", action="store_true", help="evaluate on unpermuted (clean) inputs")
     parser.add_argument("--rpi-seed", type=int, default=0)
+    parser.add_argument("--rpi-per-image", action="store_true",
+                        help="permute every image separately instead of once per batch")
     parser.add_argument("--data-seed", type=int, default=0)
     parser.add_argument("--hf-token", default=None)
 
@@ -946,7 +954,7 @@ def shared_kwargs_from_args(args):
         exclude_positional_from_random=args.exclude_positional_from_random,
         condition_seed=args.condition_seed, resolution=args.resolution,
         number_images=args.number_images, batch_size=args.batch_size,
-        RPI=not args.no_rpi, rpi_seed=args.rpi_seed,
+        RPI=not args.no_rpi, rpi_seed=args.rpi_seed, per_image=args.rpi_per_image,
         data_seed=args.data_seed, hf_token=args.hf_token, output_dir=args.output_dir,
         tag=args.tag, save=not args.no_save, do_plot=args.plot,
     )

@@ -1,17 +1,33 @@
 import torch
 
-def predict(model, dataloader, source, RPI= False, magnitude = 1.0, half = True, verbose = False, interpolate_pos_encoding=False):
+def permute_patches(output, per_image = False, generator = None):
+  """Shuffle the patches of a patch embedding output [B, C, H, W] (RPI).
+
+  per_image=False: one permutation shared by the whole batch.
+  per_image=True:  a new permutation for every image, drawn in image order, so an image's
+                   shuffle depends on the seed and its position in the stream, not on batch size.
+
+  A shared permutation leaves the scrambled content's own similarity structure in the
+  batch averaged similarity matrix that SSDC reads. Per image shuffles average it out.
+  """
+  B, C, H, W = output.shape
+  out = output.reshape(B, C, H * W)
+  if per_image:
+    perm = torch.stack([torch.randperm(H * W, generator = generator) for _ in range(B)])
+    out = out.gather(2, perm[:, None].expand(B, C, H * W).to(out.device))
+  else:
+    out = out[:, :, torch.randperm(H * W, generator = generator)]
+  return out.reshape(B, C, H, W)
+
+def predict(model, dataloader, source, RPI= False, magnitude = 1.0, half = True, verbose = False, interpolate_pos_encoding=False, per_image = False):
+  """Top-1 accuracy over a dataloader, optionally under RPI (see permute_patches for per_image)."""
   device = "cuda" if torch.cuda.is_available() else "cpu"
 
   # Attach hook to apply RPI intervention
 
   if RPI:
     def RPI_hook(module, input, output):
-      B, C, H, W = output.shape
-      out = output.view(B, C, -1).contiguous()
-
-      perm = torch.randperm(out.shape[-1])
-      return out[:,:,perm].view(B,C,H,W)
+      return permute_patches(output, per_image = per_image)
 
     # Locate the patch embedding conv robustly (attribute names differ across
     # transformers versions and between transformers and timm).
