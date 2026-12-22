@@ -121,4 +121,5 @@ python -m dense_prediction.run_baselines --out OUT
 python -m dense_prediction.run_baselines --out OUT --size 448      # 5.5 GB of arrays more; needs the 224 heads
 ```
 
-The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`.
+The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`, next to the
+[results](../../../results/runs/oxford_pets/dense_prediction/README.md).

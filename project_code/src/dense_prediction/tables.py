@@ -32,7 +32,7 @@ def table(header, rows):
 
 
 def pm(pair, digits=1):
-    return f"{pair[0]:.{digits}f} ± {pair[1]:.{digits}f}"
+    return f"{round(pair[0], digits) + 0.0:.{digits}f} ± {pair[1]:.{digits}f}"  # + 0.0 turns -0.0 into 0.0
 
 
 def segmentation(found):
@@ -45,6 +45,8 @@ def segmentation(found):
 
 
 def placement(found, readout="pooled"):
+    """Without position tracking is 0, which the "no movement" checks cover."""
+
     def cells(result):
         return [pm(result["placement"][f"tracking_{readout}_{axis}"]) if result else "" for axis in "yx"]
 
@@ -52,9 +54,8 @@ def placement(found, readout="pooled"):
     for r in found:
         weak = [axis for axis in "yx" if not r["usable"][f"placement {readout}_{axis}"]]
         rows.append([NAMES[r["model"]] + (f" ({'/'.join(weak)} not usable)" if weak else ""),
-                     *cells(r["results"]["intact"]), *cells(r["results"]["off"]), *cells(r["results"].get("from_6"))])
-    return table(["Model", "Intact, rows", "Intact, columns", "No position, rows", "No position, columns",
-                  "Recovery, rows", "Recovery, columns"], rows)
+                     *cells(r["results"]["intact"]), *cells(r["results"].get("from_6"))])
+    return table(["Model", "Intact, rows", "Intact, columns", "Recovery, rows", "Recovery, columns"], rows)
 
 
 def hybrid(found):

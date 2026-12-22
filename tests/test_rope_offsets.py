@@ -61,6 +61,16 @@ def test_architecture_and_cleanup(name):
             result[:, 1, 1:], full @ v[:, 1], atol=2e-6, rtol=1e-5
         )
 
+        for arm, first in (("late_none", 6), ("late_both", 6), ("intact_both", 0)):
+            expanded = {i: tables[6] for i in range(first, 12)}
+            with att.intervention(model, name, arm, expanded):
+                assert [
+                    i for i, b in enumerate(model.blocks) if "forward" in vars(b.attn)
+                ] == list(range(first, 12))
+                assert [
+                    i for i, b in enumerate(model.blocks) if b._forward_pre_hooks
+                ] == list(range(first))
+                assert model(x).shape == (1, 1000)
         with att.intervention(model, name, "both", tables, [(6, 1)]):
             assert "forward" in vars(a) and "forward" not in vars(model.blocks[7].attn)
             assert model(x).shape == (1, 1000)
@@ -94,6 +104,14 @@ def test_signed_offset_controls():
     assert row[14, 1] == 1 and col[14, 1] == -100
     assert row[0, 195] == -13 and col[0, 195] == -1300
     shuffled = att.lookup(table, "scrambled")[0]
+    asymmetric = table.float().square() + table
+    both = att.lookup(asymmetric, "both")
+    torch.testing.assert_close(
+        att.lookup(asymmetric, "flipped"), both.transpose(-2, -1)
+    )
+    torch.testing.assert_close(
+        att.lookup(asymmetric, "symmetric"), (both + both.transpose(-2, -1)) / 2
+    )
     assert not torch.equal(shuffled, row + col)
     assert torch.equal(shuffled, -shuffled.T)
     assert sorted(shuffled[::14, 0].tolist()) == list(range(14))
@@ -191,12 +209,14 @@ def test_driver_resume_and_anchors(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "intervention", lambda *a: nullcontext())
     monkeypatch.setattr(run, "ssdc11", lambda *a: 0.1)
     monkeypatch.setattr(
-        run, "fit_tables", lambda *a: {b: torch.zeros(2, 6, 27) for b in att.BLOCKS}
+        run,
+        "fit_tables",
+        lambda *a, blocks, intact: {b: torch.zeros(2, 6, 27) for b in blocks},
     )
     args = (model, "small", batches, batches, anchors, singles, refs, tmp_path, [])
     run.lock_run(tmp_path, {"revision": 1})
     summary = run.evaluate(*args)
-    assert len(summary["top1_pct"]) == 26
+    assert len(summary["top1_pct"]) == 31
     assert all(abs(v - truth.mean() * 100) < 1e-7 for v in summary["top1_pct"].values())
     assert all(v["estimate"] == 0 for v in summary["paired_points"].values())
     monkeypatch.setattr(
@@ -228,7 +248,7 @@ def test_environment_stops_before_loading(monkeypatch):
 def test_effect_scales_and_overshoot():
     yes = np.ones(10, dtype=np.int8)
     no = np.zeros_like(yes)
-    scores = {k: yes for k in (*att.BASELINES, *att.EDITS)}
+    scores = {k: yes for k in (*att.BASELINES, *att.EDITS, *att.EXTENDED)}
     scores.update(
         floor=np.array([1] * 5 + [0] * 5), none=no, both=np.array([1] * 9 + [0])
     )
@@ -247,3 +267,146 @@ def test_effect_scales_and_overshoot():
         ]
         is None
     )
+
+
+def test_paper_decision_thresholds():
+    def hits(k):
+        return (np.arange(5000) < k).astype(np.int8)
+
+    scores = {
+        "window": hits(4000),
+        "none": hits(1000),
+        "scrambled": hits(2000),
+        "flipped": hits(2500),
+        "symmetric": hits(2999),
+    }
+    for k, expected in [
+        (1999, "no"),
+        (2000, "partial"),
+        (2999, "partial"),
+        (3000, "passes"),
+    ]:
+        scores["both"] = hits(k)
+        assert protocol.reading(scores)["decision"] == expected
+    scores["flipped"] = hits(2999)
+    assert protocol.reading(scores)["decision"] == "inconclusive_controls"
+    scores["none"] = scores["window"]
+    assert protocol.reading(scores)["decision"] == "undefined"
+
+
+def test_a100_anchor_fallback():
+    anchors = {k: np.zeros(5000, dtype=np.int8) for k in att.BASELINES}
+    results = {k: {"hits": v.copy(), "batch": 0.001} for k, v in anchors.items()}
+    refs = {k: {"ssdc": [0.0] * 12} for k in ("baseline", "floor", "Cref")}
+    results["window"]["hits"][:5] = 1
+    assert run.validate_anchors(results, anchors, refs)["window"]["mismatches"] == 5
+    results["window"]["hits"][5] = 1
+    with pytest.raises(AssertionError):
+        run.validate_anchors(results, anchors, refs)
+    results["window"]["hits"][5] = 0
+    results["floor"]["batch"] = 0.00101
+    with pytest.raises(AssertionError):
+        run.validate_anchors(results, anchors, refs)
+
+
+def test_three_model_rule(tmp_path, monkeypatch):
+    import json
+
+    from experiments.rope.p4_offsets.controls import verdict
+
+    def clean(n):
+        return (np.arange(5000) < n).astype(np.int8)
+
+    anchors = {"baseline": clean(4200), "window": clean(3000), "floor": clean(1200)}
+    monkeypatch.setattr(verdict, "read_references", lambda path, name: (anchors, {}))
+    for name in att.MODELS:
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "manifest.json").write_text(json.dumps({run.OFFICIAL: "synthetic"}))
+        refs = {k: {"ssdc": [0.0] * 12} for k in ("baseline", "floor", "Cref")}
+        (tmp_path / f"w8_partA_{name}.json").write_text(
+            json.dumps({"conditions": refs})
+        )
+        values = {
+            **anchors,
+            "both": clean(2800),
+            "none": clean(1500),
+            "scrambled": clean(1750),
+            "flipped": clean(1900),
+            "symmetric": clean(2799),
+        }
+        for k, v in values.items():
+            np.savez(folder / (k + ".npz"), hits=v, batch=0.0)
+    assert verdict.verdict(tmp_path, tmp_path)["all_three_pass"]
+    np.savez(tmp_path / "reg1_gap/flipped.npz", hits=clean(2799), batch=0.0)
+    assert not verdict.verdict(tmp_path, tmp_path)["all_three_pass"]
+
+
+def test_paired_summary_miou():
+    from experiments.rope.p4_offsets.controls.report import ARMS, miou
+
+    assert ARMS == (*att.BASELINES, *att.EDITS, *att.EXTENDED)
+    matrix = np.array([[10, 0, 0, 10], [10, 10, 10, 10]], dtype=np.uint16)
+    np.testing.assert_allclose(miou(matrix), [100, 100 / 3])
+
+
+def test_staged_slice_order_and_provenance(tmp_path, monkeypatch):
+    import json
+
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    pytest.importorskip("datasets")
+    from experiments.rope.p4_offsets.controls import stage, staged
+
+    (tmp_path / "data").mkdir()
+    items = []
+    for i, (filename, _) in enumerate(stage.SHARDS):
+        p = tmp_path / filename
+        pq.write_table(pa.table({"id": np.arange(3572) + 3572 * i}), p)
+        items.append((filename, stage.sha(p)))
+    with pytest.raises(ValueError, match="pinned"):
+        stage.combine(tmp_path, items)
+    monkeypatch.setattr(stage, "SHARDS", tuple(items))
+    monkeypatch.setattr(staged, "SHARDS", tuple(items))
+    stage.combine(tmp_path, items)
+    info = staged.verify(tmp_path)
+    assert [s["rows"] for s in info["shards"]] == [3572, 1428]
+    np.testing.assert_array_equal(
+        pq.read_table(tmp_path / "official.parquet")["id"].to_numpy(), np.arange(5000)
+    )
+    info["shards"].reverse()
+    (tmp_path / "official.json").write_text(json.dumps(info))
+    with pytest.raises(ValueError, match="validation slice"):
+        staged.verify(tmp_path)
+    (tmp_path / items[1][0]).write_bytes(b"bad shard")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        stage.combine(tmp_path, items)
+
+
+def test_reassemble_held_out_groups(tmp_path, monkeypatch):
+    import json
+
+    from experiments.rope.p4_offsets.controls import classification as c
+
+    x = (np.arange(5000) % 3 == 0).astype(np.int8)
+    refs = {"window": x}
+    singles = {(i, h): x for i in (6, 7, 8) for h in range(6)}
+    monkeypatch.setattr(c, "read_references", lambda *_: (refs, singles))
+    fold = protocol.split_folds(5000)
+    plans = [protocol.groups(x, singles, fold, held) for held in (0, 1)]
+    selection = {"held_out_fold": fold.tolist(), "heads_by_held_out_fold": plans}
+    path = tmp_path / "selection.json"
+    path.write_text(json.dumps(selection))
+    for arm in c.ARMS:
+        np.savez(tmp_path / f"{arm}.npz", hits=x)
+    for label in c.GROUPS:
+        for arm in ("none", "both"):
+            for held in (0, 1):
+                np.savez(tmp_path / f"{label}_{arm}_{held}.npz", hits=x[fold == held])
+    np.testing.assert_array_equal(
+        c.collect(tmp_path, tmp_path, "small"), np.tile(x, (len(c.NAMES), 1))
+    )
+    plans[1]["ranked"].pop()
+    path.write_text(json.dumps(selection))
+    with pytest.raises(ValueError, match="groups changed"):
+        c.collect(tmp_path, tmp_path, "small")

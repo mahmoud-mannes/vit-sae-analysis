@@ -71,10 +71,16 @@ def contrasts(scores):
     r, f = scores["window"], scores["floor"]
     yield "total_recovery", r - f
     yield "full_choice_loss", r - scores["none"]
-    for key in ("row", "col", "both", "scrambled"):
+    for key in ("row", "col", "both", "scrambled", "flipped", "symmetric"):
         yield f"restored_{key}", scores[key] - scores["none"]
         yield f"gap_{key}", r - scores[key]
     yield "both_vs_scrambled", scores["both"] - scores["scrambled"]
+    yield "both_vs_flipped", scores["both"] - scores["flipped"]
+    yield "both_vs_symmetric", scores["both"] - scores["symmetric"]
+    yield "late_choice_loss", r - scores["late_none"]
+    yield "late_restored", scores["late_both"] - scores["late_none"]
+    yield "late_remaining", r - scores["late_both"]
+    yield "intact_cost", scores["baseline"] - scores["intact_both"]
     for group in ("ranked", "random"):
 
         def values(arm, group=group):
@@ -90,6 +96,36 @@ def contrasts(scores):
         np.mean([scores[f"random{i}_none"] for i in range(DRAWS)], axis=0)
         - scores["ranked_none"],
     )
+
+
+def reading(scores):
+    """Prespecified decision on paired official validation correctness, in points."""
+    comparisons = {}
+    for key in ("scrambled", "flipped", "symmetric"):
+        d = 100 * (scores["both"].astype(float) - scores[key].astype(float))
+        se = float(d.std(ddof=1) / np.sqrt(len(d)))
+        comparisons[key] = {
+            "gain_pp": float(d.mean()),
+            "paired_se_pp": se,
+            "above_3se": bool(d.mean() > 3 * se),
+        }
+    loss = int(scores["window"].sum()) - int(scores["none"].sum())
+    gain = int(scores["both"].sum()) - int(scores["none"].sum())
+    if loss <= 0:
+        decision = "undefined"
+    elif 3 * gain < loss:
+        decision = "no"
+    elif 3 * gain < 2 * loss:
+        decision = "partial"
+    elif all(comparisons[k]["above_3se"] for k in ("scrambled", "flipped")):
+        decision = "passes"
+    else:
+        decision = "inconclusive_controls"
+    return {
+        "fraction": gain / loss if loss > 0 else None,
+        "decision": decision,
+        "both_minus": comparisons,
+    }
 
 
 def summarize(scores, draws=4000):
@@ -116,6 +152,7 @@ def summarize(scores, draws=4000):
         for i in range(DRAWS)
     ]
     return {
+        "decision_6_8": reading(scores),
         "descriptive_ratios": {
             "both_over_choice_loss": ratio("restored_both", "full_choice_loss"),
             "choice_loss_over_total": ratio("full_choice_loss", "total_recovery"),

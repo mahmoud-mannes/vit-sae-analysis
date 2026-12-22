@@ -1,0 +1,35 @@
+{
+  "n": 5000,
+  "gap_pp": 35.42,
+  "reading": "fail",
+  "margins": {
+    "remainder_above_two_thirds": {
+      "estimate_pp": 9.726666666666667,
+      "se_pp": 0.3133833818999221
+    },
+    "means_below_ten_percent": {
+      "estimate_pp": -0.37799999999999995,
+      "se_pp": 0.3171427740116769
+    },
+    "remainder_over_means": {
+      "estimate_pp": 29.42,
+      "se_pp": 0.6801361900732893
+    },
+    "patches_over_cls": {
+      "estimate_pp": 33.019999999999996,
+      "se_pp": 0.6962994230769658
+    },
+    "patches_over_remainder": {
+      "estimate_pp": 1.66,
+      "se_pp": 0.2542868702125072
+    },
+    "joint_patch_interaction": {
+      "estimate_pp": -2.26,
+      "se_pp": 0.41111103421884865
+    }
+  },
+  "draws": 4000,
+  "seed": 4132,
+  "valid_fraction_draws": 4000,
+  "intervals_clear_rule": false
+}

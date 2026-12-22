@@ -1,0 +1,283 @@
+{
+  "naver": {
+    "pool": {
+      "controls": true,
+      "direction": true,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "outermost": false
+    },
+    "prefix": {
+      "controls": true,
+      "direction": true,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "over_control",
+          "over_opposite",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "over_control",
+          "over_opposite"
+        ]
+      },
+      "outermost": false
+    },
+    "natural_box": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "outermost": false
+    },
+    "tile_box": {
+      "controls": true,
+      "direction": true,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "outermost": false
+    }
+  },
+  "small": {
+    "pool": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "over_opposite",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "over_opposite",
+          "specificity"
+        ]
+      },
+      "outermost": false
+    },
+    "prefix": {
+      "controls": true,
+      "direction": true,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": true,
+        "matched": true,
+        "failed": []
+      },
+      "outermost": false
+    },
+    "natural_box": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": true,
+        "matched": true,
+        "failed": []
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "over_control"
+        ]
+      },
+      "outermost": false
+    },
+    "tile_box": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "over_opposite",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "copy_gain",
+          "over_control",
+          "over_opposite",
+          "specificity"
+        ]
+      },
+      "outermost": false
+    }
+  },
+  "reg1_gap": {
+    "pool": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": true,
+        "matched": true,
+        "failed": []
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": false,
+        "failed": [
+          "extra_cost"
+        ]
+      },
+      "outermost": false
+    },
+    "prefix": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "extra_cost",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": false,
+        "failed": [
+          "specificity"
+        ]
+      },
+      "outermost": false
+    },
+    "natural_box": {
+      "controls": false,
+      "direction": false,
+      "middle": {
+        "passed": false,
+        "matched": true,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "global_cost",
+          "copy_gain",
+          "over_control",
+          "specificity"
+        ]
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": false,
+        "failed": [
+          "outer_cost",
+          "extra_cost",
+          "global_cost",
+          "copy_gain",
+          "specificity"
+        ]
+      },
+      "outermost": false
+    },
+    "tile_box": {
+      "controls": true,
+      "direction": false,
+      "middle": {
+        "passed": true,
+        "matched": true,
+        "failed": []
+      },
+      "adjacent": {
+        "passed": false,
+        "matched": false,
+        "failed": []
+      },
+      "outermost": false
+    }
+  }
+}

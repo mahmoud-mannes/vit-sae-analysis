@@ -1,0 +1,71 @@
+{
+  "naver": {
+    "probe_nulls_ok": true,
+    "head_rms_matched": true,
+    "max_to_min_head_rms": [
+      1.0080185171469445,
+      1.0069071501166282,
+      1.0002914546997204
+    ],
+    "native_positive_and_all_off_near_zero": true,
+    "primary": {
+      "edge_minus_middle_cost": false,
+      "rescue_over_middle": false,
+      "rescue_over_opposite": true,
+      "clean": true,
+      "global_cost": true,
+      "outer_cost": false,
+      "rescue_gain": false
+    },
+    "functional_tests_pass": false,
+    "full_boundary_claim": false,
+    "refit_null_warnings": [],
+    "row_decodable": true
+  },
+  "small": {
+    "probe_nulls_ok": true,
+    "head_rms_matched": true,
+    "max_to_min_head_rms": [
+      1.0042361562997433,
+      1.0032473795295727,
+      1.0021613013923905
+    ],
+    "native_positive_and_all_off_near_zero": true,
+    "primary": {
+      "edge_minus_middle_cost": false,
+      "rescue_over_middle": false,
+      "rescue_over_opposite": false,
+      "clean": true,
+      "global_cost": false,
+      "outer_cost": false,
+      "rescue_gain": false
+    },
+    "functional_tests_pass": false,
+    "full_boundary_claim": false,
+    "refit_null_warnings": [],
+    "row_decodable": true
+  },
+  "reg1_gap": {
+    "probe_nulls_ok": true,
+    "head_rms_matched": true,
+    "max_to_min_head_rms": [
+      1.0133309767176142,
+      1.0121528974528593,
+      1.0016505502566562
+    ],
+    "native_positive_and_all_off_near_zero": true,
+    "primary": {
+      "edge_minus_middle_cost": false,
+      "rescue_over_middle": false,
+      "rescue_over_opposite": false,
+      "clean": false,
+      "global_cost": false,
+      "outer_cost": false,
+      "rescue_gain": false
+    },
+    "functional_tests_pass": false,
+    "full_boundary_claim": false,
+    "refit_null_warnings": [],
+    "row_decodable": true
+  }
+}
