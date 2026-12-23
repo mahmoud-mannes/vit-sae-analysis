@@ -40,6 +40,7 @@ PyTorch 2.14 (same timm), in float32 at 224; its outputs are in `rope_interventi
 | `w4_verify.py`, `w5_verify.py`, `w6_verify.py` | post-hoc checks recomputed from the JSON outputs |
 | `w7_controls_rope.py` | every head's rotations off in blocks 6-11, in the intact model and after the 0-5 window, with per-image correctness; shuffled rotations against identity; probes by distance to the image border, with and without patch-to-prefix attention |
 | `w7_controls_ape.py` | APE feature edits at block 2, with and without the SAE error: matched random latents, mean ablation, same-patch and other-patch swaps, embedding zeroed or permuted; probes at blocks 2, 6 and 11; DeiT-III baseline |
+| `w7_dense_ape.py` | the same W7 APE interventions scored with frozen Oxford-IIIT Pet heads or ADE20K scene heads; no ImageNet readouts |
 | `w7_merge_reruns.py` | merges the reg1-gap and SAM runs that machine restarts split into several files |
 | `w7_tables.py` | CSV tables behind the paper's W7 figures and appendix tables, plus the patching tables from `causal_followups/` |
 
@@ -81,6 +82,26 @@ and one head's rotations held off in blocks 6-11, against the same window with a
 - `w7_controls_ape.py` needs the SAE weights, which are not in the repository: set `W7_SAE_DIR` to the
   directory with `SAE_residual_APE_2_TOP64*.pt`. The positional feature lists are read from
   `results/runs/SAE_20k_images_analysis/`.
+- `w7_dense_ape.py` reuses the W7 APE condition constructors and the dense suite's frozen heads. Notebook use from `project_code/src`:
+  ```python
+  from experiments.rope.w7_dense_ape import run_model
+  pet_result = run_model("sam", dataset="pets", resolution=224)
+  row_result = run_model("sam", dataset="pets", resolution=224, axis="row")
+  column_result = run_model("sam", dataset="pets", resolution=224, axis="column")
+  scene_result = run_model("sam", dataset="ade20k", resolution=224, axis="both")
+  ```
+  It accepts `supervised`, `dino`, `augreg`, `sam`, and `deit3`. `axis` may be `both`, `row`, or `column`; row/column select the corresponding feature in each position's stored pair, using `load_top_features`. Resolution may be 224, 320, or 448. It uses exact-resolution heads when present (224 and 448 in this checkout); otherwise it carries the 224 head and records that fact (currently the 320 case). Dense data use `DENSE_DATA` / `ADE_DATA`; W7 SAE checkpoints still use `W7_SAE_DIR`. Set `output_dir` in `run_model()` or `W7_DENSE_OUTPUT` (the older `W7_DENSE_OUT` is also accepted) to choose the output folder. Each run writes a JSON summary and per-condition NPZ arrays. Filenames include the dataset, model, resolution, and axis suffix, such as `oxford_pets_sam_224_row.json` or `..._column.json`. Matched-random latent statistics come from a seeded subset of the dense training split, not ImageNet. `W7_ONLY` selects named conditions, while the intact baseline is always included for paired comparisons.
+
+### Why placement's same-position control moves groups of four
+
+For the Pet **placement** task, each source pet is copied onto the canvas in four places: two row positions and two column positions. The suite batches those four views together, in the same order, for each pet.
+
+W7's `pos_resample_samepos_err` control is meant to borrow a feature activation from a *different source image at the same patch slot*. For example, Pet A's top-left placement should borrow top-left-slot activations from Pet B. If we simply move one batch item over, Pet A's top-left view can instead borrow from Pet A's next placement. That changes the control: it mixes placements of the same pet instead of matching a slot across different pets.
+
+The dense runner therefore moves whole four-view groups. Pet A's four placement views borrow from Pet B's four views in the matching order, preserving each patch slot while changing the source pet. This special batching rule applies only to the same-position resampling control; it does not change the other W7 interventions.
+
+The dense JSON summary names each condition and describes what was changed. Each metric is written with separate `estimate`, `standard_error`, and `unit` fields. `paired_vs_intact` states that it reports intact minus condition; matched-control comparisons state which random and positional arms were subtracted.
+
 - Relative to the scripts as run, only these were changed: file names, the source-root path
   (now taken from the file location), a local `HF_HOME` default, the clone-fallback URL (now
   `None`, since the scripts sit inside the repo), W1-A's input paths, and some log wording. For W7:

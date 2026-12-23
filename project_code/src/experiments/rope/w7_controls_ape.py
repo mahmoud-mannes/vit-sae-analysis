@@ -57,8 +57,8 @@ from experiments.common import load_imagenet
 from SAE.sae import SAE
 from SAE_causal.feature_ablation import load_top_features
 
-OUT = Path(os.environ.get("W7_OUT", "w7_output")); OUT.mkdir(parents=True, exist_ok=True)
-PER = OUT / "perimage"; PER.mkdir(exist_ok=True)
+OUT = Path(os.environ.get("W7_OUT", "w7_output"))
+PER = OUT / "perimage"
 STAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
 DEV = "cuda"
 BATCH = 128
@@ -86,9 +86,22 @@ MODELS = {
   "deit3": dict(loader="timm", name="deit3_base_patch16_224.fb_in1k", seed=5, n_acc=5000),
 }
 RUN = os.environ.get("W7_APE_MODELS", "supervised,augreg,sam,dino,deit3").split(",")
-DATASET = load_imagenet(split="validation", streaming=True)
+DATASET = None
+
+
+def imagenet_dataset():
+    """Load the W7 ImageNet stream only when an ImageNet readout is requested.
+
+    Dense W7 runs import the intervention constructors from this module but use
+    Oxford-IIIT Pet or ADE20K for their readout and latent matching.
+    """
+    global DATASET
+    if DATASET is None:
+        DATASET = load_imagenet(split="validation", streaming=True)
+    return DATASET
 
 def save(tag, obj, resolution=224):
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"w7ape_{tag}_{resolution}_{STAMP}.json").write_text(json.dumps(obj, indent=2))
 
 # ----------------------------------------------------------------- SAE / selectivity file names
@@ -113,7 +126,7 @@ def selectivity_file(seed, k, e, kind="top_selective_features_per_position"):
             return folder / name
     raise FileNotFoundError("no selectivity file; tried " + ", ".join(str(folder / n) for n in names))
 
-def load_sae_and_features(seed, k, e):
+def load_sae_and_features(seed, k, e, device=None, axis="both"):
     """Load the SAE for (k, e) and its positional features. Raises FileNotFoundError if either file is missing."""
     ckpt = sae_checkpoint_file(seed, k, e)
     if not ckpt.exists():
@@ -123,8 +136,10 @@ def load_sae_and_features(seed, k, e):
     d_hidden = sd["W_dec"].shape[0]
     if d_hidden != D_MODEL * e:
         raise ValueError(f"{ckpt.name}: dictionary has {d_hidden} latents but expansion {e}x means {D_MODEL * e}")
-    sae = SAE(D_MODEL, d_hidden, architecture="topk", k=k).to(DEV); sae.load_state_dict(sd); sae.eval()
-    pos = load_top_features(str(sel), "APE", SAE_LAYER, axis="both")
+    sae = SAE(D_MODEL, d_hidden, architecture="topk", k=k).to(device or DEV); sae.load_state_dict(sd); sae.eval()
+    if axis not in {"both", "row", "column"}:
+        raise ValueError("axis must be 'both', 'row', or 'column'")
+    pos = load_top_features(str(sel), "APE", SAE_LAYER, axis=axis)
     return sae, pos, ckpt, sel
 
 def load(m, resolution=224):
@@ -144,23 +159,33 @@ def npt_of(model, src):
 
 def loader(proc, src, n):
     torch.manual_seed(TORCH_SEED)
-    return prep_data(DATASET, proc, src, corruption_type=None, number_images=n, batch_size=BATCH, half=False, num_workers=0)
+    return prep_data(imagenet_dataset(), proc, src, corruption_type=None, number_images=n, batch_size=BATCH, half=False, num_workers=0)
 
 # ----------------------------------------------------------------- SAE edits
 class SAEEdit:
     """Pre-hook on block 2: rewrite the residual through the SAE with an edit on latents."""
-    def __init__(self, model, src, sae, mode, feats=None, err=False, mean=None, npt=1, seed=0):
+    def __init__(self, model, src, sae, mode, feats=None, err=False, mean=None, npt=1, seed=0,
+                 samepos_group_size=1):
         self.blk = get_vit_blocks(model, src)[2]; self.sae = sae; self.mode = mode
-        self.f = torch.as_tensor(feats if feats is not None else [], dtype=torch.long, device=DEV)
-        self.err = err; self.mean = mean; self.npt = npt; self.g = torch.Generator(device=DEV).manual_seed(seed); self.h = None
+        self.device = next(model.parameters()).device
+        self.f = torch.as_tensor(feats if feats is not None else [], dtype=torch.long, device=self.device)
+        self.err = err; self.mean = mean; self.npt = npt; self.g = torch.Generator(device=self.device).manual_seed(seed); self.h = None
+        self.samepos_group_size = int(samepos_group_size)
     def edit(self, z):
         if self.mode == "recon": return z
         f = self.f
         if self.mode == "zero": z[:, :, f] = 0.0
         elif self.mode == "mean": z[:, :, f] = self.mean[f].to(z.dtype)
         elif self.mode == "samepos":
-            B = z.shape[0]; perm = torch.roll(torch.arange(B, device=z.device), 1)
-            z[:, :, f] = z[perm][:, :, f]
+            group = self.samepos_group_size
+            if group < 1 or z.shape[0] % group:
+                raise ValueError(f"batch size {z.shape[0]} is not divisible by same-position group size {group}")
+            n_groups = z.shape[0] // group
+            if n_groups < 2:
+                raise ValueError("same-position resampling needs at least two source images in a batch")
+            grouped = z.view(n_groups, group, *z.shape[1:])
+            donors = torch.roll(torch.arange(n_groups, device=z.device), 1)
+            grouped[:, :, :, f] = grouped[donors, :, :, f]
         elif self.mode == "diffpos":
             T = z.shape[1]; p = self.npt
             perm = torch.cat([torch.arange(p, device=z.device), p + torch.randperm(T - p, generator=self.g, device=z.device)])
@@ -210,7 +235,7 @@ def top1(model, proc, src, ctx_fn, n, resolution=224):
 def ssdc(model, proc, src, ctx_fn, resolution=224):
     torch.manual_seed(TORCH_SEED); np.random.seed(TORCH_SEED % (2**31))
     with ctx_fn():
-        s, _ = evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_SS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
+        s, _ = evaluate_ssdc(model, proc, imagenet_dataset(), src, RPI=True, number_images=N_SS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
     return [float(x) for x in s]
 
 class CapIn:
@@ -252,7 +277,7 @@ def probes(model, proc, src, ctx_fn, npt, resolution=224):
     cap = CapIn(model, src, PROBE_BLOCKS, npt)
     torch.manual_seed(TORCH_SEED)
     with ctx_fn(), cap:
-        evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_PROBE, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
+        evaluate_ssdc(model, proc, imagenet_dataset(), src, RPI=True, number_images=N_PROBE, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
     out = {}
     for b in PROBE_BLOCKS:
         X = torch.cat(cap.store[b], 0); n, T, D = X.shape; X = X.reshape(-1, D)
@@ -275,7 +300,7 @@ def latent_stats(model, proc, src, sae, npt, resolution=224):
     h = blk.register_forward_pre_hook(hook)
     try:
         torch.manual_seed(TORCH_SEED)
-        evaluate_ssdc(model, proc, DATASET, src, RPI=True, number_images=N_STATS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
+        evaluate_ssdc(model, proc, imagenet_dataset(), src, RPI=True, number_images=N_STATS, batch_size=BATCH, metric="manhattan", half=False, num_workers=0, interpolate_pos_encoding=(resolution != 224))
     finally: h.remove()
     fire = acc["fire"] / acc["n"]; meanz = acc["sum"] / acc["n"]
     mass = meanz * sae.W_dec.detach().norm(dim=1)
@@ -299,12 +324,13 @@ def matched_draws(pos, fire, mass, n_draws=5, k_near=10, seed=0):
     return draws
 
 # ----------------------------------------------------------------- main loop
-def sae_conditions(model, src, npt, sae, pos, k, e, proc, resolution=224):
+def sae_conditions(model, src, npt, sae, pos, k, e, proc, resolution=224,
+                   latent_statistics=None, samepos_group_size=1):
     """All SAE conditions for ONE SAE. Built inside a function so each SAE's lambdas keep their own sae/meanz.
     Returns (conditions, probe_names, info) where info holds the per-SAE metadata for the results JSON."""
     tag = sae_tag(k, e)
     nm = (lambda base: base) if (k, e) == DEFAULT_SAE else (lambda base: f"{base}_{tag}")
-    fire, meanz, mass = latent_stats(model, proc, src, sae, npt, resolution)
+    fire, meanz, mass = latent_statistics or latent_stats(model, proc, src, sae, npt, resolution)
     g = torch.Generator().manual_seed(0); uni = torch.randperm(sae.d_hidden, generator=g)[:len(pos)].tolist()
     draws = matched_draws(pos, fire, mass)
     info = {"positional_features": pos,
@@ -312,7 +338,11 @@ def sae_conditions(model, src, npt, sae, pos, k, e, proc, resolution=224):
                              "fire_all_median": float(fire.median()), "fire_all_mean": float(fire.mean()),
                              "fire_uniform": fire[uni].tolist(), "fire_matched0": fire[draws[0]].tolist()},
             "uniform_draw": uni, "matched_draws": draws}
-    E = lambda mode, feats=None, err=False, seed=0: (lambda: SAEEdit(model, src, sae, mode, feats, err, meanz.to(DEV), npt, seed))
+    device = next(model.parameters()).device
+    E = lambda mode, feats=None, err=False, seed=0: (lambda: SAEEdit(
+        model, src, sae, mode, feats, err, meanz.to(device), npt, seed,
+        samepos_group_size=samepos_group_size,
+    ))
     conds = [(nm("recon"), E("recon")), (nm("pos_zero"), E("zero", pos)), (nm("rand_uniform"), E("zero", uni)),
              (nm("recon_err"), E("recon", None, True)), (nm("pos_zero_err"), E("zero", pos, True)),
              (nm("pos_mean_err"), E("mean", pos, True)),
@@ -328,6 +358,8 @@ def sae_conditions(model, src, npt, sae, pos, k, e, proc, resolution=224):
 def run_model(m, sae_configs=None, resolution=224):
     """Run every condition on model `m` (a key of MODELS) for every (top-k, expansion) in sae_configs
     (default SAE_CONFIGS). One results JSON per model."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    PER.mkdir(parents=True, exist_ok=True)
     cfg = MODELS[m]; t0 = time.time()
     sae_configs = [tuple(c) for c in (SAE_CONFIGS if sae_configs is None else sae_configs)]
     res = {"model": m, "checkpoint": cfg["name"], "seed": cfg["seed"], "sae_configs": [list(c) for c in sae_configs],
