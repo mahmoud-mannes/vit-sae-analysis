@@ -370,10 +370,18 @@ def run_model(
         _SRC.parents[1] / "results" / "runs" / _DATASETS[dataset] / "dense_prediction" / "w7_ape"
     ))
     output_root.mkdir(parents=True, exist_ok=True)
-    stem = f"{dataset}_{key}_{resolution}_{axis}"
+    run_variant = f"pilot_{pilot_images}" if pilot else "full"
+    placement_limit_is_custom = (
+        effective_placement_limit != pilot_images if pilot else
+        effective_placement_limit not in (None, suite.N_PLACEMENT_TEST)
+    )
+    if dataset == "pets" and placement_limit_is_custom:
+        run_variant += f"_placement_{effective_placement_limit}"
+    stem = f"{dataset}_{key}_{resolution}_{axis}_{run_variant}"
     json_path = output_root / f"{stem}.json"
     result = {
         "experiment": "w7_dense_ape",
+        "run_variant": run_variant,
         "model": key,
         "checkpoint": expected_checkpoint,
         "dataset": dataset,
