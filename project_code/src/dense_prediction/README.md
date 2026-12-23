@@ -28,7 +28,7 @@ error if an edit leaves a hook, a patched forward or a changed weight behind.
 | Task | Head reads | Question | Main numbers |
 |---|---|---|---|
 | `segmentation` | each patch token | pet or background, per pixel | `miou` |
-| `box_centre` | pooled patches, or the first prefix token | where is the centre of the pet, in y and x | `error`, `gain` over a constant guess |
+| `box_centre` | pooled patches, or the first prefix token | where is the centre of the pet, in y and x | `error`, `gain` over always guessing the training median |
 | `placement` | same | the same pet at four places on a plain canvas: how far, and which way, did it move | `tracking`, `direction`, `side` |
 
 A per-patch head knows each token's slot, so segmentation mostly tests content. The other two heads see one
@@ -36,7 +36,7 @@ vector per image with no slot information, so position has to come from the feat
 the column axis, which makes both of them axis-specific. The prefix token is CLS, except on reg1-gap, where it
 is the register. `suite.per_image` defines every metric.
 
-Models: the ten of the RB runs (`backbones.MODELS`), at 224 px in float32. Named conditions: `off` (no
+Models: the ten of the RB runs (`backbones.MODELS`), in float32, at 224 px unless you pass a `size`. Named conditions: `off` (no
 rotations, zeroed embedding, or both on the hybrid), `rope_off`, `ape_off`, and `from_6` (rotations off in blocks 0-5).
 
 ## Protocol, fixed on 22 December 2026 before the first run
@@ -51,6 +51,10 @@ rotations, zeroed embedding, or both on the hybrid), `rope_off`, `ape_off`, and 
   exactly four patches along one axis, so both images of a pair contain the same patches.
 - **Refit.** Only a side check, and only for the coordinate tasks: heads trained and tested without position.
   It separates "position is gone" from "the frozen head cannot find it".
+
+Added later on 22 December, after the frozen results of the RoPE models at 224 px were in, so read it as a
+follow-up: `--refit from_6` trains and tests the heads on the recovering model. It asks whether that model holds
+position in some linear form that the frozen head misses.
 
 Checks:
 
@@ -67,12 +71,54 @@ How to read a result:
 - `error` on a frozen head also rises when an edit shifts all predictions by the same amount. `tracking` does
   not, so it is the main number for position.
 
+## Larger inputs, fixed on 22 December 2026 before the first run at 320 or 448 px
+
+`pets.load(size=448)` and `do_dense_prediction(..., size=448)` run the same tasks on a 28 x 28 grid (320 px: 20 x 20).
+
+- **Same targets.** Splits, box centres and the list of usable images come from the 224 px arrays.
+- **Placement.** At 448 px the scene is the 224 px one at twice the resolution: a pet of 16 patches that moves
+  by 8. The 20 x 20 grid cannot hold it exactly, so 320 px uses a pet of 12 patches that moves by 6. `tracking`
+  is a share of the true move, so it can be compared between sizes.
+- **Two heads on the same features.** The *224 heads* are the frozen ones, carried over unchanged. They ask the
+  extrapolation question: does what was learned at 224 px still work on a larger grid? The *own* heads are
+  trained on the intact model at the new size. They ask what the features contain there.
+- **Position code.** Learned embeddings are interpolated to the new grid. In the three naver models (`naver`,
+  `small`, `rope_ape`) the rotations count in patches, so a larger grid holds offsets they never saw. `reg1_gap`
+  and `DINOv3` rescale their coordinates to the image, so their offsets stay in the range they know. Read these
+  two groups separately.
+
+Checks: 2 and 3 above at every size, and the per-batch SSDC at 320 px within 0.001 of RB-7a.
+
+How to read it: a drop with the 224 heads but not with the own heads means the features still hold the
+information in a form the old head cannot read. A drop with both means the features lost it. Losses under
+`off` and `from_6` are compared between sizes within one model, on the same test images.
+
+## Scene parsing on ADE20K, fixed on 22 December 2026 before its first run
+
+`scenes.do_scene_parsing(model, intervention)` scores 150 classes on the 2,000 validation images. It takes the
+same interventions as the Pets tasks.
+
+- **Head.** One linear layer on the patch tokens at the same tap, trained on all 20,210 training images with
+  the class shares of each patch as targets (AdamW, 10 epochs, fixed seed), then frozen. Pixels labelled
+  "other" are never trained on or scored.
+- **Score.** Mean IoU over the 150 classes and pixel accuracy, on labels squashed to 448 x 448 at every input size.
+  Published linear probes use crops or sliding windows at 512 px, so ours will sit below them.
+- **Refit.** A head trained and tested without position, at 224 px only. It shows what content alone can do.
+- **Refit under recovery.** Added after the frozen 224 px results were in: `--refit from_6` trains and tests a
+  head on the recovering model. It asks whether what recovery misses is lost or only unreadable for the old head.
+- **Larger inputs.** The rules above hold here too: the 224 head carried over, next to one trained at that size.
+
+How to read it: the intact-minus-edit difference in mean IoU, with its paired error, is the main number. The
+per-class table is for describing where a loss sits. Before any claim about classes, rank them by how well
+their position alone predicts them in the training labels, and test the ranking against the loss.
+
 ## Reproduce
 
 ```bash
 cd project_code/src
 export DENSE_DATA=/some/scratch/pets      # arrays, about 1.4 GB, plus the 810 MB download
 python -m dense_prediction.run_baselines --out OUT
+python -m dense_prediction.run_baselines --out OUT --size 448      # 5.5 GB of arrays more; needs the 224 heads
 ```
 
 The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`, next to the

@@ -1,8 +1,8 @@
 """Print the result tables as Markdown, straight from the saved records.
 
-    python -m dense_prediction.tables RESULTS [SSDC_RESULTS]
+    python -m dense_prediction.tables FOLDER [FOLDER ...]
 
-RESULTS is a run_baselines output folder, SSDC_RESULTS one from experiments/ssdc_rpi_rules.py.
+A folder comes from run_baselines, run_scenes or experiments/ssdc_rpi_rules.py and gets the tables that fit it.
 """
 
 import json
@@ -20,10 +20,10 @@ NAMES = {
 }
 
 
-def records(folder):
-    """The saved records in the order of MODELS."""
-    found = {path.stem: json.loads(path.read_text()) for path in Path(folder).glob("*.json")}
-    return [found[name] for name in MODELS if name in found]
+def records(folder, suffix=""):
+    """The records saved as <model><suffix>.json, in the order of MODELS."""
+    paths = [Path(folder) / f"{name}{suffix}.json" for name in MODELS]
+    return [json.loads(path.read_text()) for path in paths if path.exists()]
 
 
 def table(header, rows):
@@ -100,19 +100,89 @@ def shuffles(found):
     return table(["Model", *header], rows)
 
 
+def two_heads(found, condition, readout="pooled"):
+    """A larger input, scored with the frozen 224 px heads and with heads trained at that size."""
+    rows = []
+    for r in found:
+        pair = [kind["results"].get(condition) for kind in (r["heads_224"], r)]
+        if None not in pair:
+            cells = [pm(t["segmentation"]["miou"]) for t in pair]
+            cells += [pm(t["placement"][f"tracking_{readout}_{axis}"]) for axis in "yx" for t in pair]
+            rows.append([NAMES[r["model"]], *cells])
+    names = [f"{what}, {kind} heads" for what in ("mIoU", "Rows", "Columns") for kind in ("224", "own")]
+    return table(["Model", *names], rows)
+
+
+def refits(found, condition="from_6"):
+    """What heads can do when they are trained on the edited model."""
+    rows = []
+    for r in found:
+        scores = r["results"][f"{condition}_refit"]
+        if "class_iou" in r:  # ADE20K has no coordinate tasks
+            rows.append([NAMES[r["model"]], pm(scores["miou"]), "", ""])
+            continue
+        rows.append([NAMES[r["model"]], pm(scores["segmentation"]["miou"]),
+                     *(pm(scores["placement"][f"tracking_pooled_{axis}"]) for axis in "yx")])
+    return table(["Model", "mIoU", "Tracking, rows", "Tracking, columns"], rows)
+
+
+def scene_parsing(found):
+    rows = []
+    for r in found:
+        cost = {key: pm(metrics["miou"]) for key, metrics in r["cost"].items()}
+        score = {key: pm(metrics["miou"]) for key, metrics in r["results"].items()}
+        rows.append([NAMES[r["model"]], score["own/intact"], cost["own/off"], cost.get("own/from_6", ""),
+                     score.get("own/off_refit", ""), score.get("224/intact", "")])
+    return table(["Model", "Intact mIoU", "Lost without position", "Lost after recovery",
+                  "mIoU of a head trained without position", "Intact mIoU, 224 head"], rows)
+
+
+def head_scan(found, top=3):
+    rows = []
+    for r in found:
+        whole = r["ssdc"]["from_6"]
+        cost = {head.replace("_", "."): whole - v for head, v in r["ssdc"].items() if head != "from_6"}
+        best = sorted(cost, key=cost.get, reverse=True)[:top]
+        rows.append([NAMES[r["model"]], f"{whole:.3f}", ", ".join(f"{head} ({cost[head]:.3f})" for head in best)])
+    return table(["Model", "SSDC after recovery", "Costliest single heads (block.head)"], rows)
+
+
+def sections(folder, size):
+    """(title, text) of everything in a folder that was measured at this size."""
+    at = "" if size == 224 else f"_{size}"
+    found = records(folder, at)
+    pets, rules = ([r for r in found if key in r] for key in ("usable", "curves"))
+    scenes = [r for r in found if "class_iou" in r]
+    if pets:
+        yield "Segmentation", segmentation(pets)
+        yield "Placement, tracking in %", placement(pets)
+        yield "One position code at a time", hybrid(pets)
+        if size == 224:
+            yield "Box centre, in % of the image side", box_centre(pets)
+        else:
+            yield "224 heads against own heads, intact", two_heads(pets, "intact")
+            yield "224 heads against own heads, intact, prefix token", two_heads(pets, "intact", "prefix")
+            yield "224 heads against own heads, after recovery", two_heads(pets, "from_6")
+        failed = [f"{r['model']}: {g} ({detail})" for r in pets for g, (ok, detail) in r["gates"].items() if not ok]
+        yield "", f"Checks: {sum(len(r['gates']) for r in pets)} in total, failed: {failed or 'none'}"
+    if refit := records(folder, f"{at}_refit_from_6"):
+        yield "Heads trained and tested under recovery", refits(refit)
+    if scenes:
+        yield "Scene parsing on ADE20K", scene_parsing(scenes)
+        yield "", f"Backbone unchanged: {sum(r['backbone_unchanged'] for r in scenes)} of {len(scenes)}"
+    if rules:
+        yield "SSDC at block 11", shuffles(rules)
+    if scan := records(folder, f"_heads{at}"):
+        yield "Single heads, one shuffle per image", head_scan(scan)
+    if gaps := [abs(v) for r in rules + scan for v in r["gap_to_published"].values()]:
+        yield "", f"Published values: {len(gaps)}, largest gap {max(gaps):.1e}"
+
+
 def main():
-    found = records(sys.argv[1])
-    for title, text in (("Segmentation", segmentation(found)), ("Placement, tracking in %", placement(found)),
-                        ("One position code at a time", hybrid(found)),
-                        ("Box centre, in % of the image side", box_centre(found))):
-        print(f"\n### {title}\n\n{text}")
-    failed = [f"{r['model']}: {gate} ({detail})" for r in found for gate, (ok, detail) in r["gates"].items() if not ok]
-    print(f"\nChecks: {sum(len(r['gates']) for r in found)} in total, failed: {failed or 'none'}")
-    if len(sys.argv) > 2:
-        rules = records(sys.argv[2])
-        print(f"\n### SSDC at block 11\n\n{shuffles(rules)}")
-        gaps = [abs(v) for r in rules for v in r["gap_to_published"].values()]
-        print(f"\nPublished values: {len(gaps)}, largest gap {max(gaps):.1e}")
+    for folder in sys.argv[1:]:
+        for size in (224, 320, 448):
+            for title, text in sections(folder, size):
+                print(f"\n### {title} ({size} px)\n\n{text}" if title else f"\n{text}")
 
 
 if __name__ == "__main__":

@@ -20,8 +20,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SIZE = 224  # model input, squashed to a square as in the P4 runs
-THUMB = 128  # the placement task's object: 8 x 8 patches of a 14 x 14 canvas
+PATCH = 16
+SIZE = 224  # default model input, squashed to a square as in the P4 runs
 SPLIT_SEED = 11297
 N_TRAIN, N_DEV = 1536, 192
 FOREGROUND, BACKGROUND, BORDER = 1, 2, 3  # trimap labels
@@ -31,19 +31,47 @@ HOSTS = (
     "https://www.robots.ox.ac.uk/~vgg/data/pets/data/",
 )
 ARCHIVES = {
-    "annotations.tar.gz": (19173078, "95a8c909bbe2e81eed6a22bccdf3f68f"),
-    "images.tar.gz": (791918971, "5c4f3ee8e5d25df40f4fd59a7f44e54c"),
+    "annotations.tar.gz": "95a8c909bbe2e81eed6a22bccdf3f68f",
+    "images.tar.gz": "5c4f3ee8e5d25df40f4fd59a7f44e54c",
 }
+
+
+@dataclass(frozen=True)
+class Layout:
+    """The placement task on one patch grid, in patches."""
+
+    side: int  # the canvas
+    object: int  # the pet
+    shift: int  # between the two placements of a pair
+
+    def test_placements(self):
+        """Top-left patch of the pet. Two pairs: down by the shift with x fixed, then right with y fixed."""
+        free = self.side - self.object
+        low, middle = (free - self.shift) // 2, free // 2
+        high = low + self.shift
+        return np.array([(low, middle), (high, middle), (middle, low), (middle, high)])
+
+
+# 448 is the 224 scene at twice the resolution. A 20 x 20 grid cannot hold it exactly, so 320 comes close.
+LAYOUTS = {224: Layout(14, 8, 4), 320: Layout(20, 12, 6), 448: Layout(28, 16, 8)}
 
 
 @dataclass
 class Pets:
-    images: np.ndarray  # [N, 224, 224, 3] uint8
-    masks: np.ndarray  # [N, 224, 224] uint8 trimap
-    thumbs: np.ndarray  # [N, 128, 128, 3] uint8
+    images: np.ndarray  # [N, size, size, 3] uint8
+    masks: np.ndarray  # [N, size, size] uint8 trimap
+    thumbs: np.ndarray  # [N, pet, pet, 3] uint8, the image shrunk to the placement task's pet
     centres: np.ndarray  # [N, 2] (y, x) of the pet's box, as a fraction of the image side
     valid: np.ndarray  # [N] the mask has at least one foreground pixel
     parts: dict  # "train" / "dev" / "test" -> row indices
+
+    @property
+    def size(self):
+        return self.images.shape[1]
+
+    @property
+    def layout(self):
+        return LAYOUTS[self.size]
 
     def rows(self, part, limit=None, valid_only=False):
         rows = np.asarray(self.parts[part])
@@ -76,58 +104,62 @@ def split_ids(trainval, test):
     }
 
 
-def decode(jpg, png):
+def decode(jpg, png, size):
+    thumb = LAYOUTS[size].object * PATCH
     image = Image.open(BytesIO(jpg)).convert("RGB")
     mask = Image.open(BytesIO(png))
     if mask.size != image.size:
         raise ValueError("image and trimap sizes differ")
     return (
-        np.asarray(image.resize((SIZE, SIZE), Image.Resampling.BICUBIC)),
-        np.asarray(mask.resize((SIZE, SIZE), Image.Resampling.NEAREST)),
-        np.asarray(image.resize((THUMB, THUMB), Image.Resampling.BICUBIC)),
+        np.asarray(image.resize((size, size), Image.Resampling.BICUBIC)),
+        np.asarray(mask.resize((size, size), Image.Resampling.NEAREST)),
+        np.asarray(image.resize((thumb, thumb), Image.Resampling.BICUBIC)),
     )
 
 
-def _download(name, folder):
-    size, digest = ARCHIVES[name]
-    path = folder / name
+def fetch(urls, path, digest, algorithm):
+    """Download a file and check it. Tries every address twice."""
     errors = []
-    for host in HOSTS * 2:
+    for url in urls * 2:
         if not path.exists():
             partial = path.with_suffix(".part")
-            request = urllib.request.Request(host + name, headers={"User-Agent": "Mozilla/5.0"})
+            request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             try:
                 with urllib.request.urlopen(request, timeout=60) as response, partial.open("wb") as out:
                     while block := response.read(2**22):
                         out.write(block)
             except OSError as error:
-                errors.append(f"{host}: {error}")
+                errors.append(f"{url}: {error}")
                 time.sleep(2)
                 continue
             partial.replace(path)
-        if path.stat().st_size == size and _md5(path) == digest:
-            return path
-        errors.append(f"{host}: wrong checksum")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, algorithm).hexdigest() == digest:
+                return path
+        errors.append(f"{url}: wrong checksum")
         path.unlink()
-    raise RuntimeError(f"could not fetch {name}: {errors}")
+    raise RuntimeError(f"could not fetch {path.name}: {errors}")
 
 
-def _md5(path):
-    digest = hashlib.md5()
-    with path.open("rb") as stream:
-        while block := stream.read(2**22):
-            digest.update(block)
-    return digest.hexdigest()
+def _archive(name, folder):
+    return fetch([host + name for host in HOSTS], folder / name, ARCHIVES[name], "md5")
 
 
-def prepare(root):
-    """Download both archives and write the arrays. Safe to call again."""
+def prepare(root, size=SIZE):
+    """Download both archives and write the arrays for one input size. Safe to call again.
+
+    The arrays for 224 px sit in root and the others in root/<size>. The box centres always
+    come from the 224 px masks, so every size has the same targets.
+    """
     root = Path(root)
-    done = root / "pets.json"
+    folder = root if size == SIZE else root / str(size)
+    done = folder / "pets.json"
     if done.exists():
-        return root
-    root.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(_download("annotations.tar.gz", root), "r:gz") as tar:
+        return folder
+    if size != SIZE:
+        prepare(root)
+    folder.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(_archive("annotations.tar.gz", root), "r:gz") as tar:
         def names(split):
             lines = tar.extractfile(f"annotations/{split}.txt").read().decode().splitlines()
             return [line.split()[0] for line in lines if line.strip()]
@@ -143,9 +175,10 @@ def prepare(root):
             if m.name.startswith("annotations/trimaps/") and Path(m.name).stem in row
         }
 
-    shapes = {"images": (SIZE, SIZE, 3), "masks": (SIZE, SIZE), "thumbs": (THUMB, THUMB, 3)}
+    thumb = LAYOUTS[size].object * PATCH
+    shapes = {"images": (size, size, 3), "masks": (size, size), "thumbs": (thumb, thumb, 3)}
     arrays = {
-        key: np.lib.format.open_memmap(root / f"{key}.npy", "w+", np.uint8, (len(ids), *shape))
+        key: np.lib.format.open_memmap(folder / f"{key}.npy", "w+", np.uint8, (len(ids), *shape))
         for key, shape in shapes.items()
     }
     seen = set()
@@ -156,11 +189,11 @@ def prepare(root):
         seen.add(name)
 
     pending = deque()
-    with tarfile.open(_download("images.tar.gz", root), "r|gz") as tar, ThreadPoolExecutor() as pool:
+    with tarfile.open(_archive("images.tar.gz", root), "r|gz") as tar, ThreadPoolExecutor() as pool:
         for member in tar:
             name = Path(member.name).stem
             if member.isfile() and member.name.endswith(".jpg") and name in row:
-                job = pool.submit(decode, tar.extractfile(member).read(), trimaps[name])
+                job = pool.submit(decode, tar.extractfile(member).read(), trimaps[name], size)
                 pending.append((name, job))
             while len(pending) > 64:
                 store(*pending.popleft())
@@ -169,12 +202,13 @@ def prepare(root):
     if seen != set(ids):
         raise RuntimeError(f"{len(ids) - len(seen)} images missing from the archive")
 
-    found = [box_centre(mask) for mask in arrays["masks"]]
-    np.savez(
-        root / "boxes.npz",
-        centres=np.array([c or (np.nan, np.nan) for c in found], dtype=np.float64),
-        valid=np.array([c is not None for c in found]),
-    )
+    if size == SIZE:
+        found = [box_centre(mask) for mask in arrays["masks"]]
+        np.savez(
+            root / "boxes.npz",
+            centres=np.array([c or (np.nan, np.nan) for c in found], dtype=np.float64),
+            valid=np.array([c is not None for c in found]),
+        )
     record = {"parts": parts, "sha256": {}}
     for key, array in arrays.items():
         array.flush()
@@ -182,21 +216,22 @@ def prepare(root):
     partial = done.with_suffix(".part")
     partial.write_text(json.dumps(record))
     partial.replace(done)
-    return root
+    return folder
 
 
 def default_root():
     return Path(os.environ.get("DENSE_DATA", Path.home() / ".cache" / "vit-dense-pets"))
 
 
-def load(root=None):
+def load(root=None, size=SIZE):
     """The prepared arrays, memory mapped. Downloads them the first time (about 810 MB)."""
-    root = prepare(root or default_root())
-    record = json.loads((root / "pets.json").read_text())
+    root = Path(root or default_root())
+    folder = prepare(root, size)
+    record = json.loads((folder / "pets.json").read_text())
     parts, start = {}, 0
     for part in ("train", "dev", "test"):
         parts[part] = np.arange(start, start + len(record["parts"][part]))
         start = parts[part][-1] + 1
-    arrays = {k: np.load(root / f"{k}.npy", mmap_mode="r") for k in ("images", "masks", "thumbs")}
+    arrays = {k: np.load(folder / f"{k}.npy", mmap_mode="r") for k in ("images", "masks", "thumbs")}
     with np.load(root / "boxes.npz") as boxes:
         return Pets(**arrays, centres=boxes["centres"], valid=boxes["valid"], parts=parts)

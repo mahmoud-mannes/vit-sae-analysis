@@ -1,4 +1,4 @@
-"""The ten 224 px backbones, one place to read them, and the position-removal conditions."""
+"""The ten backbones, one place to read them, and the position-removal conditions."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -69,7 +69,10 @@ class Backbone:
         seen = []
         handle = self.tap.register_forward_hook(lambda module, args, out: seen.append(out))
         try:
-            self.model(x) if self.source == "timm" else self.model(pixel_values=x)
+            if self.source == "timm":
+                self.model(x)  # loaded with dynamic_img_size, so any multiple of 16 px works
+            else:
+                self.model(pixel_values=x, interpolate_pos_encoding=x.shape[-1] != 224)
         finally:
             handle.remove()
         if len(seen) != 1:
@@ -77,17 +80,18 @@ class Backbone:
         return seen[0]
 
 
-def load_backbone(name, device=None):
-    """Load one of MODELS at 224 px in float32."""
+def load_backbone(name, device=None, size=224):
+    """Load one of MODELS in float32. size only sets the model's own ImageNet preprocessing."""
     checkpoint, family = MODELS[name]
     if name == "supervised":
         model, processor, source = load_ape(checkpoint, device)
+        processor.size = {"height": size, "width": size}
         mean, std = processor.image_mean, processor.image_std
     else:
         import timm
 
         loader = load_ape_timm if family == "ape" else load_rope
-        model, processor, source = loader(checkpoint, device, input_size=224)
+        model, processor, source = loader(checkpoint, device, input_size=size)
         config = timm.data.resolve_model_data_config(model)
         mean, std = config["mean"], config["std"]
     return Backbone(name, model, source, family, tuple(mean), tuple(std), processor)
@@ -111,6 +115,35 @@ def rope_off(backbone, blocks=None):
     finally:
         for handle in handles:
             handle.remove()
+
+
+@contextmanager
+def heads_off(backbone, heads, window=range(6)):
+    """No rotations in the window and, after it, in single heads: {block: [head, ...]} (RB-0 and RB-7a arms)."""
+
+    def hook_for(chosen):
+        def hook(module, args, kwargs):
+            table = kwargs["rope"]  # [patches, sines then cosines], shared by the heads
+            if table.dim() != 2:
+                raise RuntimeError("expected one rotary table for all heads")
+            sin, cos = table.chunk(2, -1)
+            still = torch.cat([torch.zeros_like(sin), torch.ones_like(cos)], -1)
+            pick = torch.zeros(module.num_heads, 1, 1, dtype=torch.bool, device=table.device)
+            pick[list(chosen)] = True
+            return args, {**kwargs, "rope": torch.where(pick, still, table)}
+
+        return hook
+
+    with rope_off(backbone, window):
+        handles = [
+            backbone.blocks[block].attn.register_forward_pre_hook(hook_for(chosen), with_kwargs=True)
+            for block, chosen in heads.items()
+        ]
+        try:
+            yield
+        finally:
+            for handle in handles:
+                handle.remove()
 
 
 @contextmanager

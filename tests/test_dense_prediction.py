@@ -14,7 +14,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "project_code", "src"))
 
-from dense_prediction import backbones, compare, do_dense_prediction, fit_heads, pets, suite  # noqa: E402
+from dense_prediction import backbones, compare, do_dense_prediction, fit_heads, pets, suite, tables  # noqa: E402
 
 ALL_FAMILIES = ("rope", "hybrid", "ape", "transformers")
 
@@ -69,16 +69,36 @@ def data():
     )
 
 
+def resized(data, size):
+    """The same pets at another input size. Targets stay as they are at 224."""
+    def scale(arrays, side, how):
+        return np.stack([np.asarray(Image.fromarray(a).resize((side, side), how)) for a in arrays])
+
+    return pets.Pets(
+        images=scale(data.images, size, Image.Resampling.BICUBIC),
+        masks=scale(data.masks, size, Image.Resampling.NEAREST),
+        thumbs=scale(data.images, pets.LAYOUTS[size].object * 16, Image.Resampling.BICUBIC),
+        centres=data.centres, valid=data.valid, parts=data.parts,
+    )
+
+
+@pytest.fixture(scope="module")
+def larger(data):
+    return {size: resized(data, size) for size in (320, 448)}
+
+
 @pytest.fixture(scope="module")
 def fitted(data):
     return {f: (b := tiny(f), fit_heads(b, data, batch_size=8)) for f in ALL_FAMILIES}
 
 
+@pytest.mark.parametrize("size", [224, 320, 448])
 @pytest.mark.parametrize("family", ALL_FAMILIES)
-def test_no_position_means_no_movement(fitted, data, family):
+def test_no_position_means_no_movement(fitted, data, larger, family, size):
     backbone, heads = fitted[family]
+    data = larger.get(size, data)
     rows = data.rows("test", valid_only=True)
-    offsets = np.repeat(suite.TEST_PLACEMENTS[None], len(rows), 0)
+    offsets = np.repeat(data.layout.test_placements()[None], len(rows), 0)
     gaps = {}
     for condition in ("intact", "off"):
         with torch.no_grad(), suite.applied(backbone, condition):
@@ -173,6 +193,44 @@ def test_named_conditions_equal_the_p4_ones(data):
                 assert torch.equal(a, backbone.features(x)), ours
 
 
+def test_which_rotations_count_in_patches():
+    """On a 28 grid, naver turns by the same angle per patch, reg1-gap and DINOv3 per share of the image."""
+    import timm
+
+    def turns(rope, side, k):
+        table = rope.get_embed(shape=(side, side))
+        sin, cos = table.chunk(2, -1) if torch.is_tensor(table) else table
+        sin, cos = (v.reshape(side, side, -1) for v in (sin, cos))
+        return torch.cat([cos[0, 0] * cos[at] + sin[0, 0] * sin[at] for at in ((0, k), (k, 0))])
+
+    for name, (checkpoint, family) in backbones.MODELS.items():
+        if family == "ape":
+            continue
+        rope = timm.create_model(checkpoint, pretrained=False, depth=1, dynamic_img_size=True).eval().rope
+        per_patch = torch.allclose(turns(rope, 14, 1), turns(rope, 28, 1), atol=1e-4)
+        per_share = torch.allclose(turns(rope, 14, 1), turns(rope, 28, 2), atol=1e-4)
+        assert per_patch == (name in ("naver", "small", "rope_ape")), name
+        assert per_share == (name in ("reg1_gap", "DINOv3")), name
+
+
+def test_single_heads_lose_their_rotations(fitted, data):
+    backbone, _ = fitted["rope"]
+    x = backbone.normalise(data.images[:2])
+
+    def tokens(heads, window=range(6)):
+        with torch.no_grad(), suite.applied(backbone, lambda model: backbones.heads_off(backbone, heads, window)):
+            return backbone.features(x)
+
+    with torch.no_grad(), suite.applied(backbone, "from_6"):
+        recovery = backbone.features(x)
+    assert torch.equal(tokens({}), recovery)
+    one = tokens({7: [0]})
+    assert not torch.allclose(one, recovery, atol=1e-5) and not torch.allclose(one, tokens({7: [1]}), atol=1e-5)
+    with torch.no_grad(), backbones.rope_off(backbone, [0, 1, 2, 3, 4, 5, 7]):
+        whole_block = backbone.features(x)
+    assert torch.allclose(tokens({7: [0, 1]}), whole_block, atol=1e-5)
+
+
 def test_box_centre_uses_the_tight_foreground_box():
     mask = np.full((224, 224), pets.BORDER, np.uint8)
     mask[10:30, 100:180] = pets.FOREGROUND
@@ -181,28 +239,66 @@ def test_box_centre_uses_the_tight_foreground_box():
     assert pets.box_centre(np.full((224, 224), pets.BORDER)) is None
 
 
-def test_placements_move_the_same_patches(fitted, data):
+@pytest.mark.parametrize("size", [224, 320, 448])
+def test_placements_move_the_same_patches(fitted, data, larger, size):
     backbone, _ = fitted["rope"]
-    seen = []
+    data = larger.get(size, data)
+    layout, seen = data.layout, []
     handle = backbone.model.register_forward_pre_hook(lambda m, a: seen.append(a[0].clone()))
-    offsets = np.repeat(suite.TEST_PLACEMENTS[None], 2, 0)
+    offsets = np.repeat(layout.test_placements()[None], 2, 0)
     _, target = suite._placed(backbone, data, data.rows("test", 2), offsets)
     handle.remove()
-    patches = F.unfold(seen[0], 16, stride=16).transpose(1, 2)  # [8, 196, 768]
+    patches = F.unfold(seen[0], 16, stride=16).transpose(1, 2)  # [8, side * side, 768]
     keys = [sorted(hashlib.md5(p.numpy().tobytes()).hexdigest() for p in image) for image in patches]
     assert keys[0] == keys[1] == keys[2] == keys[3] != keys[4]
-    assert np.allclose(target[:, 1] - target[:, 0], [suite.SHIFT / 14, 0])
-    assert np.allclose(target[:, 3] - target[:, 2], [0, suite.SHIFT / 14])
-    train = suite.training_placements(300)
-    assert train.min() == 0 and train.max() == 6
+    assert np.allclose(target[:, 1] - target[:, 0], [layout.shift / layout.side, 0])
+    assert np.allclose(target[:, 3] - target[:, 2], [0, layout.shift / layout.side])
+    # The four placements sit symmetrically around the middle of the canvas.
+    middles = layout.test_placements() + layout.object / 2 - layout.side / 2
+    assert np.array_equal(middles[[0, 2]], -middles[[1, 3]])
+    train = suite.training_placements(300, layout)
+    assert train.min() == 0 and train.max() == layout.side - layout.object
     assert all(len({tuple(p) for p in four}) == 4 for four in train)
-    assert np.array_equal(train[:50], suite.training_placements(50))
+    assert np.array_equal(train[:50], suite.training_placements(50, layout))
+
+
+def test_the_224_protocol_is_pinned():
+    """The first run used these placements. Changing them would make its frozen heads wrong."""
+    layout = pets.LAYOUTS[224]
+    assert layout.test_placements().tolist() == [[1, 3], [5, 3], [3, 1], [3, 5]]
+    draws = suite.training_placements(5397, layout).astype(np.int64)
+    assert hashlib.sha256(draws.tobytes()).hexdigest()[:16] == "24acdee21471625a"
+    assert np.array_equal(pets.LAYOUTS[448].test_placements(), 2 * layout.test_placements())
+
+
+@pytest.mark.parametrize("family", ALL_FAMILIES)
+def test_several_heads_share_one_pass(fitted, larger, family):
+    backbone, heads = fitted[family]
+    data = larger[448]
+    own = fit_heads(backbone, data, batch_size=8)
+    for condition in ("intact", "off"):
+        together = suite.predict(backbone, data, [own, heads], intervention=condition, batch_size=8)
+        for used, output in zip((own, heads), together):
+            alone = suite.predict(backbone, data, used, intervention=condition, batch_size=8)
+            assert all(np.array_equal(output[t][k], alone[t][k]) for t in alone for k in alone[t])
+
+
+def test_box_centre_gain_is_over_the_training_median(fitted, data):
+    backbone, heads = fitted["rope"]
+    output = suite.predict(backbone, data, heads, ("box_centre",), batch_size=8)["box_centre"]
+    boxes = data.centres[data.rows("train", valid_only=True)]
+    guess = np.median(boxes, 0)
+    assert np.array_equal(output["guess"], guess)
+    assert (np.abs(boxes - guess).mean(0) <= np.abs(boxes - boxes.mean(0)).mean(0) + 1e-12).all()
+    always = {**output, "prediction": np.broadcast_to(guess, output["prediction"].shape)}
+    values = suite.summarise("box_centre", always, heads)
+    assert all(value == 0 for key, (value, _) in values.items() if key.startswith("gain"))
 
 
 def test_metrics_on_known_answers(fitted):
     heads = fitted["rope"][1]
-    target = np.tile((suite.TEST_PLACEMENTS + 4) / 14, (5, 1, 1))
-    output = {"rows": np.arange(5), "target": target}
+    target = np.tile((pets.LAYOUTS[224].test_placements() + 4) / 14, (5, 1, 1))
+    output = {"rows": np.arange(5), "target": target, "shift": np.array(4 / 14)}
     perfect = np.repeat(target[:, :, None], 2, 2)
     values = suite.summarise("placement", {**output, "prediction": perfect}, heads)
     for key, (value, _) in values.items():
@@ -293,7 +389,7 @@ def test_prepare_from_archives(tmp_path, monkeypatch):
         add(images, "images/unused.mat", b"junk")
     monkeypatch.setattr(pets, "HOSTS", ("file:///nowhere/", f"file://{remote}/"))
     monkeypatch.setattr(pets, "ARCHIVES", {
-        p.name: (p.stat().st_size, hashlib.md5(p.read_bytes()).hexdigest()) for p in remote.iterdir()
+        p.name: hashlib.md5(p.read_bytes()).hexdigest() for p in remote.iterdir()
     })
     monkeypatch.setattr(pets, "N_TRAIN", 5)
     monkeypatch.setattr(pets, "N_DEV", 2)
@@ -308,6 +404,11 @@ def test_prepare_from_archives(tmp_path, monkeypatch):
         "train": trainval[:5], "dev": trainval[5:7], "test": test,
     }
     assert np.array_equal(pets.load(tmp_path / "pets").masks, data.masks)
+    large = pets.load(tmp_path / "pets", size=448)
+    assert large.images.shape == (12, 448, 448, 3) and large.thumbs.shape == (12, 256, 256, 3)
+    assert np.array_equal(large.centres, data.centres) and np.array_equal(large.valid, data.valid)
+    assert {k: v.tolist() for k, v in large.parts.items()} == {k: v.tolist() for k, v in data.parts.items()}
+    assert (large.masks[:, 1::2, 1::2] == data.masks).mean() > 0.95
 
 
 def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, capsys):
@@ -328,6 +429,59 @@ def test_baseline_runner_writes_a_complete_record(data, tmp_path, monkeypatch, c
         assert arrays["off/placement/prediction"].shape == (13, 4, 2, 2)
 
 
+def printed_tables(folder, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["tables", str(folder)])
+    capsys.readouterr()
+    tables.main()
+    return capsys.readouterr().out
+
+
+def test_refit_under_one_condition(fitted, data, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_baselines
+
+    backbone, _ = fitted["rope"]
+    monkeypatch.setattr(run_baselines, "load_backbone", lambda name: backbone)
+    monkeypatch.setattr(pets, "load", lambda root, size: data)
+    arguments = ["run_baselines", "--models", "naver", "--out", str(tmp_path), "--refit", "from_6", "--batch-size", "8"]
+    monkeypatch.setattr("sys.argv", arguments)
+    run_baselines.main()
+    assert "from_6_refit" in capsys.readouterr().out
+    saved = json.loads((tmp_path / "naver_refit_from_6.json").read_text())
+    heads = fit_heads(backbone, data, "from_6", batch_size=8)
+    assert saved["heads"] == heads.digest()
+    direct = do_dense_prediction(backbone, "placement", "from_6", data, heads, batch_size=8)["metrics"]
+    found = saved["results"]["from_6_refit"]["placement"]
+    assert found["tracking_pooled_y"] == pytest.approx(direct["tracking_pooled_y"])
+    assert tables.pm(found["tracking_pooled_y"]) in printed_tables(tmp_path, monkeypatch, capsys)
+
+
+def test_runner_at_448_scores_its_own_and_the_224_heads(fitted, larger, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_baselines
+
+    backbone, heads = fitted["rope"]
+    monkeypatch.setattr(run_baselines, "load_backbone", lambda name: backbone)
+    record = run_baselines.run("naver", larger[448], tmp_path, batch_size=8, carried=heads)
+    run_baselines.show(record)
+    assert "intact, 224 heads" in capsys.readouterr().out
+    saved = json.loads((tmp_path / "naver_448.json").read_text())
+    assert saved["size"] == 448 and set(saved["results"]) == {"intact", "off", "from_6"}
+    assert saved["heads_224"]["digest"] == heads.digest() != saved["heads"]
+    direct = do_dense_prediction(backbone, "placement", "off", larger[448], heads, batch_size=8)
+    assert saved["heads_224"]["results"]["off"]["placement"]["tracking_pooled_y"] == [
+        pytest.approx(v) for v in direct["metrics"]["tracking_pooled_y"]
+    ]
+    assert not any(gate.startswith("P4") for gate in saved["gates"])
+    with np.load(tmp_path / "outputs" / "naver_448.npz") as arrays:
+        assert arrays["heads_224/off/placement/prediction"].shape == (13, 4, 2, 2)
+    out = printed_tables(tmp_path, monkeypatch, capsys)
+    assert "### 224 heads against own heads, after recovery (448 px)" in out and "failed: none" in out
+    for kind in (saved, saved["heads_224"]):
+        assert tables.pm(kind["results"]["from_6"]["placement"]["tracking_pooled_x"]) in out
+
 
 @pytest.mark.parametrize("name", backbones.MODELS)
 def test_the_shipped_heads_are_the_recorded_ones(name):
@@ -336,12 +490,16 @@ def test_the_shipped_heads_are_the_recorded_ones(name):
     heads = suite.load_heads(name)
     record = json.loads((suite.HEADS.parent / f"{name}.json").read_text())
     assert heads.digest() == record["heads"] and all(passed for passed, _ in record["gates"].values())
+    larger = json.loads((suite.HEADS.parent / f"{name}_448.json").read_text())
+    assert suite.load_heads(name, 448).digest() == larger["heads"]
+    assert larger["heads_224"]["digest"] == record["heads"]
+    assert all(passed for passed, _ in larger["gates"].values())
 
 
 def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
     import json
 
-    from dense_prediction import run_baselines, tables
+    from dense_prediction import run_baselines
 
     families = {"dino": "ape", "naver": "rope", "rope_ape": "hybrid"}
     monkeypatch.setattr(run_baselines, "load_backbone", lambda name: tiny(families[name]))
@@ -367,8 +525,9 @@ def test_tables_show_the_saved_numbers(data, tmp_path, monkeypatch, capsys):
     assert all(len({line.count("|") for line in block}) == 1 for block in blocks)
 
 
+@pytest.mark.parametrize("size", [224, 320])
 @pytest.mark.parametrize("family", ["rope", "transformers"])
-def test_ssdc_rules_use_the_published_shuffles(family):
+def test_ssdc_rules_use_the_published_shuffles(family, size):
     """The per-batch curve equals evaluate_ssdc's, and the per-image one uses per_image=True."""
     from experiments import ssdc_rpi_rules as rules
     from main.model import predict
@@ -379,19 +538,21 @@ def test_ssdc_rules_use_the_published_shuffles(family):
     assert predict is rules.predict
     backbone = tiny(family)
     rng = np.random.default_rng(1)
-    images = [{"image": Image.fromarray(rng.integers(0, 255, (256, 256, 3), np.uint8)), "label": 0} for _ in range(10)]
+    noise = [rng.integers(0, 255, (256, 256, 3), np.uint8) for _ in range(10)]
+    images = [{"image": Image.fromarray(array), "label": 0} for array in noise]
     if family == "transformers":
-        processor = ViTImageProcessor()
+        processor = ViTImageProcessor(size={"height": size, "width": size})
     else:
         import timm
 
-        processor = timm.data.create_transform((3, 224, 224), is_training=False)
+        processor = timm.data.create_transform((3, size, size), is_training=False)
     items = list(Data(images, processor, backbone.source, half=False))
     for rule in rules.RULES:
         torch.manual_seed(rules.SEEDS[0])
         expected, _ = evaluate_ssdc(backbone.model, processor, images, backbone.source, RPI=True, number_images=10,
-                                    batch_size=4, half=False, num_workers=0, per_image=rule == "image")
-        assert np.allclose(rules.ssdc_curve(backbone, items, rule, rules.SEEDS[0], 4), expected, atol=1e-6)
+                                    batch_size=4, half=False, num_workers=0, per_image=rule == "image",
+                                    interpolate_pos_encoding=size != 224)
+        assert np.allclose(rules.ssdc_curve(backbone, items, rule, rules.SEEDS[0], 4, size), expected, atol=1e-6)
 
 
 def test_ssdc_anchors_are_found_for_every_model():
@@ -401,3 +562,29 @@ def test_ssdc_anchors_are_found_for_every_model():
     assert all(len(anchors(name)) == 2 for name in backbones.MODELS if name not in ("naver", "small"))
     assert abs(anchors("naver")["intact", "batch", SEEDS[0]] - 0.455148) < 1e-5
     assert abs(anchors("naver")["from_6", "image", SEEDS[0]] - 0.692687) < 1e-5
+    assert {len(anchors(name, 320)) for name in ("naver", "small", "reg1_gap")} == {3}
+    assert anchors("sam", 320) == {} and anchors("naver", 448) == {}
+
+
+def test_head_scan_on_a_tiny_model(fitted, monkeypatch):
+    from experiments import ssdc_rpi_rules as rules
+
+    for name, heads in (("naver", 12), ("small", 6), ("reg1_gap", 12)):
+        for size in (224, 320):
+            known = rules.published_heads(name, size)
+            assert {f"{b}_{h}" for b in range(6, 11) for h in range(heads)} <= set(known)
+    import timm
+
+    rng, backbone = np.random.default_rng(1), fitted["rope"][0]
+    noise = [rng.integers(0, 255, (256, 256, 3), np.uint8) for _ in range(6)]
+    images = [{"image": Image.fromarray(array), "label": 0} for array in noise]
+    processor = timm.data.create_transform((3, 224, 224), is_training=False)
+    monkeypatch.setattr(backbone, "processor", processor)
+    monkeypatch.setattr(rules, "load_backbone", lambda name, size: backbone)
+    record = rules.scan_heads("small", images, blocks=range(6, 8), check=1)
+    assert set(record["ssdc"]) == {"from_6", "6_0", "6_1", "7_0", "7_1"} and len(set(record["ssdc"].values())) == 5
+    assert set(record["gap_to_published"]) == {f"from_6/batch/{rules.SEEDS[0]}", f"6_0/batch/{rules.SEEDS[0]}"}
+    rules.show(record)
+    lowest = min((v, head) for head, v in record["ssdc"].items() if head != "from_6")
+    first = f"{lowest[1].replace('_', '.')} ({record['ssdc']['from_6'] - lowest[0]:.3f})"
+    assert f"| {record['ssdc']['from_6']:.3f} | {first}, " in tables.head_scan([record])
