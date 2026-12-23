@@ -8,6 +8,8 @@ import torch.nn as nn
 
 from main.load_models import get_vit_blocks, load_ape, load_ape_timm, load_rope
 
+from .pets import PATCH, SIZE
+
 # Keys as in the RB runs.
 MODELS = {
     "naver": ("vit_base_patch16_rope_224.naver_in1k", "rope"),
@@ -115,6 +117,28 @@ def rope_off(backbone, blocks=None):
     finally:
         for handle in handles:
             handle.remove()
+
+
+@contextmanager
+def rope_rescaled(backbone, size, rows=True, columns=True):
+    """Swap how rotations scale with the input, along the rows, the columns or both.
+
+    The naver models count positions in patches. Here a larger grid is squeezed into the range they
+    have at 224 px, so one patch at 448 px is half a step. reg1_gap already does that, and here it
+    counts in the patch steps it has at 224 px instead. At 224 px nothing changes.
+    """
+    rope = getattr(backbone.model, "rope", None)
+    if getattr(rope, "bands", None) is None or not hasattr(rope, "ref_feat_shape") or rope.in_pixels:
+        raise ValueError(f"{backbone.name} has no rotary table that can be rescaled")
+    here, there = size // PATCH, SIZE // PATCH
+    saved = rope.ref_feat_shape
+    own = (here, here) if saved is None else tuple(saved)
+    other = (there, there) if saved is None else tuple(n * here / there for n in own)
+    rope.ref_feat_shape = tuple(b if swap else a for a, b, swap in zip(own, other, (rows, columns)))
+    try:
+        yield
+    finally:
+        rope.ref_feat_shape = saved
 
 
 @contextmanager

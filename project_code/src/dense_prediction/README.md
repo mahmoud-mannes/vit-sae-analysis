@@ -112,6 +112,35 @@ How to read it: the intact-minus-edit difference in mean IoU, with its paired er
 per-class table is for describing where a loss sits. Before any claim about classes, rank them by how well
 their position alone predicts them in the training labels, and test the ranking against the loss.
 
+## Rotation scaling inside one model, fixed on 23 December 2026 before its first run
+
+At 448 px the 224 heads fail on `naver` and `small`. Across models, scaling and encoding change together, so
+here only the scaling changes: same weights, images and patches, another reference grid for the rotations.
+
+- **Arms.** `native`, `both` axes rescaled, `rows` only, `columns` only, and `both` during recovery. The naver
+  models get coordinates 0 to 13.5 in place of 0 to 27, so one patch is half a step. `reg1_gap` already
+  stretches with the image, so it gets the opposite: the patch steps it has at 224 px, a (32, 32) reference.
+- **Three heads on the same features.** The 224 heads, the 448 heads, and new heads trained on the rescaled
+  model. The new ones ask whether the rescaled model still holds the position at all.
+- **Top-1.** 5,000 ImageNet validation images, upsampled from 256 px, native against rescaled. It shows whether
+  the half steps hurt the model itself.
+
+Reading rule for `naver` and `small`, agreed with Jiwon, on `placement` with the pooled head:
+
+1. The 224 head on the rescaled model regains at least two thirds of its 224 px tracking on both axes: scaling
+   explains the drop.
+2. It does not, but the new head does: scaling is not the whole reason.
+3. The new head misses the line too: open, because the half steps may just be hurting the model.
+
+`reg1_gap` is read on its own and gets no verdict. Any claim stays with the naver models. The CLS and register
+heads are reported next to the pooled ones. A [run on `naver`](https://github.com/mahmoud-mannes/vit-sae-analysis/pull/16)
+by raxec came first, so its results with the two old heads were known when this was written. The new heads, `small` and
+`reg1_gap` were not.
+
+Checks: the rescaled table equals the 224 px one where the positions coincide (to 1e-5), native tracking within
+0.1 points of our earlier runs and `naver` within 0.1 of raxec's, no predicted move without rotations, and the
+same features bit for bit after all arms.
+
 ## Reproduce
 
 ```bash
@@ -119,6 +148,7 @@ cd project_code/src
 export DENSE_DATA=/some/scratch/pets      # arrays, about 1.4 GB, plus the 810 MB download
 python -m dense_prediction.run_baselines --out OUT
 python -m dense_prediction.run_baselines --out OUT --size 448      # 5.5 GB of arrays more; needs the 224 heads
+python -m dense_prediction.run_scaling --models naver small reg1_gap --out OUT          # --top1 for ImageNet
 ```
 
 The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`, next to the
