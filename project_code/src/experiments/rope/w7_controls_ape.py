@@ -185,7 +185,8 @@ class SAEEdit:
                 raise ValueError("same-position resampling needs at least two source images in a batch")
             grouped = z.view(n_groups, group, *z.shape[1:])
             donors = torch.roll(torch.arange(n_groups, device=z.device), 1)
-            grouped[:, :, :, f] = grouped[donors, :, :, f]
+            donor_groups = grouped.index_select(0, donors)
+            grouped[:, :, :, f] = donor_groups[:, :, :, f]
         elif self.mode == "diffpos":
             T = z.shape[1]; p = self.npt
             perm = torch.cat([torch.arange(p, device=z.device), p + torch.randperm(T - p, generator=self.g, device=z.device)])
