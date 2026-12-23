@@ -1,0 +1,34 @@
+{
+  "intact_y": {
+    "recovered_pct": 91.94015258947397,
+    "low": 91.00478657414625,
+    "high": 92.94343671877067,
+    "positive_draws": 4000,
+    "majority": true
+  },
+  "specific_y": true,
+  "from_6_y": {
+    "recovered_pct": 129.8559383756271,
+    "low": 125.0987963274354,
+    "high": 134.95902759988132,
+    "positive_draws": 4000,
+    "majority": true
+  },
+  "intact_x": {
+    "recovered_pct": 47.356824959722395,
+    "low": 45.89002499362224,
+    "high": 48.79794703934241,
+    "positive_draws": 4000,
+    "majority": false
+  },
+  "specific_x": true,
+  "from_6_x": {
+    "recovered_pct": 514.7588886597528,
+    "low": 328.37901912637864,
+    "high": 1605.8939895289636,
+    "positive_draws": 3981,
+    "majority": false
+  },
+  "both_axes_majority": false,
+  "both_axes_specific": true
+}
