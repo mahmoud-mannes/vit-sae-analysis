@@ -269,11 +269,12 @@ def _save_condition(output_dir, stem, condition, task_outputs):
 
 
 def _score_condition(backbone, data, dataset, head, condition, placement_condition,
-                     batch_size, placement_batch_size, placement_limit):
+                     batch_size, placement_batch_size, evaluation_limit, placement_limit):
     if dataset == "pets":
         natural = suite.predict(
             backbone, data, head, tasks=("segmentation", "box_centre"),
-            intervention=lambda _model: condition(backbone.model), batch_size=batch_size,
+            intervention=lambda _model: condition(backbone.model), limit=evaluation_limit,
+            batch_size=batch_size,
         )
         placement = suite.predict(
             backbone, data, head, tasks=("placement",),
@@ -284,7 +285,7 @@ def _score_condition(backbone, data, dataset, head, condition, placement_conditi
         metrics = {task: suite.summarise(task, value, head) for task, value in outputs.items()}
     else:
         output = scenes.predict(backbone, data, head, intervention=lambda _model: condition(backbone.model),
-                                batch_size=batch_size)
+                                limit=evaluation_limit, batch_size=batch_size)
         outputs = {"scene_parsing": output}
         metrics = {"scene_parsing": scenes.summarise(output)}
     return metrics, outputs
@@ -306,11 +307,14 @@ def run_model(
     output_dir=None,
     batch_size=None,
     placement_limit=None,
+    pilot=False,
+    pilot_images=1000,
     latent_stat_images=200,
 ):
     """Run the W7 APE interventions with frozen dense readouts.
 
-    ``dataset`` is ``"pets"`` or ``"ade20k"``. Pet runs report the three
+    ``dataset`` is ``"pets"`` or ``"ade20k"``. ``pilot=True`` caps each
+    evaluation task at ``pilot_images`` test images (1,000 by default). Pet runs report the three
     existing dense tasks; ADE20K runs scene mIoU and pixel accuracy. Resolution
     selects the corresponding frozen head when available, otherwise the 224px
     head is carried over and recorded as such.
@@ -325,6 +329,16 @@ def run_model(
     resolution = int(resolution)
     if resolution not in (224, 320, 448):
         raise ValueError("resolution must be one of 224, 320, or 448 pixels")
+    pilot = bool(pilot)
+    if pilot:
+        pilot_images = int(pilot_images)
+        if pilot_images < 1:
+            raise ValueError("pilot_images must be positive when pilot=True")
+        evaluation_limit = pilot_images
+        effective_placement_limit = min(int(placement_limit), pilot_images) if placement_limit else pilot_images
+    else:
+        evaluation_limit = None
+        effective_placement_limit = placement_limit
     if sae_configs is None:
         sae_configs = w7.SAE_CONFIGS
     sae_configs = [tuple(map(int, config)) for config in sae_configs]
@@ -337,7 +351,7 @@ def run_model(
         raise RuntimeError(f"W7/dense checkpoint mismatch: {expected_checkpoint!r} != {actual_checkpoint!r}")
     head, head_resolution, head_path = _head(key, dataset, resolution)
     batch_size = int(batch_size or max(1, 64 * pet_data.SIZE**2 // resolution**2))
-    placement_batch_size = _balanced_placement_batch(data, placement_limit, batch_size) if dataset == "pets" else None
+    placement_batch_size = _balanced_placement_batch(data, effective_placement_limit, batch_size) if dataset == "pets" else None
 
     configured_output = os.environ.get("W7_DENSE_OUTPUT") or os.environ.get("W7_DENSE_OUT")
     output_root = Path(output_dir or configured_output or (
@@ -365,9 +379,12 @@ def run_model(
         "saes": {},
         "skipped_saes": {},
         "protocol": {
+            "pilot_mode": pilot,
+            "pilot_images_per_task": pilot_images if pilot else None,
+            "evaluation_image_limit": evaluation_limit,
             "batch_size": batch_size,
             "placement_batch_size": placement_batch_size,
-            "placement_limit": placement_limit or (suite.N_PLACEMENT_TEST if dataset == "pets" else None),
+            "placement_limit": effective_placement_limit or (suite.N_PLACEMENT_TEST if dataset == "pets" else None),
             "latent_stat_images_requested": latent_stat_images,
             "latent_stat_seed": w7.TORCH_SEED,
             "latent_stats_use_rpi": True,
@@ -387,10 +404,10 @@ def run_model(
         "environment": {"torch": torch.__version__, "device": str(backbone.device)},
         "output_arrays": {},
     }
-    reference = None
-    placement_reference = None
     output_cache = {}
     t0 = time.time()
+    if pilot:
+        print(f"Pilot mode: scoring up to {pilot_images} test images per task.", flush=True)
 
     # The direct embedding arms do not depend on an SAE and are run once.
     direct = [("intact", lambda _model: w7.Null()),
@@ -449,34 +466,39 @@ def run_model(
     if not conditions:
         raise ValueError("W7_ONLY filtered out every condition")
 
-    for name, (factory, placement_factory) in conditions.items():
+    for condition_index, (name, (factory, placement_factory)) in enumerate(conditions.items(), start=1):
         started = time.time()
+        print(f"[{condition_index}/{len(conditions)}] Running condition: {name}", flush=True)
         try:
             metrics, outputs = _score_condition(
                 backbone, data, dataset, head, factory, placement_factory, batch_size,
-                placement_batch_size, placement_limit,
+                placement_batch_size, evaluation_limit, effective_placement_limit,
             )
             result["conditions"][name] = {
                 "description": _condition_description(name, axis),
                 "metrics": _metric_records(metrics, dataset),
+                "images_scored": {task: int(len(output["rows"])) for task, output in outputs.items()},
                 "runtime_seconds": round(time.time() - started, 1),
             }
             if name == "intact" or name.startswith("pos_zero"):
                 output_cache[name] = outputs
             if name == "intact":
-                reference = outputs.get("segmentation", outputs.get("scene_parsing"))
-                placement_reference = outputs.get("placement")
+                output_cache["intact"] = outputs
             else:
-                if reference is None and dataset == "pets":
+                if "intact" not in output_cache:
                     raise RuntimeError("intact dense baseline must run before edited conditions")
                 comparisons = {}
                 if dataset == "pets":
                     for task, output in outputs.items():
-                        base = placement_reference if task == "placement" else reference
+                        # Each Pet task has its own row set: box-centre omits
+                        # images without valid boxes, while segmentation keeps
+                        # every test image. Pair each task with its own baseline.
+                        base = output_cache["intact"][task]
                         comparisons[task] = _paired(dataset, task, base, output, head)
-                elif "scene_parsing" in outputs and reference is not None:
+                elif "scene_parsing" in outputs:
                     comparisons["scene_parsing"] = _paired(
-                        dataset, "scene_parsing", reference, outputs["scene_parsing"], head
+                        dataset, "scene_parsing", output_cache["intact"]["scene_parsing"],
+                        outputs["scene_parsing"], head
                     )
                 result["paired_vs_intact"][name] = {
                     "contrast": "intact score minus this condition's score",
@@ -490,7 +512,14 @@ def run_model(
                 "error": repr(error),
                 "runtime_seconds": round(time.time() - started, 1),
             }
+            print(f"[{condition_index}/{len(conditions)}] Condition failed: {name} ({error!r})", flush=True)
             raise
+
+        print(
+            f"[{condition_index}/{len(conditions)}] Finished condition: {name} "
+            f"in {time.time() - started:.1f}s",
+            flush=True,
+        )
 
         # Positive values mean positional ablation costs more than its matched
         # random control. Compute paired differences on the same images.

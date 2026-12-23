@@ -86,10 +86,15 @@ and one head's rotations held off in blocks 6-11, against the same window with a
   ```python
   from experiments.rope.w7_dense_ape import run_model
   pet_result = run_model("sam", dataset="pets", resolution=224)
+  pilot_result = run_model("sam", dataset="pets", resolution=224, pilot=True)
   row_result = run_model("sam", dataset="pets", resolution=224, axis="row")
   column_result = run_model("sam", dataset="pets", resolution=224, axis="column")
   scene_result = run_model("sam", dataset="ade20k", resolution=224, axis="both")
   ```
+  Pilot mode caps each evaluation task at 1,000 test images by default, including
+  Pet segmentation, box-centre and placement (and ADE20K scene parsing). Set
+  `pilot_images` to choose another cap. Full-split evaluation remains the default;
+  the JSON records pilot settings and the actual number of images scored per condition.
   It accepts `supervised`, `dino`, `augreg`, `sam`, and `deit3`. `axis` may be `both`, `row`, or `column`; row/column select the corresponding feature in each position's stored pair, using `load_top_features`. Resolution may be 224, 320, or 448. It uses exact-resolution heads when present (224 and 448 in this checkout); otherwise it carries the 224 head and records that fact (currently the 320 case). Dense data use `DENSE_DATA` / `ADE_DATA`; W7 SAE checkpoints still use `W7_SAE_DIR`. Set `output_dir` in `run_model()` or `W7_DENSE_OUTPUT` (the older `W7_DENSE_OUT` is also accepted) to choose the output folder. Each run writes a JSON summary and per-condition NPZ arrays. Filenames include the dataset, model, resolution, and axis suffix, such as `oxford_pets_sam_224_row.json` or `..._column.json`. Matched-random latent statistics come from a seeded subset of the dense training split, not ImageNet. `W7_ONLY` selects named conditions, while the intact baseline is always included for paired comparisons.
 
 ### Why placement's same-position control moves groups of four
