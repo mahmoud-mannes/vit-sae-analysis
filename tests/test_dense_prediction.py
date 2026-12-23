@@ -5,6 +5,7 @@ import io
 import os
 import sys
 import tarfile
+from contextlib import contextmanager
 
 import numpy as np
 import pytest
@@ -211,6 +212,53 @@ def test_which_rotations_count_in_patches():
         per_share = torch.allclose(turns(rope, 14, 1), turns(rope, 28, 2), atol=1e-4)
         assert per_patch == (name in ("naver", "small", "rope_ape")), name
         assert per_share == (name in ("reg1_gap", "DINOv3")), name
+
+
+def real_rope(name):
+    """The model's own rotary settings on random weights."""
+    import timm
+
+    model = timm.create_model(backbones.MODELS[name][0], pretrained=False, depth=2, dynamic_img_size=True)
+    for key, weight in model.named_parameters():
+        if "attn" in key and weight.dim() == 2:
+            torch.nn.init.normal_(weight, std=0.1)  # timm's start is so small that attention is uniform
+    return backbones.Backbone(name, model, "timm", "rope", (0.5,) * 3, (0.5,) * 3)
+
+
+@pytest.mark.parametrize("name", ["naver", "small", "reg1_gap"])
+def test_rescaling_swaps_patch_steps_and_image_steps(name):
+    from dense_prediction import run_scaling
+
+    backbone = real_rope(name)
+    rope = backbone.model.rope
+    table = lambda side: rope.get_embed((side, side)).reshape(side, side, -1)  # noqa: E731
+    small, native = table(14), table(28)
+    assert max(run_scaling.table_gaps(backbone).values()) < 1e-5
+    grid = torch.arange(28).float() / (2 if name != "reg1_gap" else 1) * (1 if name != "reg1_gap" else 16 / 14)
+    with backbones.rope_rescaled(backbone, 448):
+        both = table(28)
+    # The slowest-turning column channel gives the coordinate back: angle = coordinate * band.
+    sin = [t[0, 1:, :].reshape(27, -1) for t in (both,)][0]
+    angles = grid[1:, None] * rope.bands
+    assert all((sin - angles[:, [k]].sin()).abs().amax(0).min() < 1e-5 for k in range(len(rope.bands)))
+    with backbones.rope_rescaled(backbone, 224):
+        assert torch.allclose(table(14), small, atol=1e-6)
+    assert torch.equal(table(28), native)
+    x = torch.randn(1, 3, 448, 448)
+    with torch.no_grad():
+        plain = backbone.features(x)
+        with backbones.rope_rescaled(backbone, 448):
+            assert (backbone.features(x) - plain).abs().max() > 1e-3
+        assert torch.equal(backbone.features(x), plain)
+
+
+def test_only_known_rotary_tables_are_rescaled(fitted):
+    import timm
+
+    dinov3 = timm.create_model(backbones.MODELS["DINOv3"][0], pretrained=False, depth=1, dynamic_img_size=True)
+    for backbone in (fitted["ape"][0], backbones.Backbone("DINOv3", dinov3, "timm", "rope", (0,) * 3, (1,) * 3)):
+        with pytest.raises(ValueError, match="no rotary table"), backbones.rope_rescaled(backbone, 448):
+            pass
 
 
 def test_single_heads_lose_their_rotations(fitted, data):
@@ -481,6 +529,106 @@ def test_runner_at_448_scores_its_own_and_the_224_heads(fitted, larger, tmp_path
     assert "### 224 heads against own heads, after recovery (448 px)" in out and "failed: none" in out
     for kind in (saved, saved["heads_224"]):
         assert tables.pm(kind["results"]["from_6"]["placement"]["tracking_pooled_x"]) in out
+
+
+def test_scaling_runner(fitted, data, larger, tmp_path, monkeypatch, capsys):
+    import json
+
+    from dense_prediction import run_scaling
+
+    backbone, heads = fitted["rope"]
+    monkeypatch.setattr(run_scaling, "load_backbone", lambda name, size=224: backbone)
+    frozen = {"224": heads, "448": fit_heads(backbone, larger[448], batch_size=8)}
+    record = run_scaling.run("naver", data, larger[448], tmp_path, frozen, batch_size=8, limit=8)
+    run_scaling.show(record)
+    assert "FAIL" not in capsys.readouterr().out
+    saved = json.loads((tmp_path / "naver_scaling_448.json").read_text())
+    assert set(saved["results"]) == {"224", "448", "rescaled"}
+    assert set(saved["results"]["224"]) == {"native", "both", "rows", "columns", "from_6_both"}
+
+    @contextmanager
+    def by_hand(model):
+        """The reference grid raxec's PR 16 sets for the same edit."""
+        model.rope.ref_feat_shape = (14, 14)
+        yield
+        model.rope.ref_feat_shape = None
+
+    new = fit_heads(backbone, larger[448], by_hand, batch_size=8)
+    assert new.digest() == saved["heads"]["rescaled"]
+    for head, used in (("224", frozen["224"]), ("rescaled", new)):
+        direct = do_dense_prediction(backbone, "placement", by_hand, larger[448], used, limit=8, batch_size=8)
+        for key, pair in direct["metrics"].items():
+            assert saved["results"][head]["both"]["placement"][key] == pytest.approx(pair)
+    before = saved["tracking_224"]["tracking_pooled_x"][0]
+    row = saved["reading"]["pooled"]["rescaled_x"]
+    assert row["margin"][0] == pytest.approx(row["tracking"] - 2 / 3 * before, abs=1e-6)
+    assert row["passes"] == (row["margin"][0] >= 0)
+
+
+@pytest.mark.parametrize("old, new, verdict", [
+    ((70, 70), (0, 0), "scaling explains it"), ((70, 60), (70, 70), "scaling is not the whole reason"),
+    ((60, 70), (70, 60), "open"),
+])
+def test_scaling_verdicts(old, new, verdict):
+    """At 224 px the head follows the whole move, so the line is 66.7%."""
+    from dense_prediction import run_scaling
+
+    def moves(rows, columns):
+        prediction = np.zeros((5, 4, 2, 2))
+        prediction[:, 1, :, 0], prediction[:, 3, :, 1] = rows / 100, columns / 100
+        return {"rows": np.arange(5), "prediction": prediction, "target": np.zeros((5, 4, 2)), "shift": np.array(1.0)}
+
+    outputs = {head: {"both": {"placement": moves(*pair)}} for head, pair in (("224", old), ("rescaled", new))}
+    used = dict.fromkeys(("224", "rescaled"))
+    found = run_scaling.reading("naver", outputs, moves(100, 100), used)
+    assert found["pooled"]["verdict"] == found["prefix"]["verdict"] == verdict
+    assert run_scaling.reading("reg1_gap", outputs, moves(100, 100), used)["pooled"]["verdict"] == "read on its own"
+
+
+def test_scaling_top1_on_the_same_images(tmp_path, monkeypatch, capsys):
+    import timm
+    from dense_prediction import run_scaling
+
+    backbone = real_rope("small")
+    backbone.processor = timm.data.create_transform((3, 448, 448))
+    monkeypatch.setattr(run_scaling, "load_backbone", lambda name, size: backbone)
+    noise = np.random.default_rng(2).integers(0, 255, (5, 256, 256, 3), np.uint8)
+    x = torch.stack([backbone.processor(Image.fromarray(a)) for a in noise])
+    with torch.no_grad():
+        labels = backbone.model(x).argmax(-1).tolist()
+    items = [{"image": Image.fromarray(a), "label": k} for a, k in zip(noise, labels)]
+    record = run_scaling.top1("small", items, tmp_path, batch_size=2)
+    run_scaling.show(record)
+    assert record["top1"]["native"][0] == 100 and record["correct"]["native"] == "11111"
+    assert "top-1" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name", ["naver", "small", "reg1_gap"])
+def test_the_shipped_scaling_records_fit_together(name):
+    import json
+
+    folder = suite.HEADS.parent
+    record = json.loads((folder / f"{name}_scaling_448.json").read_text())
+    top1 = json.loads((folder / f"{name}_scaling_top1_448.json").read_text())
+    assert suite.Heads.load(suite.HEADS / f"{name}_scaling_448.npz").digest() == record["heads"]["rescaled"]
+    assert [record["heads"][str(size)] for size in (224, 448)] == [suite.load_heads(name, s).digest() for s in (224, 448)]
+    assert all(passed for passed, _ in record["gates"].values())
+    for readout, rows in record["reading"].items():
+        for head in ("224", "rescaled"):
+            for axis in "yx":
+                row = rows[f"{head}_{axis}"]
+                line = record["tracking_224"][f"tracking_{readout}_{axis}"][0] * 2 / 3
+                assert row["line"] == pytest.approx(line) and row["passes"] == (row["tracking"] >= line)
+    right = {arm: 100 * np.mean([int(c) for c in digits]) for arm, digits in top1["correct"].items()}
+    assert right == {arm: pytest.approx(top1["top1"][arm][0]) for arm in right}
+
+
+def test_the_results_page_shows_the_scaling_tables():
+    found = tables.records(suite.HEADS.parent, "_scaling_448")
+    page = (suite.HEADS.parent / "README.md").read_text()
+    for text in (tables.scaling(found), tables.scaling(found, "prefix"), tables.scaling_margins(found),
+                 tables.scaling_health(found, suite.HEADS.parent)):
+        assert text in page
 
 
 @pytest.mark.parametrize("name", backbones.MODELS)

@@ -126,6 +126,48 @@ def refits(found, condition="from_6"):
     return table(["Model", "mIoU", "Tracking, rows", "Tracking, columns"], rows)
 
 
+def scaling(found, readout="pooled"):
+    """Rows / columns, in % of the move. "Needed" is two thirds of what the 224 head follows at 224 px."""
+
+    def pair(tasks):
+        return " / ".join(f"{tasks['placement'][f'tracking_{readout}_{axis}'][0]:.1f}" for axis in "yx")
+
+    rows = []
+    for r in found:
+        old, own, new = (r["results"][head] for head in ("224", "448", "rescaled"))
+        needed = " / ".join(f"{r['reading'][readout][f'224_{axis}']['line']:.1f}" for axis in "yx")
+        rows.append([NAMES[r["model"]], needed, pair(old["native"]), pair(old["both"]), pair(old["rows"]),
+                     pair(old["columns"]), pair(new["both"]), pair(own["native"])])
+    return table(["Model", "Needed", "224 head, normal", "224 head, rescaled", "224 head, rows only",
+                  "224 head, columns only", "New head, rescaled", "448 head, normal"], rows)
+
+
+def scaling_margins(found, readout="pooled"):
+    """Tracking minus the line, paired by image."""
+    rows = [[NAMES[r["model"]], *(pm(r["reading"][readout][f"{head}_{axis}"]["margin"], 2)
+                                 for head in ("224", "rescaled") for axis in "yx"), r["reading"][readout]["verdict"]]
+            for r in found]
+    return table(["Model", "224 head, rows", "224 head, columns", "New head, rows", "New head, columns", "Reading"], rows)
+
+
+def scaling_health(found, folder):
+    """Does the edit hurt the model? mIoU with heads trained for each setup, and ImageNet top-1."""
+    at = f"_{found[0]['size']}"
+    normal = {r["model"]: r for r in records(folder, at)}
+    top1 = {r["model"]: r["top1"] for r in records(folder, f"_scaling_top1{at}")}
+    rows = []
+    for r in found:
+        name, miou = r["model"], ("segmentation", "miou")
+        own, new = r["results"]["448"]["native"], r["results"]["rescaled"]["both"]
+        cells = [f"{t[miou[0]][miou[1]][0]:.2f}" for t in (own, new)] + [pm(r["new_minus_native"][miou[0]][miou[1]], 2)]
+        cells += [pm(normal[name]["cost"]["from_6"][miou[0]][miou[1]], 2) if name in normal else "",
+                  pm(r["lost_after_recovery"]["rescaled"][miou[0]][miou[1]], 2)]
+        cells += [f"{top1[name]['native'][0]:.2f}", pm(top1[name]["both_minus_native"], 2)] if name in top1 else ["", ""]
+        rows.append([NAMES[name], *cells])
+    return table(["Model", "mIoU, normal", "mIoU, rescaled", "Change", "Lost after recovery, normal",
+                  "Lost after recovery, rescaled", "Top-1, normal", "Change in top-1"], rows)
+
+
 def scene_parsing(found):
     rows = []
     for r in found:
@@ -167,6 +209,13 @@ def sections(folder, size):
         yield "", f"Checks: {sum(len(r['gates']) for r in pets)} in total, failed: {failed or 'none'}"
     if refit := records(folder, f"{at}_refit_from_6"):
         yield "Heads trained and tested under recovery", refits(refit)
+    if edited := records(folder, f"_scaling{at}"):
+        yield "Rotations rescaled, pooled head, rows / columns", scaling(edited)
+        yield "Margin over the line, pooled head", scaling_margins(edited)
+        yield "Rotations rescaled, prefix head, rows / columns", scaling(edited, "prefix")
+        yield "Does rescaling hurt the model?", scaling_health(edited, folder)
+        failed = [f"{r['model']}: {g} ({detail})" for r in edited for g, (ok, detail) in r["gates"].items() if not ok]
+        yield "", f"Scaling checks: {sum(len(r['gates']) for r in edited)} in total, failed: {failed or 'none'}"
     if scenes:
         yield "Scene parsing on ADE20K", scene_parsing(scenes)
         yield "", f"Backbone unchanged: {sum(r['backbone_unchanged'] for r in scenes)} of {len(scenes)}"
