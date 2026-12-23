@@ -485,11 +485,11 @@ def run_model(
             output_path = _save_condition(output_root, stem, name, outputs)
             result["output_arrays"][name] = str(output_path)
         except Exception as error:
-                result["conditions"][name] = {
-                    "description": _condition_description(name, axis),
-                    "error": repr(error),
-                    "runtime_seconds": round(time.time() - started, 1),
-                }
+            result["conditions"][name] = {
+                "description": _condition_description(name, axis),
+                "error": repr(error),
+                "runtime_seconds": round(time.time() - started, 1),
+            }
             raise
 
         # Positive values mean positional ablation costs more than its matched
