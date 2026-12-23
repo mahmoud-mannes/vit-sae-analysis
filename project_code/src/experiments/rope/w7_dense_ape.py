@@ -50,6 +50,18 @@ def _load_data(dataset, resolution, data_root):
     return scenes.load(data_root, resolution)
 
 
+def _install_seeded_rpi_hook(model, source, seed):
+    """Install W7's batch-shared random patch permutation with a local seed."""
+    generator = torch.Generator(device="cpu").manual_seed(int(seed))
+
+    def permute(_module, _inputs, output):
+        batch, channels, height, width = output.shape
+        order = torch.randperm(height * width, generator=generator).to(output.device)
+        return output.flatten(2).index_select(2, order).reshape(batch, channels, height, width)
+
+    return w7.get_patch_embed_conv(model, source).register_forward_hook(permute)
+
+
 def _head(backbone_name, dataset, resolution):
     """Load an exact-resolution frozen head, falling back to the 224 head.
 
@@ -109,7 +121,7 @@ def _dense_latent_stats(backbone, data, dataset, sae, n_prefix, count, batch_siz
         totals["n"] += len(z)
 
     block_handle = blocks[w7.SAE_LAYER].register_forward_pre_hook(capture)
-    rpi_handle = w7.install_seeded_rpi_hook(backbone.model, backbone.source, w7.TORCH_SEED)
+    rpi_handle = _install_seeded_rpi_hook(backbone.model, backbone.source, w7.TORCH_SEED)
     try:
         with torch.inference_mode():
             for start in range(0, len(images), batch_size):
@@ -448,7 +460,7 @@ def run_model(
                 "latent_calibration_images": min(latent_stat_images, len(calibration_rows)),
             })
             sae_metadata[tag] = info
-        except Exception as error:
+        except FileNotFoundError as error:
             result["skipped_saes"][tag] = repr(error)
             continue
 
