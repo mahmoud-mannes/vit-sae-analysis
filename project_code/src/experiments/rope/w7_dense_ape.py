@@ -445,8 +445,15 @@ def run_model(
                 backbone.processor, resolution, latent_statistics=stats, samepos_group_size=4,
             )
             placement_by_name = dict(placement_conditions)
+
+            def bind_sae_factory(factory):
+                return lambda _model: factory()
+
             condition_sets.append({
-                name: (natural_factory, placement_by_name.get(name, natural_factory))
+                name: (
+                    bind_sae_factory(natural_factory),
+                    bind_sae_factory(placement_by_name.get(name, natural_factory)),
+                )
                 for name, natural_factory in natural_conditions
             })
             info.update({
