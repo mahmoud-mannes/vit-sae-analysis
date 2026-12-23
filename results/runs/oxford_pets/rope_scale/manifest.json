@@ -1,0 +1,43 @@
+{
+  "batch": 64,
+  "data": [
+    "6efe27743306f706599c07ab58c2359f75a09d715fe6902d0f3d12643edb1596",
+    "5990169f10b25603213d12c9489d51bb8f0993385b3e4ee7919e10e9163082d9"
+  ],
+  "environment": {
+    "cuda": "12.8",
+    "cuda_available": true,
+    "cudnn": 91002,
+    "cudnn_tf32": true,
+    "datasets": "5.1.0",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "matmul_tf32": false,
+    "numpy": "2.4.6",
+    "nvidia-cudnn-cu12": "9.10.2.21",
+    "pillow": "13.0.0",
+    "python": "3.11",
+    "requests": "2.32.5",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.1",
+    "timm": "1.0.29",
+    "torch": "2.10.0+cu128",
+    "torch_runtime": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128"
+  },
+  "files": {
+    "SCALE.md": "e6eb8cebe8c7b5ccf5eceada8a531a2556cde685a38f980ec526d729d25f9e15",
+    "backbones.py": "a6fa800f0a19ff35bbbb36c0b92129ac351c695a84551480e6cdcc3bd918b6c4",
+    "naver.json": "a85edd0304cf39c3105d9450173acf0688754c275a93e7f57fcd6dd1d18106e5",
+    "naver_448.json": "54767e62533337d68b0671a10552136291b8e237fb7ad0c280d26f31f0563d53",
+    "pets.py": "ebc94ba8c27316c36b2d8be4b2780b2a62f51fddb6570b7ae0372b875a5f40ab",
+    "requirements.txt": "79aad3fefbe99fa0c4271dc54826b0d8b8c60032f5738503b852944c54567bd0",
+    "scale_run.py": "3a8db8b4df78bd146e65fc1770ed2ccc9a168e3de61a5a863759d9f83f31cbf0",
+    "suite.py": "26a9da3dcac46e83c1792d1b5ef3d1c84bd0b8ddc833ff7deab45751bfc1e520"
+  },
+  "heads": [
+    "54794d4ebb681816",
+    "5c874a8e44497abb"
+  ],
+  "revision": "8b0173ac051c34f8ced2d2a8b86e37c172422a3b",
+  "weights": "dceceb74a1201af5006126c87020717d784a9f554b320c12f886402dc43173bc"
+}
