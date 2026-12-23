@@ -1,0 +1,1843 @@
+[
+ {
+  "gate": "CUDA available",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "torch is 2.10.0+cu128",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "2.10.0+cu128",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "PyTorch reports cuDNN 91002 (9.10.2)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "91002",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every loaded libcudnn file comes from this environment's nvidia/cudnn folder",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "{'nvidia-cudnn-cu12': '9.10.2.21'}",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "imported metric satisfies its unit test",
+  "scope": "repo-metric",
+  "status": "PASS",
+  "detail": "+1.000/-1.000/-0.005",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "w8_partA_naver.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "sha256 f50b694d24279ce6... (expected f50b694d24279ce6...)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "w8_partC_naver.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "sha256 c983414404ca645b... (expected c983414404ca645b...)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "w8_perimage_naver.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "sha256 5fe4a53ecbf99bc5... (expected 5fe4a53ecbf99bc5...)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "w7/w7ape_deit3_2026-09-25T01-02-08Z.json; w7/perimage/ape_deit3_correct.npz",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_deit3.json is the RB-8 file of 9 Nov (sha256)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "91a673bc27481d3e...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_perimage_deit3.npz is the RB-8 file of 9 Nov (sha256)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "568095cb07c45a83...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_fit_deit3_rep_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_deit3.json)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "c2ab221ffb15c7b8...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_fit_deit3_acc_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_deit3.json)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "296fdaefa8e474db...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_naver.json is the RB-8 file of 9 Nov (sha256)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "cddb981150c02e45...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_perimage_naver.npz is the RB-8 file of 9 Nov (sha256)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "6961b15b820d77c4...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_fit_naver_rep_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_naver.json)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "7d155b2eec5ca016...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb8_fit_naver_acc_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_naver.json)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "ba10ac2b2553e1c4...",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-8 result for this model is complete",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-8 result for this model is complete",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",
+  "scope": "data",
+  "status": "PASS",
+  "detail": "benjamin-paine/imagenet-1k-256x256",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",
+  "scope": "data",
+  "status": "PASS",
+  "detail": "ILSVRC/imagenet-1k",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean erasure: every slot's mean equals the average over slots",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean+scale erasure: equal slot means and equal slot spread",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "spread range 104.0862-104.0862",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "subspace erasure removes >= 99% of the positional component's energy",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "r=15 of 32; energy left 1.78e-30",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "random subspace: orthonormal, same dimension as the positional subspace, reproducible",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "random-subspace control leaves most of the positional component (it is a control, not an erasure)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "energy left 0.529",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "scramble: slot p carries slot pi(p)'s component; pi has no fixed point",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "derangement is reproducible",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "edit hook removed on exit",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "Part A: no positional component gives bias-corrected PVF ~ 0",
+  "scope": "partA-algebra",
+  "status": "PASS",
+  "detail": "raw 0.0002, corrected +0.00001",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "Part A: bias-corrected PVF recovers the true value; row / column split is right",
+  "scope": "partA-algebra",
+  "status": "PASS",
+  "detail": "PVF 0.6165 vs 0.6156; row 1.000, col 1.000",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "AllEdit: the listed blocks are edited, the others are not, one hook per block",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "AllEdit hooks removed on exit",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.8e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.9e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a EvaBlock bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (EvaBlock)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.8e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a Block bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (Block)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.7e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a ViTLayer bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (ViTLayer)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16; 9 hooks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "per-image RPI: every image keeps its own patches, channels move together, images get different permutations",
+  "scope": "rpi",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_a: every slot keeps (1 - a) of its positional component",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 and offset_1 are RB-9's mean and offset edits bit for bit",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_e: slot means are flat, nothing is left along the subspace, and the subspace holds at least e of c's energy",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "r=11 of 32, energy 0.9276",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_e: orthonormal, the rank of the paired meansub_e, reproducible, different at another site; slot means flat",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_e: the paired meansub_e's subspace; slot means unchanged; nothing left of the deviations along it",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_e is within_e followed by the full mean edit",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site meansub on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.3e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site meanrand on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.2e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site within on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.1e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "P2 MLP-site hooks removed on exit (EvaBlock)",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site meansub on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.4e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site meanrand on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.2e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site within on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.2e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "P2 MLP-site hooks removed on exit (Block)",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site meansub on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.6e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site meanrand on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.2e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "MLP-site within on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "P2 MLP-site hooks removed on exit (ViTLayer)",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "AllSites with meansub: attention, MLP and output sites in forward order equal a step-by-step reference; hook count",
+  "scope": "p2-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 4.8e-16; 9 hooks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 result, per-image file and both fit files present",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/experiments/rb9/rb9_output",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 result is complete and was measured with this configuration",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 fit file [rep] is the one its result was built from (sha256)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 fit file [acc] is the one its result was built from (sha256)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 result, per-image file and both fit files present",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/experiments/rb9/rb9_output",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 result is complete and was measured with this configuration",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 fit file [rep] is the one its result was built from (sha256)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9 fit file [acc] is the one its result was built from (sha256)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "forward grid is 14x14",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "14x14",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "APE floor finds the learned position embedding",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "pos_embed",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "first-layer numerics are TF32-level, as for every model in RB-1b (1e-04-2e-03)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "4.0602e-04 (batch 256)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "['Block'], 12 blocks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "each block's MLP norm runs exactly once per forward pass",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "12 calls for 12 blocks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "max rel. diff 5.6e-08 (float add order only; tolerance 1e-05); batch 256",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "a zero MLP-site edit leaves real blocks bit-identical",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed evaluate_ssdc [baseline]",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "max |delta| 0.00e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed evaluate_ssdc [floor]",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "max |delta| 0.00e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed top-1 on the first 512 images",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "0 images differ",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "intact SSDC equals RB-9 bit for bit (25 readouts)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "this script's RPI sweep with one permutation per batch equals the repo's predict() bit for bit",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9's every-site edit, rebuilt from RB-9's fit through this script's edit code, equals RB-9 bit for bit (SSDC)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00; 37 hooks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "baseline top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "84.58 vs 84.58",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "floor top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "23.52 vs 23.52",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb9_full_mean top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "26.86 vs 26.86",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb9_full_offset top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "69.96 vs 69.96",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fit [rep] has 16384 images, right after the evaluation images",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "16384",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fitting images [rep] are RB-9's (same image hashes)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [rep]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.09e-08; component / token rms 4.11e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [rep]: the per-slot mean at out keeps 0.75 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.63e-08; component / token rms 4.68e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [rep]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.14e-08; component / token rms 2.93e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [rep]: the per-slot mean at out keeps 0.5 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.58e-08; component / token rms 2.93e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [rep]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.16e-08; component / token rms 1.65e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [rep]: the per-slot mean at out keeps 0.25 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.57e-08; component / token rms 2.72e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.06e-08; component / token rms 1.33e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.59e-08; component / token rms 2.89e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.16e-08; component / token rms 8.74e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.43e-08; component / token rms 3.76e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.17e-08; component / token rms 2.65e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.21e-08; component / token rms 1.01e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.07e-08; component / token rms 1.20e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.12e-08; component / token rms 1.72e-06",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.93e-08; component / token rms 7.30e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.07e-08; component / token rms 5.79e-07",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.07e-08; component / token rms 1.19e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.53e-08; component / token rms 1.73e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.82e-08; component / token rms 7.79e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.78e-08; component / token rms 3.17e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.71e-08; component / token rms 4.64e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.85e-08; component / token rms 2.43e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.82e-08; component / token rms 3.38e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.00e-08; component / token rms 1.74e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 4.01e-09; component / token rms 4.63e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.87e-08; component / token rms 3.75e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 3.29e-09; component / token rms 4.45e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.19e-08; component / token rms 3.98e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 6.60e-09; component / token rms 3.91e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.12e-08; component / token rms 3.39e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.05e-08; component / token rms 3.76e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.12e-08; component / token rms 3.27e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fit [acc] has 16384 images, right after the evaluation images",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "16384",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fitting images [acc] are RB-9's (same image hashes)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [acc]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.14e-08; component / token rms 4.22e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [acc]: the per-slot mean at out keeps 0.75 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.66e-08; component / token rms 5.08e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [acc]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.11e-08; component / token rms 3.09e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [acc]: the per-slot mean at out keeps 0.5 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.59e-08; component / token rms 3.46e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [acc]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.05e-08; component / token rms 1.78e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [acc]: the per-slot mean at out keeps 0.25 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.59e-08; component / token rms 3.19e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.10e-08; component / token rms 1.43e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.59e-08; component / token rms 3.33e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.88e-08; component / token rms 1.11e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.44e-08; component / token rms 3.34e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.22e-08; component / token rms 2.83e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.15e-08; component / token rms 7.03e-06",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.09e-08; component / token rms 1.19e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.08e-08; component / token rms 1.14e-06",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.93e-08; component / token rms 7.00e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.07e-08; component / token rms 5.85e-07",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.04e-08; component / token rms 1.22e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.56e-08; component / token rms 1.71e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.91e-08; component / token rms 7.70e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.73e-08; component / token rms 3.33e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.74e-08; component / token rms 4.72e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.40e-08; component / token rms 1.72e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.85e-08; component / token rms 3.82e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.97e-08; component / token rms 1.27e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 3.39e-09; component / token rms 4.77e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.08e-08; component / token rms 3.75e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 3.54e-09; component / token rms 4.31e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.32e-08; component / token rms 4.07e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 7.18e-09; component / token rms 3.77e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.16e-08; component / token rms 3.70e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.13e-08; component / token rms 3.72e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.05e-08; component / token rms 3.16e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every P2 arm registered exactly the expected hooks",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "37 hooks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every P2 arm saw every image",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every ladder step has a probe at every edited site",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "arms probed in several sweeps gave the same SSDC in every sweep (bit for bit)",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "model finished",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "complete True",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "forward grid is 14x14",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "14x14",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "num_heads matches RB-0",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "12 vs 12",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rope rows equal patch tokens (196) and the table has no head dimension",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "shape (196, 128)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "first-layer numerics equal RB-1b's cuDNN 9.10.2 value (TF32-level kernel, as in September)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "4.1304e-04 vs 4.1304e-04 (bit-identical: True; batch 256)",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "['EvaBlock'], 12 blocks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "each block's MLP norm runs exactly once per forward pass",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "12 calls for 12 blocks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "max rel. diff 8.1e-08 (float add order only; tolerance 1e-05); batch 256",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "a zero MLP-site edit leaves real blocks bit-identical",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed evaluate_ssdc [baseline]",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "max |delta| 0.00e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed evaluate_ssdc [floor]",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "max |delta| 0.00e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed top-1 on the first 512 images",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "0 images differ",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "intact SSDC equals RB-9 bit for bit (25 readouts)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "this script's RPI sweep with one permutation per batch equals the repo's predict() bit for bit",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "RB-9's every-site edit, rebuilt from RB-9's fit through this script's edit code, equals RB-9 bit for bit (SSDC)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00; 36 hooks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "baseline top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "84.64 vs 84.64",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "floor top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "38.84 vs 38.84",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb9_full_mean top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "84.22 vs 84.22",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "rb9_full_offset top-1 equals RB-9 bit for bit (mean and per image)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "84.48 vs 84.48",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fit [rep] has 16384 images, right after the evaluation images",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "16384",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fitting images [rep] are RB-9's (same image hashes)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [rep]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.63e-08; component / token rms 7.73e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [rep]: the per-slot mean at out keeps 0.75 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.57e-08; component / token rms 1.80e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [rep]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.67e-08; component / token rms 5.08e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [rep]: the per-slot mean at out keeps 0.5 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.53e-08; component / token rms 1.34e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [rep]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.67e-08; component / token rms 4.20e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [rep]: the per-slot mean at out keeps 0.25 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.53e-08; component / token rms 9.52e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.67e-08; component / token rms 3.94e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.60e-08; component / token rms 7.40e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.89e-08; component / token rms 4.08e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.22e-08; component / token rms 6.33e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.83e-08; component / token rms 4.84e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.19e-08; component / token rms 1.78e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.85e-08; component / token rms 5.29e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 9.18e-09; component / token rms 2.05e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.07e-08; component / token rms 5.31e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 8.17e-09; component / token rms 1.02e-05",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.65e-08; component / token rms 3.99e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.51e-08; component / token rms 6.91e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.74e-08; component / token rms 4.10e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.58e-08; component / token rms 6.60e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.81e-08; component / token rms 4.34e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.76e-08; component / token rms 4.85e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.80e-08; component / token rms 4.93e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.51e-08; component / token rms 5.97e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.48e-09; component / token rms 1.85e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.47e-08; component / token rms 7.49e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.94e-09; component / token rms 2.02e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.66e-08; component / token rms 1.38e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 3.60e-09; component / token rms 2.15e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.47e-08; component / token rms 1.90e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 4.74e-09; component / token rms 2.38e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [rep]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.35e-08; component / token rms 2.00e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fit [acc] has 16384 images, right after the evaluation images",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "16384",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "fitting images [acc] are RB-9's (same image hashes)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [acc]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.67e-08; component / token rms 7.56e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.25 [acc]: the per-slot mean at out keeps 0.75 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.50e-08; component / token rms 1.81e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [acc]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.67e-08; component / token rms 4.95e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.5 [acc]: the per-slot mean at out keeps 0.5 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.52e-08; component / token rms 1.36e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [acc]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.61e-08; component / token rms 4.07e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_0.75 [acc]: the per-slot mean at out keeps 0.25 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.60e-08; component / token rms 9.72e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.66e-08; component / token rms 3.82e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "mean_1 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.55e-08; component / token rms 7.66e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.95e-08; component / token rms 3.95e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.10e-08; component / token rms 5.70e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.79e-08; component / token rms 4.68e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.17e-08; component / token rms 1.95e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.82e-08; component / token rms 5.35e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 9.20e-09; component / token rms 2.51e-04",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.12e-08; component / token rms 5.17e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meansub_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 8.04e-09; component / token rms 6.98e-06",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.64e-08; component / token rms 3.87e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.56e-08; component / token rms 7.38e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.73e-08; component / token rms 3.98e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.73e-08; component / token rms 6.04e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.81e-08; component / token rms 4.27e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.96e-08; component / token rms 3.49e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 1.75e-08; component / token rms 4.92e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "meanrand_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.36e-08; component / token rms 5.93e-03",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.61e-09; component / token rms 1.86e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.5 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.59e-08; component / token rms 7.68e-02",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.14e-09; component / token rms 2.00e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.9 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.50e-08; component / token rms 1.36e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 4.31e-09; component / token rms 2.10e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.99 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.50e-08; component / token rms 1.97e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 4.88e-09; component / token rms 2.33e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "within_0.999 [acc]: the per-slot mean at out keeps 1 x its fitted positional component",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "deviation / token rms 2.27e-08; component / token rms 1.97e-01",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every P2 arm registered exactly the expected hooks",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "36 hooks",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every P2 arm saw every image",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "every ladder step has a probe at every edited site",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "arms probed in several sweeps gave the same SSDC in every sweep (bit for bit)",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "model finished",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "complete True",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "deit3",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "naver",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-22T12-44-59Z"
+ }
+]

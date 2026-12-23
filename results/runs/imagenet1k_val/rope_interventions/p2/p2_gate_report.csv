@@ -1,0 +1,1183 @@
+gate,scope,status,detail,session
+CUDA available,env,PASS,,2026-12-22T12-44-59Z
+torch is 2.10.0+cu128,env,PASS,2.10.0+cu128,2026-12-22T12-44-59Z
+PyTorch reports cuDNN 91002 (9.10.2),env,PASS,91002,2026-12-22T12-44-59Z
+every loaded libcudnn file comes from this environment's nvidia/cudnn folder,env,PASS,libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910),2026-12-22T12-44-59Z
+the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13),env,PASS,{'nvidia-cudnn-cu12': '9.10.2.21'},2026-12-22T12-44-59Z
+TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0),env,PASS,"{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",2026-12-22T12-44-59Z
+imported metric satisfies its unit test,repo-metric,PASS,+1.000/-1.000/-0.005,2026-12-22T12-44-59Z
+w8_partA_naver.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),naver,PASS,sha256 f50b694d24279ce6... (expected f50b694d24279ce6...),2026-12-22T12-44-59Z
+w8_partC_naver.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),naver,PASS,sha256 c983414404ca645b... (expected c983414404ca645b...),2026-12-22T12-44-59Z
+w8_perimage_naver.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),naver,PASS,sha256 5fe4a53ecbf99bc5... (expected 5fe4a53ecbf99bc5...),2026-12-22T12-44-59Z
+RB-0 parts needed by RB-8 are present and complete,naver,PASS,"A=complete, C=complete",2026-12-22T12-44-59Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),deit3,PASS,w7/w7ape_deit3_2026-09-25T01-02-08Z.json; w7/perimage/ape_deit3_correct.npz,2026-12-22T12-44-59Z
+rb8_deit3.json is the RB-8 file of 9 Nov (sha256),deit3,PASS,91a673bc27481d3e...,2026-12-22T12-44-59Z
+rb8_perimage_deit3.npz is the RB-8 file of 9 Nov (sha256),deit3,PASS,568095cb07c45a83...,2026-12-22T12-44-59Z
+rb8_fit_deit3_rep_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_deit3.json),deit3,PASS,c2ab221ffb15c7b8...,2026-12-22T12-44-59Z
+rb8_fit_deit3_acc_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_deit3.json),deit3,PASS,296fdaefa8e474db...,2026-12-22T12-44-59Z
+rb8_naver.json is the RB-8 file of 9 Nov (sha256),naver,PASS,cddb981150c02e45...,2026-12-22T12-44-59Z
+rb8_perimage_naver.npz is the RB-8 file of 9 Nov (sha256),naver,PASS,6961b15b820d77c4...,2026-12-22T12-44-59Z
+rb8_fit_naver_rep_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_naver.json),naver,PASS,7d155b2eec5ca016...,2026-12-22T12-44-59Z
+rb8_fit_naver_acc_mean.npz is the fit RB-8 was built from (sha256 recorded in rb8_naver.json),naver,PASS,ba10ac2b2553e1c4...,2026-12-22T12-44-59Z
+RB-8 result for this model is complete,deit3,PASS,,2026-12-22T12-44-59Z
+RB-8 result for this model is complete,naver,PASS,,2026-12-22T12-44-59Z
+"SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",data,PASS,benjamin-paine/imagenet-1k-256x256,2026-12-22T12-44-59Z
+"top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",data,PASS,ILSVRC/imagenet-1k,2026-12-22T12-44-59Z
+mean erasure: every slot's mean equals the average over slots,edit-algebra,PASS,,2026-12-22T12-44-59Z
+mean+scale erasure: equal slot means and equal slot spread,edit-algebra,PASS,spread range 104.0862-104.0862,2026-12-22T12-44-59Z
+subspace erasure removes >= 99% of the positional component's energy,edit-algebra,PASS,r=15 of 32; energy left 1.78e-30,2026-12-22T12-44-59Z
+"random subspace: orthonormal, same dimension as the positional subspace, reproducible",edit-algebra,PASS,,2026-12-22T12-44-59Z
+"random-subspace control leaves most of the positional component (it is a control, not an erasure)",edit-algebra,PASS,energy left 0.529,2026-12-22T12-44-59Z
+scramble: slot p carries slot pi(p)'s component; pi has no fixed point,edit-algebra,PASS,,2026-12-22T12-44-59Z
+derangement is reproducible,edit-algebra,PASS,,2026-12-22T12-44-59Z
+"edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",edit-algebra,PASS,,2026-12-22T12-44-59Z
+edit hook removed on exit,edit-algebra,PASS,,2026-12-22T12-44-59Z
+Part A: no positional component gives bias-corrected PVF ~ 0,partA-algebra,PASS,"raw 0.0002, corrected +0.00001",2026-12-22T12-44-59Z
+Part A: bias-corrected PVF recovers the true value; row / column split is right,partA-algebra,PASS,"PVF 0.6165 vs 0.6156; row 1.000, col 1.000",2026-12-22T12-44-59Z
+"AllEdit: the listed blocks are edited, the others are not, one hook per block",edit-algebra,PASS,,2026-12-22T12-44-59Z
+AllEdit hooks removed on exit,edit-algebra,PASS,,2026-12-22T12-44-59Z
+"offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",edit-algebra,PASS,,2026-12-22T12-44-59Z
+"MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-22T12-44-59Z
+"MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.9e-16,2026-12-22T12-44-59Z
+MLP-site edit with a zero component leaves a EvaBlock bit-identical,edit-algebra,PASS,,2026-12-22T12-44-59Z
+MLP-site hooks removed on exit (EvaBlock),edit-algebra,PASS,,2026-12-22T12-44-59Z
+"MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-22T12-44-59Z
+"MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.0e-16,2026-12-22T12-44-59Z
+MLP-site edit with a zero component leaves a Block bit-identical,edit-algebra,PASS,,2026-12-22T12-44-59Z
+MLP-site hooks removed on exit (Block),edit-algebra,PASS,,2026-12-22T12-44-59Z
+"MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 2.0e-16,2026-12-22T12-44-59Z
+"MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.7e-16,2026-12-22T12-44-59Z
+MLP-site edit with a zero component leaves a ViTLayer bit-identical,edit-algebra,PASS,,2026-12-22T12-44-59Z
+MLP-site hooks removed on exit (ViTLayer),edit-algebra,PASS,,2026-12-22T12-44-59Z
+"AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",edit-algebra,PASS,rel. diff 2.0e-16; 9 hooks,2026-12-22T12-44-59Z
+"site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",edit-algebra,PASS,,2026-12-22T12-44-59Z
+"per-image RPI: every image keeps its own patches, channels move together, images get different permutations",rpi,PASS,,2026-12-22T12-44-59Z
+mean_a: every slot keeps (1 - a) of its positional component,p2-algebra,PASS,,2026-12-22T12-44-59Z
+mean_1 and offset_1 are RB-9's mean and offset edits bit for bit,p2-algebra,PASS,,2026-12-22T12-44-59Z
+"meansub_e: slot means are flat, nothing is left along the subspace, and the subspace holds at least e of c's energy",p2-algebra,PASS,"r=11 of 32, energy 0.9276",2026-12-22T12-44-59Z
+"meanrand_e: orthonormal, the rank of the paired meansub_e, reproducible, different at another site; slot means flat",p2-algebra,PASS,,2026-12-22T12-44-59Z
+within_e: the paired meansub_e's subspace; slot means unchanged; nothing left of the deviations along it,p2-algebra,PASS,,2026-12-22T12-44-59Z
+meansub_e is within_e followed by the full mean edit,p2-algebra,PASS,,2026-12-22T12-44-59Z
+"MLP-site meansub on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 1.3e-16,2026-12-22T12-44-59Z
+"MLP-site meanrand on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 1.2e-16,2026-12-22T12-44-59Z
+"MLP-site within on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 1.1e-16,2026-12-22T12-44-59Z
+P2 MLP-site hooks removed on exit (EvaBlock),p2-algebra,PASS,,2026-12-22T12-44-59Z
+"MLP-site meansub on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 1.4e-16,2026-12-22T12-44-59Z
+"MLP-site meanrand on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 1.2e-16,2026-12-22T12-44-59Z
+"MLP-site within on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 2.2e-16,2026-12-22T12-44-59Z
+P2 MLP-site hooks removed on exit (Block),p2-algebra,PASS,,2026-12-22T12-44-59Z
+"MLP-site meansub on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 1.6e-16,2026-12-22T12-44-59Z
+"MLP-site meanrand on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 2.2e-16,2026-12-22T12-44-59Z
+"MLP-site within on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",p2-algebra,PASS,rel. diff 2.0e-16,2026-12-22T12-44-59Z
+P2 MLP-site hooks removed on exit (ViTLayer),p2-algebra,PASS,,2026-12-22T12-44-59Z
+"AllSites with meansub: attention, MLP and output sites in forward order equal a step-by-step reference; hook count",p2-algebra,PASS,rel. diff 4.8e-16; 9 hooks,2026-12-22T12-44-59Z
+"RB-9 result, per-image file and both fit files present",deit3,PASS,/workspace/NRDL/experiments/rb9/rb9_output,2026-12-22T12-44-59Z
+RB-9 result is complete and was measured with this configuration,deit3,PASS,,2026-12-22T12-44-59Z
+RB-9 fit file [rep] is the one its result was built from (sha256),deit3,PASS,,2026-12-22T12-44-59Z
+RB-9 fit file [acc] is the one its result was built from (sha256),deit3,PASS,,2026-12-22T12-44-59Z
+"RB-9 result, per-image file and both fit files present",naver,PASS,/workspace/NRDL/experiments/rb9/rb9_output,2026-12-22T12-44-59Z
+RB-9 result is complete and was measured with this configuration,naver,PASS,,2026-12-22T12-44-59Z
+RB-9 fit file [rep] is the one its result was built from (sha256),naver,PASS,,2026-12-22T12-44-59Z
+RB-9 fit file [acc] is the one its result was built from (sha256),naver,PASS,,2026-12-22T12-44-59Z
+forward grid is 14x14,deit3,PASS,14x14,2026-12-22T12-44-59Z
+APE floor finds the learned position embedding,deit3,PASS,pos_embed,2026-12-22T12-44-59Z
+"first-layer numerics are TF32-level, as for every model in RB-1b (1e-04-2e-03)",deit3,PASS,4.0602e-04 (batch 256),2026-12-22T12-44-59Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),deit3,PASS,"['Block'], 12 blocks",2026-12-22T12-44-59Z
+each block's MLP norm runs exactly once per forward pass,deit3,PASS,12 calls for 12 blocks,2026-12-22T12-44-59Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",deit3,PASS,max rel. diff 5.6e-08 (float add order only; tolerance 1e-05); batch 256,2026-12-22T12-44-59Z
+a zero MLP-site edit leaves real blocks bit-identical,deit3,PASS,,2026-12-22T12-44-59Z
+cached replay reproduces streamed evaluate_ssdc [baseline],deit3,PASS,max |delta| 0.00e+00,2026-12-22T12-44-59Z
+cached replay reproduces streamed evaluate_ssdc [floor],deit3,PASS,max |delta| 0.00e+00,2026-12-22T12-44-59Z
+cached replay reproduces streamed top-1 on the first 512 images,deit3,PASS,0 images differ,2026-12-22T12-44-59Z
+intact SSDC equals RB-9 bit for bit (25 readouts),deit3,PASS,max |delta| 0.0e+00,2026-12-22T12-44-59Z
+this script's RPI sweep with one permutation per batch equals the repo's predict() bit for bit,deit3,PASS,max |delta| 0.0e+00,2026-12-22T12-44-59Z
+"RB-9's every-site edit, rebuilt from RB-9's fit through this script's edit code, equals RB-9 bit for bit (SSDC)",deit3,PASS,max |delta| 0.0e+00; 37 hooks,2026-12-22T12-44-59Z
+baseline top-1 equals RB-9 bit for bit (mean and per image),deit3,PASS,84.58 vs 84.58,2026-12-22T12-44-59Z
+floor top-1 equals RB-9 bit for bit (mean and per image),deit3,PASS,23.52 vs 23.52,2026-12-22T12-44-59Z
+rb9_full_mean top-1 equals RB-9 bit for bit (mean and per image),deit3,PASS,26.86 vs 26.86,2026-12-22T12-44-59Z
+rb9_full_offset top-1 equals RB-9 bit for bit (mean and per image),deit3,PASS,69.96 vs 69.96,2026-12-22T12-44-59Z
+"fit [rep] has 16384 images, right after the evaluation images",deit3,PASS,16384,2026-12-22T12-44-59Z
+fitting images [rep] are RB-9's (same image hashes),deit3,PASS,,2026-12-22T12-44-59Z
+mean_0.25 [rep]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component,deit3,PASS,deviation / token rms 2.09e-08; component / token rms 4.11e-02,2026-12-22T12-44-59Z
+mean_0.25 [rep]: the per-slot mean at out keeps 0.75 x its fitted positional component,deit3,PASS,deviation / token rms 1.63e-08; component / token rms 4.68e-03,2026-12-22T12-44-59Z
+mean_0.5 [rep]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component,deit3,PASS,deviation / token rms 2.14e-08; component / token rms 2.93e-03,2026-12-22T12-44-59Z
+mean_0.5 [rep]: the per-slot mean at out keeps 0.5 x its fitted positional component,deit3,PASS,deviation / token rms 1.58e-08; component / token rms 2.93e-03,2026-12-22T12-44-59Z
+mean_0.75 [rep]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component,deit3,PASS,deviation / token rms 2.16e-08; component / token rms 1.65e-03,2026-12-22T12-44-59Z
+mean_0.75 [rep]: the per-slot mean at out keeps 0.25 x its fitted positional component,deit3,PASS,deviation / token rms 1.57e-08; component / token rms 2.72e-03,2026-12-22T12-44-59Z
+mean_1 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.06e-08; component / token rms 1.33e-03,2026-12-22T12-44-59Z
+mean_1 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.59e-08; component / token rms 2.89e-03,2026-12-22T12-44-59Z
+meansub_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.16e-08; component / token rms 8.74e-04,2026-12-22T12-44-59Z
+meansub_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.43e-08; component / token rms 3.76e-04,2026-12-22T12-44-59Z
+meansub_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.17e-08; component / token rms 2.65e-04,2026-12-22T12-44-59Z
+meansub_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.21e-08; component / token rms 1.01e-05,2026-12-22T12-44-59Z
+meansub_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.07e-08; component / token rms 1.20e-04,2026-12-22T12-44-59Z
+meansub_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.12e-08; component / token rms 1.72e-06,2026-12-22T12-44-59Z
+meansub_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.93e-08; component / token rms 7.30e-05,2026-12-22T12-44-59Z
+meansub_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.07e-08; component / token rms 5.79e-07,2026-12-22T12-44-59Z
+meanrand_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.07e-08; component / token rms 1.19e-03,2026-12-22T12-44-59Z
+meanrand_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.53e-08; component / token rms 1.73e-03,2026-12-22T12-44-59Z
+meanrand_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.82e-08; component / token rms 7.79e-04,2026-12-22T12-44-59Z
+meanrand_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.78e-08; component / token rms 3.17e-04,2026-12-22T12-44-59Z
+meanrand_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.71e-08; component / token rms 4.64e-04,2026-12-22T12-44-59Z
+meanrand_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.85e-08; component / token rms 2.43e-05,2026-12-22T12-44-59Z
+meanrand_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.82e-08; component / token rms 3.38e-04,2026-12-22T12-44-59Z
+meanrand_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.00e-08; component / token rms 1.74e-05,2026-12-22T12-44-59Z
+within_0.5 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 4.01e-09; component / token rms 4.63e-01,2026-12-22T12-44-59Z
+within_0.5 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 1.87e-08; component / token rms 3.75e-01,2026-12-22T12-44-59Z
+within_0.9 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 3.29e-09; component / token rms 4.45e-01,2026-12-22T12-44-59Z
+within_0.9 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.19e-08; component / token rms 3.98e-01,2026-12-22T12-44-59Z
+within_0.99 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 6.60e-09; component / token rms 3.91e-01,2026-12-22T12-44-59Z
+within_0.99 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.12e-08; component / token rms 3.39e-01,2026-12-22T12-44-59Z
+within_0.999 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 1.05e-08; component / token rms 3.76e-01,2026-12-22T12-44-59Z
+within_0.999 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.12e-08; component / token rms 3.27e-01,2026-12-22T12-44-59Z
+"fit [acc] has 16384 images, right after the evaluation images",deit3,PASS,16384,2026-12-22T12-44-59Z
+fitting images [acc] are RB-9's (same image hashes),deit3,PASS,,2026-12-22T12-44-59Z
+mean_0.25 [acc]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component,deit3,PASS,deviation / token rms 2.14e-08; component / token rms 4.22e-02,2026-12-22T12-44-59Z
+mean_0.25 [acc]: the per-slot mean at out keeps 0.75 x its fitted positional component,deit3,PASS,deviation / token rms 1.66e-08; component / token rms 5.08e-03,2026-12-22T12-44-59Z
+mean_0.5 [acc]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component,deit3,PASS,deviation / token rms 2.11e-08; component / token rms 3.09e-03,2026-12-22T12-44-59Z
+mean_0.5 [acc]: the per-slot mean at out keeps 0.5 x its fitted positional component,deit3,PASS,deviation / token rms 1.59e-08; component / token rms 3.46e-03,2026-12-22T12-44-59Z
+mean_0.75 [acc]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component,deit3,PASS,deviation / token rms 2.05e-08; component / token rms 1.78e-03,2026-12-22T12-44-59Z
+mean_0.75 [acc]: the per-slot mean at out keeps 0.25 x its fitted positional component,deit3,PASS,deviation / token rms 1.59e-08; component / token rms 3.19e-03,2026-12-22T12-44-59Z
+mean_1 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.10e-08; component / token rms 1.43e-03,2026-12-22T12-44-59Z
+mean_1 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.59e-08; component / token rms 3.33e-03,2026-12-22T12-44-59Z
+meansub_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.88e-08; component / token rms 1.11e-03,2026-12-22T12-44-59Z
+meansub_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.44e-08; component / token rms 3.34e-04,2026-12-22T12-44-59Z
+meansub_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.22e-08; component / token rms 2.83e-04,2026-12-22T12-44-59Z
+meansub_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.15e-08; component / token rms 7.03e-06,2026-12-22T12-44-59Z
+meansub_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.09e-08; component / token rms 1.19e-04,2026-12-22T12-44-59Z
+meansub_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.08e-08; component / token rms 1.14e-06,2026-12-22T12-44-59Z
+meansub_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.93e-08; component / token rms 7.00e-05,2026-12-22T12-44-59Z
+meansub_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.07e-08; component / token rms 5.85e-07,2026-12-22T12-44-59Z
+meanrand_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.04e-08; component / token rms 1.22e-03,2026-12-22T12-44-59Z
+meanrand_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.56e-08; component / token rms 1.71e-03,2026-12-22T12-44-59Z
+meanrand_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.91e-08; component / token rms 7.70e-04,2026-12-22T12-44-59Z
+meanrand_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.73e-08; component / token rms 3.33e-04,2026-12-22T12-44-59Z
+meanrand_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.74e-08; component / token rms 4.72e-04,2026-12-22T12-44-59Z
+meanrand_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 2.40e-08; component / token rms 1.72e-05,2026-12-22T12-44-59Z
+meanrand_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.85e-08; component / token rms 3.82e-04,2026-12-22T12-44-59Z
+meanrand_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,deit3,PASS,deviation / token rms 1.97e-08; component / token rms 1.27e-05,2026-12-22T12-44-59Z
+within_0.5 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 3.39e-09; component / token rms 4.77e-01,2026-12-22T12-44-59Z
+within_0.5 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.08e-08; component / token rms 3.75e-01,2026-12-22T12-44-59Z
+within_0.9 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 3.54e-09; component / token rms 4.31e-01,2026-12-22T12-44-59Z
+within_0.9 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.32e-08; component / token rms 4.07e-01,2026-12-22T12-44-59Z
+within_0.99 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 7.18e-09; component / token rms 3.77e-01,2026-12-22T12-44-59Z
+within_0.99 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.16e-08; component / token rms 3.70e-01,2026-12-22T12-44-59Z
+within_0.999 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 1.13e-08; component / token rms 3.72e-01,2026-12-22T12-44-59Z
+within_0.999 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,deit3,PASS,deviation / token rms 2.05e-08; component / token rms 3.16e-01,2026-12-22T12-44-59Z
+every P2 arm registered exactly the expected hooks,deit3,PASS,37 hooks,2026-12-22T12-44-59Z
+every P2 arm saw every image,deit3,PASS,,2026-12-22T12-44-59Z
+every ladder step has a probe at every edited site,deit3,PASS,,2026-12-22T12-44-59Z
+arms probed in several sweeps gave the same SSDC in every sweep (bit for bit),deit3,PASS,,2026-12-22T12-44-59Z
+model finished,deit3,PASS,complete True,2026-12-22T12-44-59Z
+forward grid is 14x14,naver,PASS,14x14,2026-12-22T12-44-59Z
+num_heads matches RB-0,naver,PASS,12 vs 12,2026-12-22T12-44-59Z
+rope rows equal patch tokens (196) and the table has no head dimension,naver,PASS,"shape (196, 128)",2026-12-22T12-44-59Z
+"first-layer numerics equal RB-1b's cuDNN 9.10.2 value (TF32-level kernel, as in September)",naver,PASS,4.1304e-04 vs 4.1304e-04 (bit-identical: True; batch 256),2026-12-22T12-44-59Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),naver,PASS,"['EvaBlock'], 12 blocks",2026-12-22T12-44-59Z
+each block's MLP norm runs exactly once per forward pass,naver,PASS,12 calls for 12 blocks,2026-12-22T12-44-59Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",naver,PASS,max rel. diff 8.1e-08 (float add order only; tolerance 1e-05); batch 256,2026-12-22T12-44-59Z
+a zero MLP-site edit leaves real blocks bit-identical,naver,PASS,,2026-12-22T12-44-59Z
+cached replay reproduces streamed evaluate_ssdc [baseline],naver,PASS,max |delta| 0.00e+00,2026-12-22T12-44-59Z
+cached replay reproduces streamed evaluate_ssdc [floor],naver,PASS,max |delta| 0.00e+00,2026-12-22T12-44-59Z
+cached replay reproduces streamed top-1 on the first 512 images,naver,PASS,0 images differ,2026-12-22T12-44-59Z
+intact SSDC equals RB-9 bit for bit (25 readouts),naver,PASS,max |delta| 0.0e+00,2026-12-22T12-44-59Z
+this script's RPI sweep with one permutation per batch equals the repo's predict() bit for bit,naver,PASS,max |delta| 0.0e+00,2026-12-22T12-44-59Z
+"RB-9's every-site edit, rebuilt from RB-9's fit through this script's edit code, equals RB-9 bit for bit (SSDC)",naver,PASS,max |delta| 0.0e+00; 36 hooks,2026-12-22T12-44-59Z
+baseline top-1 equals RB-9 bit for bit (mean and per image),naver,PASS,84.64 vs 84.64,2026-12-22T12-44-59Z
+floor top-1 equals RB-9 bit for bit (mean and per image),naver,PASS,38.84 vs 38.84,2026-12-22T12-44-59Z
+rb9_full_mean top-1 equals RB-9 bit for bit (mean and per image),naver,PASS,84.22 vs 84.22,2026-12-22T12-44-59Z
+rb9_full_offset top-1 equals RB-9 bit for bit (mean and per image),naver,PASS,84.48 vs 84.48,2026-12-22T12-44-59Z
+"fit [rep] has 16384 images, right after the evaluation images",naver,PASS,16384,2026-12-22T12-44-59Z
+fitting images [rep] are RB-9's (same image hashes),naver,PASS,,2026-12-22T12-44-59Z
+mean_0.25 [rep]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component,naver,PASS,deviation / token rms 1.63e-08; component / token rms 7.73e-02,2026-12-22T12-44-59Z
+mean_0.25 [rep]: the per-slot mean at out keeps 0.75 x its fitted positional component,naver,PASS,deviation / token rms 1.57e-08; component / token rms 1.80e-02,2026-12-22T12-44-59Z
+mean_0.5 [rep]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component,naver,PASS,deviation / token rms 1.67e-08; component / token rms 5.08e-02,2026-12-22T12-44-59Z
+mean_0.5 [rep]: the per-slot mean at out keeps 0.5 x its fitted positional component,naver,PASS,deviation / token rms 1.53e-08; component / token rms 1.34e-02,2026-12-22T12-44-59Z
+mean_0.75 [rep]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component,naver,PASS,deviation / token rms 1.67e-08; component / token rms 4.20e-02,2026-12-22T12-44-59Z
+mean_0.75 [rep]: the per-slot mean at out keeps 0.25 x its fitted positional component,naver,PASS,deviation / token rms 1.53e-08; component / token rms 9.52e-03,2026-12-22T12-44-59Z
+mean_1 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.67e-08; component / token rms 3.94e-02,2026-12-22T12-44-59Z
+mean_1 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.60e-08; component / token rms 7.40e-03,2026-12-22T12-44-59Z
+meansub_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.89e-08; component / token rms 4.08e-02,2026-12-22T12-44-59Z
+meansub_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.22e-08; component / token rms 6.33e-03,2026-12-22T12-44-59Z
+meansub_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.83e-08; component / token rms 4.84e-02,2026-12-22T12-44-59Z
+meansub_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.19e-08; component / token rms 1.78e-03,2026-12-22T12-44-59Z
+meansub_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.85e-08; component / token rms 5.29e-02,2026-12-22T12-44-59Z
+meansub_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 9.18e-09; component / token rms 2.05e-04,2026-12-22T12-44-59Z
+meansub_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 2.07e-08; component / token rms 5.31e-02,2026-12-22T12-44-59Z
+meansub_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 8.17e-09; component / token rms 1.02e-05,2026-12-22T12-44-59Z
+meanrand_0.5 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.65e-08; component / token rms 3.99e-02,2026-12-22T12-44-59Z
+meanrand_0.5 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.51e-08; component / token rms 6.91e-03,2026-12-22T12-44-59Z
+meanrand_0.9 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.74e-08; component / token rms 4.10e-02,2026-12-22T12-44-59Z
+meanrand_0.9 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.58e-08; component / token rms 6.60e-03,2026-12-22T12-44-59Z
+meanrand_0.99 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.81e-08; component / token rms 4.34e-02,2026-12-22T12-44-59Z
+meanrand_0.99 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.76e-08; component / token rms 4.85e-03,2026-12-22T12-44-59Z
+meanrand_0.999 [rep]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.80e-08; component / token rms 4.93e-02,2026-12-22T12-44-59Z
+meanrand_0.999 [rep]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 2.51e-08; component / token rms 5.97e-03,2026-12-22T12-44-59Z
+within_0.5 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.48e-09; component / token rms 1.85e-01,2026-12-22T12-44-59Z
+within_0.5 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.47e-08; component / token rms 7.49e-02,2026-12-22T12-44-59Z
+within_0.9 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 1.94e-09; component / token rms 2.02e-01,2026-12-22T12-44-59Z
+within_0.9 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.66e-08; component / token rms 1.38e-01,2026-12-22T12-44-59Z
+within_0.99 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 3.60e-09; component / token rms 2.15e-01,2026-12-22T12-44-59Z
+within_0.99 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.47e-08; component / token rms 1.90e-01,2026-12-22T12-44-59Z
+within_0.999 [rep]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 4.74e-09; component / token rms 2.38e-01,2026-12-22T12-44-59Z
+within_0.999 [rep]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.35e-08; component / token rms 2.00e-01,2026-12-22T12-44-59Z
+"fit [acc] has 16384 images, right after the evaluation images",naver,PASS,16384,2026-12-22T12-44-59Z
+fitting images [acc] are RB-9's (same image hashes),naver,PASS,,2026-12-22T12-44-59Z
+mean_0.25 [acc]: the per-slot mean at mlp4 keeps 0.75 x its fitted positional component,naver,PASS,deviation / token rms 1.67e-08; component / token rms 7.56e-02,2026-12-22T12-44-59Z
+mean_0.25 [acc]: the per-slot mean at out keeps 0.75 x its fitted positional component,naver,PASS,deviation / token rms 1.50e-08; component / token rms 1.81e-02,2026-12-22T12-44-59Z
+mean_0.5 [acc]: the per-slot mean at mlp4 keeps 0.5 x its fitted positional component,naver,PASS,deviation / token rms 1.67e-08; component / token rms 4.95e-02,2026-12-22T12-44-59Z
+mean_0.5 [acc]: the per-slot mean at out keeps 0.5 x its fitted positional component,naver,PASS,deviation / token rms 1.52e-08; component / token rms 1.36e-02,2026-12-22T12-44-59Z
+mean_0.75 [acc]: the per-slot mean at mlp4 keeps 0.25 x its fitted positional component,naver,PASS,deviation / token rms 1.61e-08; component / token rms 4.07e-02,2026-12-22T12-44-59Z
+mean_0.75 [acc]: the per-slot mean at out keeps 0.25 x its fitted positional component,naver,PASS,deviation / token rms 1.60e-08; component / token rms 9.72e-03,2026-12-22T12-44-59Z
+mean_1 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.66e-08; component / token rms 3.82e-02,2026-12-22T12-44-59Z
+mean_1 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.55e-08; component / token rms 7.66e-03,2026-12-22T12-44-59Z
+meansub_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.95e-08; component / token rms 3.95e-02,2026-12-22T12-44-59Z
+meansub_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.10e-08; component / token rms 5.70e-03,2026-12-22T12-44-59Z
+meansub_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.79e-08; component / token rms 4.68e-02,2026-12-22T12-44-59Z
+meansub_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.17e-08; component / token rms 1.95e-03,2026-12-22T12-44-59Z
+meansub_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.82e-08; component / token rms 5.35e-02,2026-12-22T12-44-59Z
+meansub_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 9.20e-09; component / token rms 2.51e-04,2026-12-22T12-44-59Z
+meansub_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 2.12e-08; component / token rms 5.17e-02,2026-12-22T12-44-59Z
+meansub_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 8.04e-09; component / token rms 6.98e-06,2026-12-22T12-44-59Z
+meanrand_0.5 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.64e-08; component / token rms 3.87e-02,2026-12-22T12-44-59Z
+meanrand_0.5 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.56e-08; component / token rms 7.38e-03,2026-12-22T12-44-59Z
+meanrand_0.9 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.73e-08; component / token rms 3.98e-02,2026-12-22T12-44-59Z
+meanrand_0.9 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.73e-08; component / token rms 6.04e-03,2026-12-22T12-44-59Z
+meanrand_0.99 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.81e-08; component / token rms 4.27e-02,2026-12-22T12-44-59Z
+meanrand_0.99 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.96e-08; component / token rms 3.49e-03,2026-12-22T12-44-59Z
+meanrand_0.999 [acc]: the per-slot mean at mlp4 keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 1.75e-08; component / token rms 4.92e-02,2026-12-22T12-44-59Z
+meanrand_0.999 [acc]: the per-slot mean at out keeps 0 x its fitted positional component,naver,PASS,deviation / token rms 2.36e-08; component / token rms 5.93e-03,2026-12-22T12-44-59Z
+within_0.5 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.61e-09; component / token rms 1.86e-01,2026-12-22T12-44-59Z
+within_0.5 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.59e-08; component / token rms 7.68e-02,2026-12-22T12-44-59Z
+within_0.9 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.14e-09; component / token rms 2.00e-01,2026-12-22T12-44-59Z
+within_0.9 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.50e-08; component / token rms 1.36e-01,2026-12-22T12-44-59Z
+within_0.99 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 4.31e-09; component / token rms 2.10e-01,2026-12-22T12-44-59Z
+within_0.99 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.50e-08; component / token rms 1.97e-01,2026-12-22T12-44-59Z
+within_0.999 [acc]: the per-slot mean at mlp4 keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 4.88e-09; component / token rms 2.33e-01,2026-12-22T12-44-59Z
+within_0.999 [acc]: the per-slot mean at out keeps 1 x its fitted positional component,naver,PASS,deviation / token rms 2.27e-08; component / token rms 1.97e-01,2026-12-22T12-44-59Z
+every P2 arm registered exactly the expected hooks,naver,PASS,36 hooks,2026-12-22T12-44-59Z
+every P2 arm saw every image,naver,PASS,,2026-12-22T12-44-59Z
+every ladder step has a probe at every edited site,naver,PASS,,2026-12-22T12-44-59Z
+arms probed in several sweeps gave the same SSDC in every sweep (bit for bit),naver,PASS,,2026-12-22T12-44-59Z
+model finished,naver,PASS,complete True,2026-12-22T12-44-59Z
+the rules are the ones stored before the first measurement,deit3,PASS,,2026-12-22T12-44-59Z
+the rules are the ones stored before the first measurement,naver,PASS,,2026-12-22T12-44-59Z
+CUDA available,env,PASS,,2026-12-23T02-12-49Z
+torch is 2.10.0+cu128,env,PASS,2.10.0+cu128,2026-12-23T02-12-49Z
+PyTorch reports cuDNN 91002 (9.10.2),env,PASS,91002,2026-12-23T02-12-49Z
+every loaded libcudnn file comes from this environment's nvidia/cudnn folder,env,PASS,libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910),2026-12-23T02-12-49Z
+the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13),env,PASS,{'nvidia-cudnn-cu12': '9.10.2.21'},2026-12-23T02-12-49Z
+TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0),env,PASS,"{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",2026-12-23T02-12-49Z
+imported metric satisfies its unit test,repo-metric,PASS,+1.000/-1.000/-0.005,2026-12-23T02-12-49Z
+w8_partA_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 be01ed6297ef819a... (expected be01ed6297ef819a...),2026-12-23T02-12-49Z
+w8_partC_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 bf895274486dfaa9... (expected bf895274486dfaa9...),2026-12-23T02-12-49Z
+w8_perimage_small.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 b9f6a3833766b736... (expected b9f6a3833766b736...),2026-12-23T02-12-49Z
+w8_partA_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 da5ae49a2abc21aa... (expected da5ae49a2abc21aa...),2026-12-23T02-12-49Z
+w8_partC_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 8b5641235e05b20b... (expected 8b5641235e05b20b...),2026-12-23T02-12-49Z
+w8_perimage_reg1_gap.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 10310f0c0109d65f... (expected 10310f0c0109d65f...),2026-12-23T02-12-49Z
+w8_partA_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 679d30cbd1b8873d... (expected 679d30cbd1b8873d...),2026-12-23T02-12-49Z
+w8_partC_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 c0d4b9fec550b334... (expected c0d4b9fec550b334...),2026-12-23T02-12-49Z
+w8_perimage_rope_ape.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 73bae58e5d02d103... (expected 73bae58e5d02d103...),2026-12-23T02-12-49Z
+RB-0 parts needed by RB-8 are present and complete,small,PASS,"A=complete, C=complete",2026-12-23T02-12-49Z
+RB-0 parts needed by RB-8 are present and complete,reg1_gap,PASS,"A=complete, C=complete",2026-12-23T02-12-49Z
+RB-0 parts needed by RB-8 are present and complete,rope_ape,PASS,"A=complete, C=complete",2026-12-23T02-12-49Z
+committed W1b file found and is the expected one (sha256),W1b,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/w1b/w1b_floors_2026-09-09T07-55-22Z.json sha256 cd776ee5f8e62d92...,2026-12-23T02-12-49Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),supervised,PASS,w7/w7ape_supervised_2026-09-24T18-12-56Z.json; w7/perimage/ape_supervised_correct.npz,2026-12-23T02-12-49Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),augreg,PASS,w7/w7ape_augreg_2026-09-24T18-12-56Z.json; w7/perimage/ape_augreg_correct.npz,2026-12-23T02-12-49Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),sam,PASS,w7/w7ape_sam_MERGED.json; w7/perimage/ape_sam_correct.npz,2026-12-23T02-12-49Z
+"SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",data,PASS,benjamin-paine/imagenet-1k-256x256,2026-12-23T02-12-49Z
+"top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",data,PASS,ILSVRC/imagenet-1k,2026-12-23T02-12-49Z
+mean erasure: every slot's mean equals the average over slots,edit-algebra,PASS,,2026-12-23T02-12-49Z
+mean+scale erasure: equal slot means and equal slot spread,edit-algebra,PASS,spread range 104.0862-104.0862,2026-12-23T02-12-49Z
+subspace erasure removes >= 99% of the positional component's energy,edit-algebra,PASS,r=15 of 32; energy left 1.78e-30,2026-12-23T02-12-49Z
+"random subspace: orthonormal, same dimension as the positional subspace, reproducible",edit-algebra,PASS,,2026-12-23T02-12-49Z
+"random-subspace control leaves most of the positional component (it is a control, not an erasure)",edit-algebra,PASS,energy left 0.529,2026-12-23T02-12-49Z
+scramble: slot p carries slot pi(p)'s component; pi has no fixed point,edit-algebra,PASS,,2026-12-23T02-12-49Z
+derangement is reproducible,edit-algebra,PASS,,2026-12-23T02-12-49Z
+"edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",edit-algebra,PASS,,2026-12-23T02-12-49Z
+edit hook removed on exit,edit-algebra,PASS,,2026-12-23T02-12-49Z
+Part A: no positional component gives bias-corrected PVF ~ 0,partA-algebra,PASS,"raw 0.0002, corrected +0.00001",2026-12-23T02-12-49Z
+Part A: bias-corrected PVF recovers the true value; row / column split is right,partA-algebra,PASS,"PVF 0.6165 vs 0.6156; row 1.000, col 1.000",2026-12-23T02-12-49Z
+"AllEdit: the listed blocks are edited, the others are not, one hook per block",edit-algebra,PASS,,2026-12-23T02-12-49Z
+AllEdit hooks removed on exit,edit-algebra,PASS,,2026-12-23T02-12-49Z
+"offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",edit-algebra,PASS,,2026-12-23T02-12-49Z
+"MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T02-12-49Z
+"MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.9e-16,2026-12-23T02-12-49Z
+MLP-site edit with a zero component leaves a EvaBlock bit-identical,edit-algebra,PASS,,2026-12-23T02-12-49Z
+MLP-site hooks removed on exit (EvaBlock),edit-algebra,PASS,,2026-12-23T02-12-49Z
+"MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T02-12-49Z
+"MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.0e-16,2026-12-23T02-12-49Z
+MLP-site edit with a zero component leaves a Block bit-identical,edit-algebra,PASS,,2026-12-23T02-12-49Z
+MLP-site hooks removed on exit (Block),edit-algebra,PASS,,2026-12-23T02-12-49Z
+"MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 2.0e-16,2026-12-23T02-12-49Z
+"MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.7e-16,2026-12-23T02-12-49Z
+MLP-site edit with a zero component leaves a ViTLayer bit-identical,edit-algebra,PASS,,2026-12-23T02-12-49Z
+MLP-site hooks removed on exit (ViTLayer),edit-algebra,PASS,,2026-12-23T02-12-49Z
+"AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",edit-algebra,PASS,rel. diff 2.0e-16; 9 hooks,2026-12-23T02-12-49Z
+"site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",edit-algebra,PASS,,2026-12-23T02-12-49Z
+"per-image RPI moves whole tokens, in a different order for every image",checks,PASS,,2026-12-23T02-12-49Z
+mean_0.5 leaves half of the component,checks,PASS,,2026-12-23T02-12-49Z
+mean_1 and offset_1 have RB-9's parameters,checks,PASS,,2026-12-23T02-12-49Z
+"meansub: equal slot means, nothing left along the removed directions",checks,PASS,,2026-12-23T02-12-49Z
+meansub removes the fewest directions that hold the share,checks,PASS,11 of 32,2026-12-23T02-12-49Z
+"meanrand: orthonormal, same rank as meansub, equal slot means",checks,PASS,,2026-12-23T02-12-49Z
+meanrand draws one fixed subspace per site,checks,PASS,,2026-12-23T02-12-49Z
+within keeps the slot means and is meansub once they are removed,checks,PASS,,2026-12-23T02-12-49Z
+"meansub at the MLP input, EvaBlock",checks,PASS,rel. diff 1.6e-16,2026-12-23T02-12-49Z
+"meanrand at the MLP input, EvaBlock",checks,PASS,rel. diff 9.4e-17,2026-12-23T02-12-49Z
+"within at the MLP input, EvaBlock",checks,PASS,rel. diff 2.0e-16,2026-12-23T02-12-49Z
+"hooks removed, EvaBlock",checks,PASS,,2026-12-23T02-12-49Z
+"meansub at the MLP input, Block",checks,PASS,rel. diff 1.6e-16,2026-12-23T02-12-49Z
+"meanrand at the MLP input, Block",checks,PASS,rel. diff 9.3e-17,2026-12-23T02-12-49Z
+"within at the MLP input, Block",checks,PASS,rel. diff 1.0e-16,2026-12-23T02-12-49Z
+"hooks removed, Block",checks,PASS,,2026-12-23T02-12-49Z
+"meansub at the MLP input, ViTLayer",checks,PASS,rel. diff 1.7e-16,2026-12-23T02-12-49Z
+"meanrand at the MLP input, ViTLayer",checks,PASS,rel. diff 9.4e-17,2026-12-23T02-12-49Z
+"within at the MLP input, ViTLayer",checks,PASS,rel. diff 1.0e-16,2026-12-23T02-12-49Z
+"hooks removed, ViTLayer",checks,PASS,,2026-12-23T02-12-49Z
+meansub at six sites of a three-block model,checks,PASS,rel. diff 6.4e-16,2026-12-23T02-12-49Z
+RB-9 result files found,small,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T02-12-49Z
+"RB-9 result is complete, with the same configuration",small,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [rep] is the one its result used (sha256),small,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [acc] is the one its result used (sha256),small,PASS,,2026-12-23T02-12-49Z
+RB-9 result files found,reg1_gap,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T02-12-49Z
+"RB-9 result is complete, with the same configuration",reg1_gap,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [rep] is the one its result used (sha256),reg1_gap,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [acc] is the one its result used (sha256),reg1_gap,PASS,,2026-12-23T02-12-49Z
+RB-9 result files found,rope_ape,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T02-12-49Z
+"RB-9 result is complete, with the same configuration",rope_ape,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [rep] is the one its result used (sha256),rope_ape,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [acc] is the one its result used (sha256),rope_ape,PASS,,2026-12-23T02-12-49Z
+RB-9 result files found,supervised,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T02-12-49Z
+"RB-9 result is complete, with the same configuration",supervised,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [rep] is the one its result used (sha256),supervised,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [acc] is the one its result used (sha256),supervised,PASS,,2026-12-23T02-12-49Z
+RB-9 result files found,augreg,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T02-12-49Z
+"RB-9 result is complete, with the same configuration",augreg,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [rep] is the one its result used (sha256),augreg,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [acc] is the one its result used (sha256),augreg,PASS,,2026-12-23T02-12-49Z
+RB-9 result files found,sam,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T02-12-49Z
+"RB-9 result is complete, with the same configuration",sam,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [rep] is the one its result used (sha256),sam,PASS,,2026-12-23T02-12-49Z
+RB-9 fit [acc] is the one its result used (sha256),sam,PASS,,2026-12-23T02-12-49Z
+forward grid is 14x14,small,PASS,14x14,2026-12-23T02-12-49Z
+num_heads matches RB-0,small,PASS,6 vs 6,2026-12-23T02-12-49Z
+rope rows equal patch tokens (196) and the table has no head dimension,small,PASS,"shape (196, 128)",2026-12-23T02-12-49Z
+"first-layer numerics equal RB-1b's cuDNN 9.10.2 value (TF32-level kernel, as in September)",small,PASS,5.1031e-04 vs 5.1031e-04 (bit-identical: True; batch 256),2026-12-23T02-12-49Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),small,PASS,"['EvaBlock'], 12 blocks",2026-12-23T02-12-49Z
+each block's MLP norm runs exactly once per forward pass,small,PASS,12 calls for 12 blocks,2026-12-23T02-12-49Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",small,PASS,max rel. diff 7.5e-08 (float add order only; tolerance 1e-05); batch 256,2026-12-23T02-12-49Z
+a zero MLP-site edit leaves real blocks bit-identical,small,PASS,,2026-12-23T02-12-49Z
+cached replay reproduces streamed evaluate_ssdc [baseline],small,PASS,max |delta| 0.00e+00,2026-12-23T02-12-49Z
+cached replay reproduces streamed evaluate_ssdc [floor],small,PASS,max |delta| 0.00e+00,2026-12-23T02-12-49Z
+cached replay reproduces streamed top-1 on the first 512 images,small,PASS,0 images differ,2026-12-23T02-12-49Z
+intact SSDC equals RB-9's,small,PASS,max |delta| 0.0e+00,2026-12-23T02-12-49Z
+our RPI sweep gives the repo's SSDC,small,PASS,max |delta| 0.0e+00,2026-12-23T02-12-49Z
+SSDC with RB-9's fit equals RB-9's,small,PASS,max |delta| 0.0e+00,2026-12-23T02-12-49Z
+baseline top-1 equals RB-9's on every image,small,PASS,81.36 vs 81.36,2026-12-23T02-12-49Z
+floor top-1 equals RB-9's on every image,small,PASS,24.06 vs 24.06,2026-12-23T02-12-49Z
+rb9_full_mean top-1 equals RB-9's on every image,small,PASS,80.72 vs 80.72,2026-12-23T02-12-49Z
+rb9_full_offset top-1 equals RB-9's on every image,small,PASS,81.00 vs 81.00,2026-12-23T02-12-49Z
+the 16384 fitting images [rep] are RB-9's,small,PASS,16384 images,2026-12-23T02-12-49Z
+mean_0.25 [rep] leaves 0.75 of the component at mlp4,small,PASS,"error 2.2e-08, component 7.3e-02",2026-12-23T02-12-49Z
+mean_0.25 [rep] leaves 0.75 of the component at out,small,PASS,"error 1.8e-08, component 2.1e-02",2026-12-23T02-12-49Z
+mean_0.5 [rep] leaves 0.5 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.4e-02",2026-12-23T02-12-49Z
+mean_0.5 [rep] leaves 0.5 of the component at out,small,PASS,"error 1.8e-08, component 1.5e-02",2026-12-23T02-12-49Z
+mean_0.75 [rep] leaves 0.25 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.3e-02",2026-12-23T02-12-49Z
+mean_0.75 [rep] leaves 0.25 of the component at out,small,PASS,"error 1.7e-08, component 9.6e-03",2026-12-23T02-12-49Z
+mean_1 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.1e-08, component 6.3e-02",2026-12-23T02-12-49Z
+mean_1 [rep] leaves 0 of the component at out,small,PASS,"error 1.8e-08, component 6.1e-03",2026-12-23T02-12-49Z
+meansub_0.5 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.1e-08, component 6.3e-02",2026-12-23T02-12-49Z
+meansub_0.5 [rep] leaves 0 of the component at out,small,PASS,"error 1.6e-08, component 2.3e-03",2026-12-23T02-12-49Z
+meansub_0.9 [rep] leaves 0 of the component at mlp4,small,PASS,"error 1.6e-08, component 9.9e-02",2026-12-23T02-12-49Z
+meansub_0.9 [rep] leaves 0 of the component at out,small,PASS,"error 2.1e-08, component 3.1e-04",2026-12-23T02-12-49Z
+meansub_0.99 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.0e-08, component 1.2e-01",2026-12-23T02-12-49Z
+meansub_0.99 [rep] leaves 0 of the component at out,small,PASS,"error 1.5e-08, component 3.1e-05",2026-12-23T02-12-49Z
+meansub_0.999 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.1e-08, component 1.4e-01",2026-12-23T02-12-49Z
+meansub_0.999 [rep] leaves 0 of the component at out,small,PASS,"error 8.8e-09, component 1.5e-06",2026-12-23T02-12-49Z
+meanrand_0.5 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.3e-02",2026-12-23T02-12-49Z
+meanrand_0.5 [rep] leaves 0 of the component at out,small,PASS,"error 1.9e-08, component 5.6e-03",2026-12-23T02-12-49Z
+meanrand_0.9 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.7e-02",2026-12-23T02-12-49Z
+meanrand_0.9 [rep] leaves 0 of the component at out,small,PASS,"error 1.8e-08, component 3.6e-03",2026-12-23T02-12-49Z
+meanrand_0.99 [rep] leaves 0 of the component at mlp4,small,PASS,"error 2.1e-08, component 8.0e-02",2026-12-23T02-12-49Z
+meanrand_0.99 [rep] leaves 0 of the component at out,small,PASS,"error 2.2e-08, component 1.8e-03",2026-12-23T02-12-49Z
+meanrand_0.999 [rep] leaves 0 of the component at mlp4,small,PASS,"error 1.9e-08, component 9.3e-02",2026-12-23T02-12-49Z
+meanrand_0.999 [rep] leaves 0 of the component at out,small,PASS,"error 2.3e-08, component 1.4e-03",2026-12-23T02-12-49Z
+within_0.5 [rep] leaves 1 of the component at mlp4,small,PASS,"error 6.5e-09, component 1.2e-01",2026-12-23T02-12-49Z
+within_0.5 [rep] leaves 1 of the component at out,small,PASS,"error 2.4e-09, component 7.9e-02",2026-12-23T02-12-49Z
+within_0.9 [rep] leaves 1 of the component at mlp4,small,PASS,"error 5.8e-09, component 1.6e-01",2026-12-23T02-12-49Z
+within_0.9 [rep] leaves 1 of the component at out,small,PASS,"error 1.4e-08, component 8.6e-02",2026-12-23T02-12-49Z
+within_0.99 [rep] leaves 1 of the component at mlp4,small,PASS,"error 5.8e-09, component 1.9e-01",2026-12-23T02-12-49Z
+within_0.99 [rep] leaves 1 of the component at out,small,PASS,"error 1.9e-08, component 1.1e-01",2026-12-23T02-12-49Z
+within_0.999 [rep] leaves 1 of the component at mlp4,small,PASS,"error 6.0e-09, component 1.9e-01",2026-12-23T02-12-49Z
+within_0.999 [rep] leaves 1 of the component at out,small,PASS,"error 2.3e-08, component 1.2e-01",2026-12-23T02-12-49Z
+the 16384 fitting images [acc] are RB-9's,small,PASS,16384 images,2026-12-23T02-12-49Z
+mean_0.25 [acc] leaves 0.75 of the component at mlp4,small,PASS,"error 2.1e-08, component 7.1e-02",2026-12-23T02-12-49Z
+mean_0.25 [acc] leaves 0.75 of the component at out,small,PASS,"error 1.8e-08, component 2.1e-02",2026-12-23T02-12-49Z
+mean_0.5 [acc] leaves 0.5 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.3e-02",2026-12-23T02-12-49Z
+mean_0.5 [acc] leaves 0.5 of the component at out,small,PASS,"error 1.8e-08, component 1.4e-02",2026-12-23T02-12-49Z
+mean_0.75 [acc] leaves 0.25 of the component at mlp4,small,PASS,"error 2.0e-08, component 6.1e-02",2026-12-23T02-12-49Z
+mean_0.75 [acc] leaves 0.25 of the component at out,small,PASS,"error 1.8e-08, component 8.8e-03",2026-12-23T02-12-49Z
+mean_1 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.0e-08, component 6.2e-02",2026-12-23T02-12-49Z
+mean_1 [acc] leaves 0 of the component at out,small,PASS,"error 1.8e-08, component 5.1e-03",2026-12-23T02-12-49Z
+meansub_0.5 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.0e-02",2026-12-23T02-12-49Z
+meansub_0.5 [acc] leaves 0 of the component at out,small,PASS,"error 1.8e-08, component 2.6e-03",2026-12-23T02-12-49Z
+meansub_0.9 [acc] leaves 0 of the component at mlp4,small,PASS,"error 1.7e-08, component 9.7e-02",2026-12-23T02-12-49Z
+meansub_0.9 [acc] leaves 0 of the component at out,small,PASS,"error 2.0e-08, component 2.8e-04",2026-12-23T02-12-49Z
+meansub_0.99 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.0e-08, component 1.2e-01",2026-12-23T02-12-49Z
+meansub_0.99 [acc] leaves 0 of the component at out,small,PASS,"error 1.5e-08, component 2.8e-05",2026-12-23T02-12-49Z
+meansub_0.999 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.0e-08, component 1.5e-01",2026-12-23T02-12-49Z
+meansub_0.999 [acc] leaves 0 of the component at out,small,PASS,"error 1.0e-08, component 2.9e-06",2026-12-23T02-12-49Z
+meanrand_0.5 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.2e-02",2026-12-23T02-12-49Z
+meanrand_0.5 [acc] leaves 0 of the component at out,small,PASS,"error 1.9e-08, component 5.0e-03",2026-12-23T02-12-49Z
+meanrand_0.9 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.2e-08, component 6.6e-02",2026-12-23T02-12-49Z
+meanrand_0.9 [acc] leaves 0 of the component at out,small,PASS,"error 1.8e-08, component 3.4e-03",2026-12-23T02-12-49Z
+meanrand_0.99 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.2e-08, component 7.7e-02",2026-12-23T02-12-49Z
+meanrand_0.99 [acc] leaves 0 of the component at out,small,PASS,"error 2.2e-08, component 2.3e-03",2026-12-23T02-12-49Z
+CUDA available,env,PASS,,2026-12-23T03-06-28Z
+torch is 2.10.0+cu128,env,PASS,2.10.0+cu128,2026-12-23T03-06-28Z
+PyTorch reports cuDNN 91002 (9.10.2),env,PASS,91002,2026-12-23T03-06-28Z
+every loaded libcudnn file comes from this environment's nvidia/cudnn folder,env,PASS,libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910),2026-12-23T03-06-28Z
+the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13),env,PASS,{'nvidia-cudnn-cu12': '9.10.2.21'},2026-12-23T03-06-28Z
+TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0),env,PASS,"{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",2026-12-23T03-06-28Z
+imported metric satisfies its unit test,repo-metric,PASS,+1.000/-1.000/-0.005,2026-12-23T03-06-28Z
+w8_partA_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 be01ed6297ef819a... (expected be01ed6297ef819a...),2026-12-23T03-06-28Z
+w8_partC_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 bf895274486dfaa9... (expected bf895274486dfaa9...),2026-12-23T03-06-28Z
+w8_perimage_small.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 b9f6a3833766b736... (expected b9f6a3833766b736...),2026-12-23T03-06-28Z
+w8_partA_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 679d30cbd1b8873d... (expected 679d30cbd1b8873d...),2026-12-23T03-06-28Z
+w8_partC_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 c0d4b9fec550b334... (expected c0d4b9fec550b334...),2026-12-23T03-06-28Z
+w8_perimage_rope_ape.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 73bae58e5d02d103... (expected 73bae58e5d02d103...),2026-12-23T03-06-28Z
+RB-0 parts needed by RB-8 are present and complete,small,PASS,"A=complete, C=complete",2026-12-23T03-06-28Z
+RB-0 parts needed by RB-8 are present and complete,rope_ape,PASS,"A=complete, C=complete",2026-12-23T03-06-28Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),augreg,PASS,w7/w7ape_augreg_2026-09-24T18-12-56Z.json; w7/perimage/ape_augreg_correct.npz,2026-12-23T03-06-28Z
+"SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",data,PASS,benjamin-paine/imagenet-1k-256x256,2026-12-23T03-06-28Z
+"top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",data,PASS,ILSVRC/imagenet-1k,2026-12-23T03-06-28Z
+mean erasure: every slot's mean equals the average over slots,edit-algebra,PASS,,2026-12-23T03-06-28Z
+mean+scale erasure: equal slot means and equal slot spread,edit-algebra,PASS,spread range 104.0862-104.0862,2026-12-23T03-06-28Z
+subspace erasure removes >= 99% of the positional component's energy,edit-algebra,PASS,r=15 of 32; energy left 1.78e-30,2026-12-23T03-06-28Z
+"random subspace: orthonormal, same dimension as the positional subspace, reproducible",edit-algebra,PASS,,2026-12-23T03-06-28Z
+"random-subspace control leaves most of the positional component (it is a control, not an erasure)",edit-algebra,PASS,energy left 0.529,2026-12-23T03-06-28Z
+scramble: slot p carries slot pi(p)'s component; pi has no fixed point,edit-algebra,PASS,,2026-12-23T03-06-28Z
+derangement is reproducible,edit-algebra,PASS,,2026-12-23T03-06-28Z
+"edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",edit-algebra,PASS,,2026-12-23T03-06-28Z
+edit hook removed on exit,edit-algebra,PASS,,2026-12-23T03-06-28Z
+Part A: no positional component gives bias-corrected PVF ~ 0,partA-algebra,PASS,"raw 0.0002, corrected +0.00001",2026-12-23T03-06-28Z
+Part A: bias-corrected PVF recovers the true value; row / column split is right,partA-algebra,PASS,"PVF 0.6165 vs 0.6156; row 1.000, col 1.000",2026-12-23T03-06-28Z
+"AllEdit: the listed blocks are edited, the others are not, one hook per block",edit-algebra,PASS,,2026-12-23T03-06-28Z
+AllEdit hooks removed on exit,edit-algebra,PASS,,2026-12-23T03-06-28Z
+"offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",edit-algebra,PASS,,2026-12-23T03-06-28Z
+"MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T03-06-28Z
+"MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.9e-16,2026-12-23T03-06-28Z
+MLP-site edit with a zero component leaves a EvaBlock bit-identical,edit-algebra,PASS,,2026-12-23T03-06-28Z
+MLP-site hooks removed on exit (EvaBlock),edit-algebra,PASS,,2026-12-23T03-06-28Z
+"MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T03-06-28Z
+"MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.0e-16,2026-12-23T03-06-28Z
+MLP-site edit with a zero component leaves a Block bit-identical,edit-algebra,PASS,,2026-12-23T03-06-28Z
+MLP-site hooks removed on exit (Block),edit-algebra,PASS,,2026-12-23T03-06-28Z
+"MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 2.0e-16,2026-12-23T03-06-28Z
+"MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.7e-16,2026-12-23T03-06-28Z
+MLP-site edit with a zero component leaves a ViTLayer bit-identical,edit-algebra,PASS,,2026-12-23T03-06-28Z
+MLP-site hooks removed on exit (ViTLayer),edit-algebra,PASS,,2026-12-23T03-06-28Z
+"AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",edit-algebra,PASS,rel. diff 2.0e-16; 9 hooks,2026-12-23T03-06-28Z
+"site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",edit-algebra,PASS,,2026-12-23T03-06-28Z
+"per-image RPI moves whole tokens, in a different order for every image",checks,PASS,,2026-12-23T03-06-28Z
+mean_0.5 leaves half of the component,checks,PASS,,2026-12-23T03-06-28Z
+mean_1 and offset_1 have RB-9's parameters,checks,PASS,,2026-12-23T03-06-28Z
+"meansub: equal slot means, nothing left along the removed directions",checks,PASS,,2026-12-23T03-06-28Z
+meansub removes the fewest directions that hold the share,checks,PASS,11 of 32,2026-12-23T03-06-28Z
+"meanrand: orthonormal, same rank as meansub, equal slot means",checks,PASS,,2026-12-23T03-06-28Z
+meanrand draws one fixed subspace per site,checks,PASS,,2026-12-23T03-06-28Z
+within keeps the slot means and is meansub once they are removed,checks,PASS,,2026-12-23T03-06-28Z
+"meansub at the MLP input, EvaBlock",checks,PASS,rel. diff 1.6e-16,2026-12-23T03-06-28Z
+"meanrand at the MLP input, EvaBlock",checks,PASS,rel. diff 9.4e-17,2026-12-23T03-06-28Z
+"within at the MLP input, EvaBlock",checks,PASS,rel. diff 2.0e-16,2026-12-23T03-06-28Z
+"hooks removed, EvaBlock",checks,PASS,,2026-12-23T03-06-28Z
+"meansub at the MLP input, Block",checks,PASS,rel. diff 1.6e-16,2026-12-23T03-06-28Z
+"meanrand at the MLP input, Block",checks,PASS,rel. diff 9.3e-17,2026-12-23T03-06-28Z
+"within at the MLP input, Block",checks,PASS,rel. diff 1.0e-16,2026-12-23T03-06-28Z
+"hooks removed, Block",checks,PASS,,2026-12-23T03-06-28Z
+"meansub at the MLP input, ViTLayer",checks,PASS,rel. diff 1.7e-16,2026-12-23T03-06-28Z
+"meanrand at the MLP input, ViTLayer",checks,PASS,rel. diff 9.4e-17,2026-12-23T03-06-28Z
+"within at the MLP input, ViTLayer",checks,PASS,rel. diff 1.0e-16,2026-12-23T03-06-28Z
+"hooks removed, ViTLayer",checks,PASS,,2026-12-23T03-06-28Z
+meansub at six sites of a three-block model,checks,PASS,rel. diff 6.4e-16,2026-12-23T03-06-28Z
+RB-9 result files found,small,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T03-06-28Z
+"RB-9 result is complete, with the same configuration",small,PASS,,2026-12-23T03-06-28Z
+RB-9 fit [rep] is the one its result used (sha256),small,PASS,,2026-12-23T03-06-28Z
+RB-9 fit [acc] is the one its result used (sha256),small,PASS,,2026-12-23T03-06-28Z
+RB-9 result files found,rope_ape,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T03-06-28Z
+"RB-9 result is complete, with the same configuration",rope_ape,PASS,,2026-12-23T03-06-28Z
+RB-9 fit [rep] is the one its result used (sha256),rope_ape,PASS,,2026-12-23T03-06-28Z
+RB-9 fit [acc] is the one its result used (sha256),rope_ape,PASS,,2026-12-23T03-06-28Z
+RB-9 result files found,augreg,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T03-06-28Z
+"RB-9 result is complete, with the same configuration",augreg,PASS,,2026-12-23T03-06-28Z
+RB-9 fit [rep] is the one its result used (sha256),augreg,PASS,,2026-12-23T03-06-28Z
+RB-9 fit [acc] is the one its result used (sha256),augreg,PASS,,2026-12-23T03-06-28Z
+forward grid is 14x14,small,PASS,14x14,2026-12-23T03-06-28Z
+num_heads matches RB-0,small,PASS,6 vs 6,2026-12-23T03-06-28Z
+rope rows equal patch tokens (196) and the table has no head dimension,small,PASS,"shape (196, 128)",2026-12-23T03-06-28Z
+"first-layer numerics equal RB-1b's cuDNN 9.10.2 value (TF32-level kernel, as in September)",small,PASS,5.1031e-04 vs 5.1031e-04 (bit-identical: True; batch 256),2026-12-23T03-06-28Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),small,PASS,"['EvaBlock'], 12 blocks",2026-12-23T03-06-28Z
+each block's MLP norm runs exactly once per forward pass,small,PASS,12 calls for 12 blocks,2026-12-23T03-06-28Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",small,PASS,max rel. diff 7.5e-08 (float add order only; tolerance 1e-05); batch 256,2026-12-23T03-06-28Z
+a zero MLP-site edit leaves real blocks bit-identical,small,PASS,,2026-12-23T03-06-28Z
+cached replay reproduces streamed evaluate_ssdc [baseline],small,PASS,max |delta| 0.00e+00,2026-12-23T03-06-28Z
+cached replay reproduces streamed evaluate_ssdc [floor],small,PASS,max |delta| 0.00e+00,2026-12-23T03-06-28Z
+cached replay reproduces streamed top-1 on the first 512 images,small,PASS,0 images differ,2026-12-23T03-06-28Z
+intact SSDC equals RB-9's,small,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+our RPI sweep gives the repo's SSDC,small,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+SSDC with RB-9's fit equals RB-9's,small,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+baseline top-1 equals RB-9's on every image,small,PASS,81.36 vs 81.36,2026-12-23T03-06-28Z
+floor top-1 equals RB-9's on every image,small,PASS,24.06 vs 24.06,2026-12-23T03-06-28Z
+rb9_full_mean top-1 equals RB-9's on every image,small,PASS,80.72 vs 80.72,2026-12-23T03-06-28Z
+rb9_full_offset top-1 equals RB-9's on every image,small,PASS,81.00 vs 81.00,2026-12-23T03-06-28Z
+the 16384 fitting images [acc] are RB-9's,small,PASS,16384 images,2026-12-23T03-06-28Z
+the faster fit repeats RB-9's [acc] exactly,small,PASS,72 arrays,2026-12-23T03-06-28Z
+meanrand_0.999 [acc] leaves 0 of the component at mlp4,small,PASS,"error 2.0e-08, component 9.2e-02",2026-12-23T03-06-28Z
+meanrand_0.999 [acc] leaves 0 of the component at out,small,PASS,"error 2.5e-08, component 8.6e-04",2026-12-23T03-06-28Z
+within_0.5 [acc] leaves 1 of the component at mlp4,small,PASS,"error 6.4e-09, component 1.1e-01",2026-12-23T03-06-28Z
+within_0.5 [acc] leaves 1 of the component at out,small,PASS,"error 3.0e-09, component 8.8e-02",2026-12-23T03-06-28Z
+within_0.9 [acc] leaves 1 of the component at mlp4,small,PASS,"error 5.9e-09, component 1.6e-01",2026-12-23T03-06-28Z
+within_0.9 [acc] leaves 1 of the component at out,small,PASS,"error 1.4e-08, component 8.5e-02",2026-12-23T03-06-28Z
+within_0.99 [acc] leaves 1 of the component at mlp4,small,PASS,"error 6.0e-09, component 1.9e-01",2026-12-23T03-06-28Z
+within_0.99 [acc] leaves 1 of the component at out,small,PASS,"error 2.0e-08, component 1.1e-01",2026-12-23T03-06-28Z
+within_0.999 [acc] leaves 1 of the component at mlp4,small,PASS,"error 5.7e-09, component 2.0e-01",2026-12-23T03-06-28Z
+within_0.999 [acc] leaves 1 of the component at out,small,PASS,"error 2.2e-08, component 1.1e-01",2026-12-23T03-06-28Z
+every arm ran with all its hooks,small,PASS,36,2026-12-23T03-06-28Z
+every arm saw every image,small,PASS,,2026-12-23T03-06-28Z
+every step was probed at every site,small,PASS,,2026-12-23T03-06-28Z
+repeated sweeps of an arm gave the same SSDC,small,PASS,,2026-12-23T03-06-28Z
+forward grid is 14x14,rope_ape,PASS,14x14,2026-12-23T03-06-28Z
+num_heads matches RB-0,rope_ape,PASS,12 vs 12,2026-12-23T03-06-28Z
+rope rows equal patch tokens (196) and the table has no head dimension,rope_ape,PASS,"shape (196, 128)",2026-12-23T03-06-28Z
+"first-layer numerics are TF32-level, as for every model in RB-1b (1e-04-2e-03)",rope_ape,PASS,4.0377e-04 (batch 256),2026-12-23T03-06-28Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),rope_ape,PASS,"['EvaBlock'], 12 blocks",2026-12-23T03-06-28Z
+each block's MLP norm runs exactly once per forward pass,rope_ape,PASS,12 calls for 12 blocks,2026-12-23T03-06-28Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",rope_ape,PASS,max rel. diff 1.0e-07 (float add order only; tolerance 1e-05); batch 256,2026-12-23T03-06-28Z
+a zero MLP-site edit leaves real blocks bit-identical,rope_ape,PASS,,2026-12-23T03-06-28Z
+cached replay reproduces streamed evaluate_ssdc [baseline],rope_ape,PASS,max |delta| 0.00e+00,2026-12-23T03-06-28Z
+cached replay reproduces streamed evaluate_ssdc [floor],rope_ape,PASS,max |delta| 0.00e+00,2026-12-23T03-06-28Z
+cached replay reproduces streamed top-1 on the first 512 images,rope_ape,PASS,0 images differ,2026-12-23T03-06-28Z
+intact SSDC equals RB-9's,rope_ape,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+our RPI sweep gives the repo's SSDC,rope_ape,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+SSDC with RB-9's fit equals RB-9's,rope_ape,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+baseline top-1 equals RB-9's on every image,rope_ape,PASS,84.82 vs 84.82,2026-12-23T03-06-28Z
+floor top-1 equals RB-9's on every image,rope_ape,PASS,33.42 vs 33.42,2026-12-23T03-06-28Z
+rb9_full_mean top-1 equals RB-9's on every image,rope_ape,PASS,84.20 vs 84.20,2026-12-23T03-06-28Z
+rb9_full_offset top-1 equals RB-9's on every image,rope_ape,PASS,84.52 vs 84.52,2026-12-23T03-06-28Z
+the 16384 fitting images [rep] are RB-9's,rope_ape,PASS,16384 images,2026-12-23T03-06-28Z
+the faster fit repeats RB-9's [rep] exactly,rope_ape,PASS,75 arrays,2026-12-23T03-06-28Z
+mean_0.25 [rep] leaves 0.75 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 4.8e-02",2026-12-23T03-06-28Z
+mean_0.25 [rep] leaves 0.75 of the component at out,rope_ape,PASS,"error 1.4e-08, component 1.7e-02",2026-12-23T03-06-28Z
+mean_0.5 [rep] leaves 0.5 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 3.1e-02",2026-12-23T03-06-28Z
+mean_0.5 [rep] leaves 0.5 of the component at out,rope_ape,PASS,"error 1.4e-08, component 1.1e-02",2026-12-23T03-06-28Z
+mean_0.75 [rep] leaves 0.25 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 2.3e-02",2026-12-23T03-06-28Z
+mean_0.75 [rep] leaves 0.25 of the component at out,rope_ape,PASS,"error 1.4e-08, component 6.7e-03",2026-12-23T03-06-28Z
+mean_1 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 1.9e-02",2026-12-23T03-06-28Z
+mean_1 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.4e-08, component 7.0e-03",2026-12-23T03-06-28Z
+meansub_0.5 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.6e-08, component 1.8e-02",2026-12-23T03-06-28Z
+meansub_0.5 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.8e-08, component 5.5e-03",2026-12-23T03-06-28Z
+meansub_0.9 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.8e-08, component 2.2e-02",2026-12-23T03-06-28Z
+meansub_0.9 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.7e-08, component 1.2e-03",2026-12-23T03-06-28Z
+meansub_0.99 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.8e-08, component 3.9e-02",2026-12-23T03-06-28Z
+meansub_0.99 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.0e-08, component 5.7e-05",2026-12-23T03-06-28Z
+meansub_0.999 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.8e-08, component 4.4e-02",2026-12-23T03-06-28Z
+meansub_0.999 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 9.7e-09, component 7.0e-06",2026-12-23T03-06-28Z
+meanrand_0.5 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 2.0e-08, component 2.0e-02",2026-12-23T03-06-28Z
+meanrand_0.5 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.4e-08, component 6.6e-03",2026-12-23T03-06-28Z
+meanrand_0.9 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.8e-08, component 2.1e-02",2026-12-23T03-06-28Z
+meanrand_0.9 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.4e-08, component 4.5e-03",2026-12-23T03-06-28Z
+meanrand_0.99 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 1.9e-02",2026-12-23T03-06-28Z
+meanrand_0.99 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.6e-08, component 3.0e-03",2026-12-23T03-06-28Z
+meanrand_0.999 [rep] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 2.3e-02",2026-12-23T03-06-28Z
+meanrand_0.999 [rep] leaves 0 of the component at out,rope_ape,PASS,"error 1.8e-08, component 1.2e-03",2026-12-23T03-06-28Z
+within_0.5 [rep] leaves 1 of the component at mlp4,rope_ape,PASS,"error 4.0e-09, component 2.7e-01",2026-12-23T03-06-28Z
+within_0.5 [rep] leaves 1 of the component at out,rope_ape,PASS,"error 1.7e-08, component 1.2e-01",2026-12-23T03-06-28Z
+within_0.9 [rep] leaves 1 of the component at mlp4,rope_ape,PASS,"error 5.2e-09, component 2.7e-01",2026-12-23T03-06-28Z
+within_0.9 [rep] leaves 1 of the component at out,rope_ape,PASS,"error 1.3e-08, component 1.8e-01",2026-12-23T03-06-28Z
+within_0.99 [rep] leaves 1 of the component at mlp4,rope_ape,PASS,"error 4.4e-09, component 2.9e-01",2026-12-23T03-06-28Z
+within_0.99 [rep] leaves 1 of the component at out,rope_ape,PASS,"error 2.0e-08, component 2.7e-01",2026-12-23T03-06-28Z
+within_0.999 [rep] leaves 1 of the component at mlp4,rope_ape,PASS,"error 4.4e-09, component 3.0e-01",2026-12-23T03-06-28Z
+within_0.999 [rep] leaves 1 of the component at out,rope_ape,PASS,"error 2.3e-08, component 2.8e-01",2026-12-23T03-06-28Z
+the 16384 fitting images [acc] are RB-9's,rope_ape,PASS,16384 images,2026-12-23T03-06-28Z
+the faster fit repeats RB-9's [acc] exactly,rope_ape,PASS,75 arrays,2026-12-23T03-06-28Z
+mean_0.25 [acc] leaves 0.75 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 4.9e-02",2026-12-23T03-06-28Z
+mean_0.25 [acc] leaves 0.75 of the component at out,rope_ape,PASS,"error 1.4e-08, component 1.8e-02",2026-12-23T03-06-28Z
+mean_0.5 [acc] leaves 0.5 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 3.1e-02",2026-12-23T03-06-28Z
+mean_0.5 [acc] leaves 0.5 of the component at out,rope_ape,PASS,"error 1.4e-08, component 1.1e-02",2026-12-23T03-06-28Z
+mean_0.75 [acc] leaves 0.25 of the component at mlp4,rope_ape,PASS,"error 2.1e-08, component 2.3e-02",2026-12-23T03-06-28Z
+mean_0.75 [acc] leaves 0.25 of the component at out,rope_ape,PASS,"error 1.4e-08, component 6.7e-03",2026-12-23T03-06-28Z
+mean_1 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 2.2e-08, component 1.9e-02",2026-12-23T03-06-28Z
+mean_1 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.4e-08, component 7.5e-03",2026-12-23T03-06-28Z
+meansub_0.5 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 2.0e-02",2026-12-23T03-06-28Z
+meansub_0.5 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.7e-08, component 5.7e-03",2026-12-23T03-06-28Z
+meansub_0.9 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 2.2e-02",2026-12-23T03-06-28Z
+meansub_0.9 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.7e-08, component 9.8e-04",2026-12-23T03-06-28Z
+meansub_0.99 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 4.2e-02",2026-12-23T03-06-28Z
+meansub_0.99 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.1e-08, component 4.4e-05",2026-12-23T03-06-28Z
+meansub_0.999 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.8e-08, component 4.5e-02",2026-12-23T03-06-28Z
+meansub_0.999 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 9.4e-09, component 5.1e-06",2026-12-23T03-06-28Z
+meanrand_0.5 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 2.0e-08, component 2.0e-02",2026-12-23T03-06-28Z
+meanrand_0.5 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.4e-08, component 7.0e-03",2026-12-23T03-06-28Z
+meanrand_0.9 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.8e-08, component 2.1e-02",2026-12-23T03-06-28Z
+meanrand_0.9 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.4e-08, component 4.9e-03",2026-12-23T03-06-28Z
+meanrand_0.99 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 2.0e-02",2026-12-23T03-06-28Z
+meanrand_0.99 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.5e-08, component 3.0e-03",2026-12-23T03-06-28Z
+meanrand_0.999 [acc] leaves 0 of the component at mlp4,rope_ape,PASS,"error 1.7e-08, component 2.1e-02",2026-12-23T03-06-28Z
+meanrand_0.999 [acc] leaves 0 of the component at out,rope_ape,PASS,"error 1.8e-08, component 1.7e-03",2026-12-23T03-06-28Z
+within_0.5 [acc] leaves 1 of the component at mlp4,rope_ape,PASS,"error 4.2e-09, component 2.7e-01",2026-12-23T03-06-28Z
+within_0.5 [acc] leaves 1 of the component at out,rope_ape,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-28Z
+within_0.9 [acc] leaves 1 of the component at mlp4,rope_ape,PASS,"error 5.4e-09, component 2.7e-01",2026-12-23T03-06-28Z
+within_0.9 [acc] leaves 1 of the component at out,rope_ape,PASS,"error 1.5e-08, component 1.8e-01",2026-12-23T03-06-28Z
+within_0.99 [acc] leaves 1 of the component at mlp4,rope_ape,PASS,"error 4.3e-09, component 2.8e-01",2026-12-23T03-06-28Z
+within_0.99 [acc] leaves 1 of the component at out,rope_ape,PASS,"error 2.0e-08, component 2.8e-01",2026-12-23T03-06-28Z
+within_0.999 [acc] leaves 1 of the component at mlp4,rope_ape,PASS,"error 4.4e-09, component 2.9e-01",2026-12-23T03-06-28Z
+within_0.999 [acc] leaves 1 of the component at out,rope_ape,PASS,"error 2.4e-08, component 2.7e-01",2026-12-23T03-06-28Z
+every arm ran with all its hooks,rope_ape,PASS,37,2026-12-23T03-06-28Z
+every arm saw every image,rope_ape,PASS,,2026-12-23T03-06-28Z
+every step was probed at every site,rope_ape,PASS,,2026-12-23T03-06-28Z
+repeated sweeps of an arm gave the same SSDC,rope_ape,PASS,,2026-12-23T03-06-28Z
+forward grid is 14x14,augreg,PASS,14x14,2026-12-23T03-06-28Z
+APE floor finds the learned position embedding,augreg,PASS,pos_embed,2026-12-23T03-06-28Z
+"first-layer numerics are TF32-level, as for every model in RB-1b (1e-04-2e-03)",augreg,PASS,2.3762e-04 (batch 256),2026-12-23T03-06-28Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),augreg,PASS,"['Block'], 12 blocks",2026-12-23T03-06-28Z
+each block's MLP norm runs exactly once per forward pass,augreg,PASS,12 calls for 12 blocks,2026-12-23T03-06-28Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",augreg,PASS,max rel. diff 1.1e-07 (float add order only; tolerance 1e-05); batch 256,2026-12-23T03-06-28Z
+a zero MLP-site edit leaves real blocks bit-identical,augreg,PASS,,2026-12-23T03-06-28Z
+cached replay reproduces streamed evaluate_ssdc [baseline],augreg,PASS,max |delta| 0.00e+00,2026-12-23T03-06-28Z
+cached replay reproduces streamed evaluate_ssdc [floor],augreg,PASS,max |delta| 0.00e+00,2026-12-23T03-06-28Z
+cached replay reproduces streamed top-1 on the first 512 images,augreg,PASS,0 images differ,2026-12-23T03-06-28Z
+intact SSDC equals RB-9's,augreg,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+our RPI sweep gives the repo's SSDC,augreg,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+SSDC with RB-9's fit equals RB-9's,augreg,PASS,max |delta| 0.0e+00,2026-12-23T03-06-28Z
+baseline top-1 equals RB-9's on every image,augreg,PASS,80.14 vs 80.14,2026-12-23T03-06-28Z
+floor top-1 equals RB-9's on every image,augreg,PASS,29.22 vs 29.22,2026-12-23T03-06-28Z
+rb9_full_mean top-1 equals RB-9's on every image,augreg,PASS,31.54 vs 31.54,2026-12-23T03-06-28Z
+rb9_full_offset top-1 equals RB-9's on every image,augreg,PASS,71.88 vs 71.88,2026-12-23T03-06-28Z
+the 16384 fitting images [rep] are RB-9's,augreg,PASS,16384 images,2026-12-23T03-06-28Z
+the faster fit repeats RB-9's [rep] exactly,augreg,PASS,75 arrays,2026-12-23T03-06-28Z
+mean_0.25 [rep] leaves 0.75 of the component at mlp4,augreg,PASS,"error 1.7e-08, component 1.1e-01",2026-12-23T03-06-28Z
+mean_0.25 [rep] leaves 0.75 of the component at out,augreg,PASS,"error 2.7e-08, component 8.5e-02",2026-12-23T03-06-28Z
+mean_0.5 [rep] leaves 0.5 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 7.6e-03",2026-12-23T03-06-28Z
+mean_0.5 [rep] leaves 0.5 of the component at out,augreg,PASS,"error 2.6e-08, component 1.0e-02",2026-12-23T03-06-28Z
+mean_0.75 [rep] leaves 0.25 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 2.9e-03",2026-12-23T03-06-28Z
+mean_0.75 [rep] leaves 0.25 of the component at out,augreg,PASS,"error 2.6e-08, component 5.5e-03",2026-12-23T03-06-28Z
+mean_1 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 1.7e-08, component 2.3e-03",2026-12-23T03-06-28Z
+mean_1 [rep] leaves 0 of the component at out,augreg,PASS,"error 2.6e-08, component 3.9e-03",2026-12-23T03-06-28Z
+meansub_0.5 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 1.9e-08, component 6.9e-04",2026-12-23T03-06-28Z
+meansub_0.5 [rep] leaves 0 of the component at out,augreg,PASS,"error 1.8e-08, component 4.1e-05",2026-12-23T03-06-28Z
+meansub_0.9 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 2.1e-08, component 4.5e-05",2026-12-23T03-06-28Z
+meansub_0.9 [rep] leaves 0 of the component at out,augreg,PASS,"error 2.1e-08, component 2.8e-07",2026-12-23T03-06-28Z
+meansub_0.99 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 2.1e-08, component 1.7e-05",2026-12-23T03-06-28Z
+meansub_0.99 [rep] leaves 0 of the component at out,augreg,PASS,"error 1.3e-08, component 3.0e-08",2026-12-23T03-06-28Z
+meansub_0.999 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 2.2e-08, component 1.1e-05",2026-12-23T03-06-28Z
+meansub_0.999 [rep] leaves 0 of the component at out,augreg,PASS,"error 6.2e-09, component 1.1e-08",2026-12-23T03-06-28Z
+meanrand_0.5 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 1.7e-08, component 2.3e-03",2026-12-23T03-06-28Z
+meanrand_0.5 [rep] leaves 0 of the component at out,augreg,PASS,"error 1.8e-08, component 3.0e-03",2026-12-23T03-06-28Z
+meanrand_0.9 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 1.7e-08, component 2.2e-03",2026-12-23T03-06-28Z
+meanrand_0.9 [rep] leaves 0 of the component at out,augreg,PASS,"error 1.1e-08, component 1.5e-03",2026-12-23T03-06-28Z
+meanrand_0.99 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 1.4e-08, component 1.4e-03",2026-12-23T03-06-28Z
+meanrand_0.99 [rep] leaves 0 of the component at out,augreg,PASS,"error 1.6e-08, component 1.9e-04",2026-12-23T03-06-28Z
+meanrand_0.999 [rep] leaves 0 of the component at mlp4,augreg,PASS,"error 1.4e-08, component 5.3e-04",2026-12-23T03-06-28Z
+meanrand_0.999 [rep] leaves 0 of the component at out,augreg,PASS,"error 2.1e-08, component 2.1e-05",2026-12-23T03-06-28Z
+within_0.5 [rep] leaves 1 of the component at mlp4,augreg,PASS,"error 5.7e-09, component 7.1e-01",2026-12-23T03-06-28Z
+within_0.5 [rep] leaves 1 of the component at out,augreg,PASS,"error 8.3e-09, component 6.8e-01",2026-12-23T03-06-28Z
+within_0.9 [rep] leaves 1 of the component at mlp4,augreg,PASS,"error 5.8e-09, component 6.2e-01",2026-12-23T03-06-28Z
+within_0.9 [rep] leaves 1 of the component at out,augreg,PASS,"error 9.2e-09, component 6.7e-01",2026-12-23T03-06-28Z
+within_0.99 [rep] leaves 1 of the component at mlp4,augreg,PASS,"error 7.6e-09, component 6.4e-01",2026-12-23T03-06-28Z
+within_0.99 [rep] leaves 1 of the component at out,augreg,PASS,"error 1.3e-08, component 6.8e-01",2026-12-23T03-06-28Z
+within_0.999 [rep] leaves 1 of the component at mlp4,augreg,PASS,"error 1.0e-08, component 6.5e-01",2026-12-23T03-06-28Z
+within_0.999 [rep] leaves 1 of the component at out,augreg,PASS,"error 1.4e-08, component 6.8e-01",2026-12-23T03-06-28Z
+the 16384 fitting images [acc] are RB-9's,augreg,PASS,16384 images,2026-12-23T03-06-28Z
+the faster fit repeats RB-9's [acc] exactly,augreg,PASS,75 arrays,2026-12-23T03-06-28Z
+mean_0.25 [acc] leaves 0.75 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-28Z
+mean_0.25 [acc] leaves 0.75 of the component at out,augreg,PASS,"error 3.0e-08, component 1.0e-01",2026-12-23T03-06-28Z
+mean_0.5 [acc] leaves 0.5 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 7.7e-03",2026-12-23T03-06-28Z
+mean_0.5 [acc] leaves 0.5 of the component at out,augreg,PASS,"error 2.9e-08, component 1.3e-02",2026-12-23T03-06-28Z
+mean_0.75 [acc] leaves 0.25 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 2.9e-03",2026-12-23T03-06-28Z
+mean_0.75 [acc] leaves 0.25 of the component at out,augreg,PASS,"error 2.8e-08, component 6.2e-03",2026-12-23T03-06-28Z
+mean_1 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 2.3e-03",2026-12-23T03-06-28Z
+mean_1 [acc] leaves 0 of the component at out,augreg,PASS,"error 2.7e-08, component 4.5e-03",2026-12-23T03-06-28Z
+meansub_0.5 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 1.9e-08, component 7.0e-04",2026-12-23T03-06-28Z
+meansub_0.5 [acc] leaves 0 of the component at out,augreg,PASS,"error 1.9e-08, component 2.9e-05",2026-12-23T03-06-28Z
+meansub_0.9 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 2.1e-08, component 5.4e-05",2026-12-23T03-06-28Z
+meansub_0.9 [acc] leaves 0 of the component at out,augreg,PASS,"error 2.3e-08, component 5.3e-07",2026-12-23T03-06-28Z
+meansub_0.99 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 2.1e-08, component 2.2e-05",2026-12-23T03-06-28Z
+meansub_0.99 [acc] leaves 0 of the component at out,augreg,PASS,"error 1.2e-08, component 2.7e-08",2026-12-23T03-06-28Z
+meansub_0.999 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 2.1e-08, component 1.2e-05",2026-12-23T03-06-28Z
+meansub_0.999 [acc] leaves 0 of the component at out,augreg,PASS,"error 6.4e-09, component 1.1e-08",2026-12-23T03-06-28Z
+meanrand_0.5 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 1.8e-08, component 2.3e-03",2026-12-23T03-06-28Z
+meanrand_0.5 [acc] leaves 0 of the component at out,augreg,PASS,"error 1.9e-08, component 3.1e-03",2026-12-23T03-06-28Z
+meanrand_0.9 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 1.6e-08, component 2.2e-03",2026-12-23T03-06-28Z
+meanrand_0.9 [acc] leaves 0 of the component at out,augreg,PASS,"error 1.2e-08, component 1.2e-03",2026-12-23T03-06-28Z
+meanrand_0.99 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 1.4e-08, component 1.3e-03",2026-12-23T03-06-28Z
+meanrand_0.99 [acc] leaves 0 of the component at out,augreg,PASS,"error 1.4e-08, component 1.6e-04",2026-12-23T03-06-28Z
+meanrand_0.999 [acc] leaves 0 of the component at mlp4,augreg,PASS,"error 1.3e-08, component 6.3e-04",2026-12-23T03-06-28Z
+meanrand_0.999 [acc] leaves 0 of the component at out,augreg,PASS,"error 2.0e-08, component 1.6e-05",2026-12-23T03-06-28Z
+within_0.5 [acc] leaves 1 of the component at mlp4,augreg,PASS,"error 6.3e-09, component 7.2e-01",2026-12-23T03-06-28Z
+within_0.5 [acc] leaves 1 of the component at out,augreg,PASS,"error 9.9e-09, component 6.7e-01",2026-12-23T03-06-28Z
+within_0.9 [acc] leaves 1 of the component at mlp4,augreg,PASS,"error 5.1e-09, component 6.4e-01",2026-12-23T03-06-28Z
+within_0.9 [acc] leaves 1 of the component at out,augreg,PASS,"error 7.4e-09, component 6.8e-01",2026-12-23T03-06-28Z
+within_0.99 [acc] leaves 1 of the component at mlp4,augreg,PASS,"error 7.1e-09, component 6.4e-01",2026-12-23T03-06-28Z
+within_0.99 [acc] leaves 1 of the component at out,augreg,PASS,"error 1.2e-08, component 6.8e-01",2026-12-23T03-06-28Z
+within_0.999 [acc] leaves 1 of the component at mlp4,augreg,PASS,"error 1.1e-08, component 6.5e-01",2026-12-23T03-06-28Z
+within_0.999 [acc] leaves 1 of the component at out,augreg,PASS,"error 1.4e-08, component 6.8e-01",2026-12-23T03-06-28Z
+every arm ran with all its hooks,augreg,PASS,37,2026-12-23T03-06-28Z
+every arm saw every image,augreg,PASS,,2026-12-23T03-06-28Z
+every step was probed at every site,augreg,PASS,,2026-12-23T03-06-28Z
+repeated sweeps of an arm gave the same SSDC,augreg,PASS,,2026-12-23T03-06-28Z
+the rules are the ones stored before the first measurement,small,PASS,,2026-12-23T03-06-28Z
+the rules are the ones stored before the first measurement,rope_ape,PASS,,2026-12-23T03-06-28Z
+the rules are the ones stored before the first measurement,augreg,PASS,,2026-12-23T03-06-28Z
+CUDA available,env,PASS,,2026-12-23T03-06-33Z
+torch is 2.10.0+cu128,env,PASS,2.10.0+cu128,2026-12-23T03-06-33Z
+PyTorch reports cuDNN 91002 (9.10.2),env,PASS,91002,2026-12-23T03-06-33Z
+every loaded libcudnn file comes from this environment's nvidia/cudnn folder,env,PASS,libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910),2026-12-23T03-06-33Z
+the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13),env,PASS,{'nvidia-cudnn-cu12': '9.10.2.21'},2026-12-23T03-06-33Z
+TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0),env,PASS,"{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",2026-12-23T03-06-33Z
+imported metric satisfies its unit test,repo-metric,PASS,+1.000/-1.000/-0.005,2026-12-23T03-06-33Z
+w8_partA_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 da5ae49a2abc21aa... (expected da5ae49a2abc21aa...),2026-12-23T03-06-33Z
+w8_partC_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 8b5641235e05b20b... (expected 8b5641235e05b20b...),2026-12-23T03-06-33Z
+w8_perimage_reg1_gap.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 10310f0c0109d65f... (expected 10310f0c0109d65f...),2026-12-23T03-06-33Z
+RB-0 parts needed by RB-8 are present and complete,reg1_gap,PASS,"A=complete, C=complete",2026-12-23T03-06-33Z
+committed W1b file found and is the expected one (sha256),W1b,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/w1b/w1b_floors_2026-09-09T07-55-22Z.json sha256 cd776ee5f8e62d92...,2026-12-23T03-06-33Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),supervised,PASS,w7/w7ape_supervised_2026-09-24T18-12-56Z.json; w7/perimage/ape_supervised_correct.npz,2026-12-23T03-06-33Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),sam,PASS,w7/w7ape_sam_MERGED.json; w7/perimage/ape_sam_correct.npz,2026-12-23T03-06-33Z
+"SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",data,PASS,benjamin-paine/imagenet-1k-256x256,2026-12-23T03-06-33Z
+"top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",data,PASS,ILSVRC/imagenet-1k,2026-12-23T03-06-33Z
+mean erasure: every slot's mean equals the average over slots,edit-algebra,PASS,,2026-12-23T03-06-33Z
+mean+scale erasure: equal slot means and equal slot spread,edit-algebra,PASS,spread range 104.0862-104.0862,2026-12-23T03-06-33Z
+subspace erasure removes >= 99% of the positional component's energy,edit-algebra,PASS,r=15 of 32; energy left 1.78e-30,2026-12-23T03-06-33Z
+"random subspace: orthonormal, same dimension as the positional subspace, reproducible",edit-algebra,PASS,,2026-12-23T03-06-33Z
+"random-subspace control leaves most of the positional component (it is a control, not an erasure)",edit-algebra,PASS,energy left 0.529,2026-12-23T03-06-33Z
+scramble: slot p carries slot pi(p)'s component; pi has no fixed point,edit-algebra,PASS,,2026-12-23T03-06-33Z
+derangement is reproducible,edit-algebra,PASS,,2026-12-23T03-06-33Z
+"edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",edit-algebra,PASS,,2026-12-23T03-06-33Z
+edit hook removed on exit,edit-algebra,PASS,,2026-12-23T03-06-33Z
+Part A: no positional component gives bias-corrected PVF ~ 0,partA-algebra,PASS,"raw 0.0002, corrected +0.00001",2026-12-23T03-06-33Z
+Part A: bias-corrected PVF recovers the true value; row / column split is right,partA-algebra,PASS,"PVF 0.6165 vs 0.6156; row 1.000, col 1.000",2026-12-23T03-06-33Z
+"AllEdit: the listed blocks are edited, the others are not, one hook per block",edit-algebra,PASS,,2026-12-23T03-06-33Z
+AllEdit hooks removed on exit,edit-algebra,PASS,,2026-12-23T03-06-33Z
+"offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",edit-algebra,PASS,,2026-12-23T03-06-33Z
+"MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T03-06-33Z
+"MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.9e-16,2026-12-23T03-06-33Z
+MLP-site edit with a zero component leaves a EvaBlock bit-identical,edit-algebra,PASS,,2026-12-23T03-06-33Z
+MLP-site hooks removed on exit (EvaBlock),edit-algebra,PASS,,2026-12-23T03-06-33Z
+"MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T03-06-33Z
+"MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.0e-16,2026-12-23T03-06-33Z
+MLP-site edit with a zero component leaves a Block bit-identical,edit-algebra,PASS,,2026-12-23T03-06-33Z
+MLP-site hooks removed on exit (Block),edit-algebra,PASS,,2026-12-23T03-06-33Z
+"MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 2.0e-16,2026-12-23T03-06-33Z
+"MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.7e-16,2026-12-23T03-06-33Z
+MLP-site edit with a zero component leaves a ViTLayer bit-identical,edit-algebra,PASS,,2026-12-23T03-06-33Z
+MLP-site hooks removed on exit (ViTLayer),edit-algebra,PASS,,2026-12-23T03-06-33Z
+"AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",edit-algebra,PASS,rel. diff 2.0e-16; 9 hooks,2026-12-23T03-06-33Z
+"site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",edit-algebra,PASS,,2026-12-23T03-06-33Z
+"per-image RPI moves whole tokens, in a different order for every image",checks,PASS,,2026-12-23T03-06-33Z
+mean_0.5 leaves half of the component,checks,PASS,,2026-12-23T03-06-33Z
+mean_1 and offset_1 have RB-9's parameters,checks,PASS,,2026-12-23T03-06-33Z
+"meansub: equal slot means, nothing left along the removed directions",checks,PASS,,2026-12-23T03-06-33Z
+meansub removes the fewest directions that hold the share,checks,PASS,11 of 32,2026-12-23T03-06-33Z
+"meanrand: orthonormal, same rank as meansub, equal slot means",checks,PASS,,2026-12-23T03-06-33Z
+meanrand draws one fixed subspace per site,checks,PASS,,2026-12-23T03-06-33Z
+within keeps the slot means and is meansub once they are removed,checks,PASS,,2026-12-23T03-06-33Z
+"meansub at the MLP input, EvaBlock",checks,PASS,rel. diff 1.6e-16,2026-12-23T03-06-33Z
+"meanrand at the MLP input, EvaBlock",checks,PASS,rel. diff 9.4e-17,2026-12-23T03-06-33Z
+"within at the MLP input, EvaBlock",checks,PASS,rel. diff 2.0e-16,2026-12-23T03-06-33Z
+"hooks removed, EvaBlock",checks,PASS,,2026-12-23T03-06-33Z
+"meansub at the MLP input, Block",checks,PASS,rel. diff 1.6e-16,2026-12-23T03-06-33Z
+"meanrand at the MLP input, Block",checks,PASS,rel. diff 9.3e-17,2026-12-23T03-06-33Z
+"within at the MLP input, Block",checks,PASS,rel. diff 1.0e-16,2026-12-23T03-06-33Z
+"hooks removed, Block",checks,PASS,,2026-12-23T03-06-33Z
+"meansub at the MLP input, ViTLayer",checks,PASS,rel. diff 1.7e-16,2026-12-23T03-06-33Z
+"meanrand at the MLP input, ViTLayer",checks,PASS,rel. diff 9.4e-17,2026-12-23T03-06-33Z
+"within at the MLP input, ViTLayer",checks,PASS,rel. diff 1.0e-16,2026-12-23T03-06-33Z
+"hooks removed, ViTLayer",checks,PASS,,2026-12-23T03-06-33Z
+meansub at six sites of a three-block model,checks,PASS,rel. diff 6.4e-16,2026-12-23T03-06-33Z
+RB-9 result files found,reg1_gap,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T03-06-33Z
+"RB-9 result is complete, with the same configuration",reg1_gap,PASS,,2026-12-23T03-06-33Z
+RB-9 fit [rep] is the one its result used (sha256),reg1_gap,PASS,,2026-12-23T03-06-33Z
+RB-9 fit [acc] is the one its result used (sha256),reg1_gap,PASS,,2026-12-23T03-06-33Z
+RB-9 result files found,supervised,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T03-06-33Z
+"RB-9 result is complete, with the same configuration",supervised,PASS,,2026-12-23T03-06-33Z
+RB-9 fit [rep] is the one its result used (sha256),supervised,PASS,,2026-12-23T03-06-33Z
+RB-9 fit [acc] is the one its result used (sha256),supervised,PASS,,2026-12-23T03-06-33Z
+RB-9 result files found,sam,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T03-06-33Z
+"RB-9 result is complete, with the same configuration",sam,PASS,,2026-12-23T03-06-33Z
+RB-9 fit [rep] is the one its result used (sha256),sam,PASS,,2026-12-23T03-06-33Z
+RB-9 fit [acc] is the one its result used (sha256),sam,PASS,,2026-12-23T03-06-33Z
+forward grid is 14x14,reg1_gap,PASS,14x14,2026-12-23T03-06-33Z
+num_heads matches RB-0,reg1_gap,PASS,12 vs 12,2026-12-23T03-06-33Z
+rope rows equal patch tokens (196) and the table has no head dimension,reg1_gap,PASS,"shape (196, 128)",2026-12-23T03-06-33Z
+"first-layer numerics equal RB-1b's cuDNN 9.10.2 value (TF32-level kernel, as in September)",reg1_gap,PASS,2.6783e-04 vs 2.6783e-04 (bit-identical: True; batch 256),2026-12-23T03-06-33Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),reg1_gap,PASS,"['EvaBlock'], 12 blocks",2026-12-23T03-06-33Z
+each block's MLP norm runs exactly once per forward pass,reg1_gap,PASS,12 calls for 12 blocks,2026-12-23T03-06-33Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",reg1_gap,PASS,max rel. diff 1.8e-08 (float add order only; tolerance 1e-05); batch 256,2026-12-23T03-06-33Z
+a zero MLP-site edit leaves real blocks bit-identical,reg1_gap,PASS,,2026-12-23T03-06-33Z
+cached replay reproduces streamed evaluate_ssdc [baseline],reg1_gap,PASS,max |delta| 0.00e+00,2026-12-23T03-06-33Z
+cached replay reproduces streamed evaluate_ssdc [floor],reg1_gap,PASS,max |delta| 0.00e+00,2026-12-23T03-06-33Z
+cached replay reproduces streamed top-1 on the first 512 images,reg1_gap,PASS,0 images differ,2026-12-23T03-06-33Z
+intact SSDC equals RB-9's,reg1_gap,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+our RPI sweep gives the repo's SSDC,reg1_gap,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+SSDC with RB-9's fit equals RB-9's,reg1_gap,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+baseline top-1 equals RB-9's on every image,reg1_gap,PASS,83.88 vs 83.88,2026-12-23T03-06-33Z
+floor top-1 equals RB-9's on every image,reg1_gap,PASS,29.50 vs 29.50,2026-12-23T03-06-33Z
+rb9_full_mean top-1 equals RB-9's on every image,reg1_gap,PASS,83.58 vs 83.58,2026-12-23T03-06-33Z
+rb9_full_offset top-1 equals RB-9's on every image,reg1_gap,PASS,83.60 vs 83.60,2026-12-23T03-06-33Z
+the 16384 fitting images [rep] are RB-9's,reg1_gap,PASS,16384 images,2026-12-23T03-06-33Z
+the faster fit repeats RB-9's [rep] exactly,reg1_gap,PASS,72 arrays,2026-12-23T03-06-33Z
+mean_0.25 [rep] leaves 0.75 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.6e-01",2026-12-23T03-06-33Z
+mean_0.25 [rep] leaves 0.75 of the component at out,reg1_gap,PASS,"error 2.7e-08, component 3.8e-02",2026-12-23T03-06-33Z
+mean_0.5 [rep] leaves 0.5 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.2e-01",2026-12-23T03-06-33Z
+mean_0.5 [rep] leaves 0.5 of the component at out,reg1_gap,PASS,"error 2.7e-08, component 3.0e-02",2026-12-23T03-06-33Z
+mean_0.75 [rep] leaves 0.25 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-33Z
+mean_0.75 [rep] leaves 0.25 of the component at out,reg1_gap,PASS,"error 2.6e-08, component 2.6e-02",2026-12-23T03-06-33Z
+mean_1 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-33Z
+mean_1 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 2.6e-08, component 2.6e-02",2026-12-23T03-06-33Z
+meansub_0.5 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.2e-01",2026-12-23T03-06-33Z
+meansub_0.5 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 1.7e-08, component 1.8e-02",2026-12-23T03-06-33Z
+meansub_0.9 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.6e-08, component 1.2e-01",2026-12-23T03-06-33Z
+meansub_0.9 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 1.2e-08, component 1.3e-02",2026-12-23T03-06-33Z
+meansub_0.99 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.6e-08, component 1.5e-01",2026-12-23T03-06-33Z
+meansub_0.99 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 1.6e-08, component 1.4e-03",2026-12-23T03-06-33Z
+meansub_0.999 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 2.1e-08, component 1.4e-01",2026-12-23T03-06-33Z
+meansub_0.999 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 1.9e-08, component 3.4e-05",2026-12-23T03-06-33Z
+meanrand_0.5 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-33Z
+meanrand_0.5 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 2.5e-08, component 2.4e-02",2026-12-23T03-06-33Z
+meanrand_0.9 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-33Z
+meanrand_0.9 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 2.4e-08, component 2.4e-02",2026-12-23T03-06-33Z
+meanrand_0.99 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.2e-01",2026-12-23T03-06-33Z
+meanrand_0.99 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 1.9e-08, component 1.9e-02",2026-12-23T03-06-33Z
+meanrand_0.999 [rep] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.4e-01",2026-12-23T03-06-33Z
+meanrand_0.999 [rep] leaves 0 of the component at out,reg1_gap,PASS,"error 1.2e-08, component 1.8e-02",2026-12-23T03-06-33Z
+within_0.5 [rep] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 2.3e-09, component 3.4e-01",2026-12-23T03-06-33Z
+within_0.5 [rep] leaves 1 of the component at out,reg1_gap,PASS,"error 7.9e-09, component 2.9e-01",2026-12-23T03-06-33Z
+within_0.9 [rep] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 2.5e-09, component 3.2e-01",2026-12-23T03-06-33Z
+within_0.9 [rep] leaves 1 of the component at out,reg1_gap,PASS,"error 1.5e-08, component 6.5e-01",2026-12-23T03-06-33Z
+within_0.99 [rep] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 4.4e-09, component 3.2e-01",2026-12-23T03-06-33Z
+within_0.99 [rep] leaves 1 of the component at out,reg1_gap,PASS,"error 1.6e-08, component 7.3e-01",2026-12-23T03-06-33Z
+within_0.999 [rep] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 4.8e-09, component 3.5e-01",2026-12-23T03-06-33Z
+within_0.999 [rep] leaves 1 of the component at out,reg1_gap,PASS,"error 1.6e-08, component 7.5e-01",2026-12-23T03-06-33Z
+the 16384 fitting images [acc] are RB-9's,reg1_gap,PASS,16384 images,2026-12-23T03-06-33Z
+the faster fit repeats RB-9's [acc] exactly,reg1_gap,PASS,72 arrays,2026-12-23T03-06-33Z
+mean_0.25 [acc] leaves 0.75 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.6e-01",2026-12-23T03-06-33Z
+mean_0.25 [acc] leaves 0.75 of the component at out,reg1_gap,PASS,"error 2.7e-08, component 3.7e-02",2026-12-23T03-06-33Z
+mean_0.5 [acc] leaves 0.5 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.2e-01",2026-12-23T03-06-33Z
+mean_0.5 [acc] leaves 0.5 of the component at out,reg1_gap,PASS,"error 2.6e-08, component 2.9e-02",2026-12-23T03-06-33Z
+mean_0.75 [acc] leaves 0.25 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-33Z
+mean_0.75 [acc] leaves 0.25 of the component at out,reg1_gap,PASS,"error 2.6e-08, component 2.6e-02",2026-12-23T03-06-33Z
+mean_1 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.8e-08, component 1.1e-01",2026-12-23T03-06-33Z
+mean_1 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 2.6e-08, component 2.5e-02",2026-12-23T03-06-33Z
+meansub_0.5 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.2e-01",2026-12-23T03-06-33Z
+meansub_0.5 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 1.6e-08, component 1.3e-02",2026-12-23T03-06-33Z
+meansub_0.9 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.6e-08, component 1.2e-01",2026-12-23T03-06-33Z
+meansub_0.9 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 1.2e-08, component 1.6e-02",2026-12-23T03-06-33Z
+meansub_0.99 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.6e-08, component 1.5e-01",2026-12-23T03-06-33Z
+meansub_0.99 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 1.8e-08, component 2.6e-03",2026-12-23T03-06-33Z
+meansub_0.999 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 2.0e-08, component 1.4e-01",2026-12-23T03-06-33Z
+meansub_0.999 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 1.5e-08, component 2.4e-05",2026-12-23T03-06-33Z
+meanrand_0.5 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.1e-01",2026-12-23T03-06-33Z
+meanrand_0.5 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 2.5e-08, component 2.4e-02",2026-12-23T03-06-33Z
+meanrand_0.9 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.1e-01",2026-12-23T03-06-33Z
+meanrand_0.9 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 2.3e-08, component 2.3e-02",2026-12-23T03-06-33Z
+meanrand_0.99 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.2e-01",2026-12-23T03-06-33Z
+meanrand_0.99 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 1.8e-08, component 1.8e-02",2026-12-23T03-06-33Z
+meanrand_0.999 [acc] leaves 0 of the component at mlp4,reg1_gap,PASS,"error 1.7e-08, component 1.4e-01",2026-12-23T03-06-33Z
+meanrand_0.999 [acc] leaves 0 of the component at out,reg1_gap,PASS,"error 1.3e-08, component 2.1e-02",2026-12-23T03-06-33Z
+within_0.5 [acc] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 2.3e-09, component 3.5e-01",2026-12-23T03-06-33Z
+within_0.5 [acc] leaves 1 of the component at out,reg1_gap,PASS,"error 1.3e-08, component 2.0e-01",2026-12-23T03-06-33Z
+within_0.9 [acc] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 2.6e-09, component 3.2e-01",2026-12-23T03-06-33Z
+within_0.9 [acc] leaves 1 of the component at out,reg1_gap,PASS,"error 1.4e-08, component 6.6e-01",2026-12-23T03-06-33Z
+within_0.99 [acc] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 3.9e-09, component 3.2e-01",2026-12-23T03-06-33Z
+within_0.99 [acc] leaves 1 of the component at out,reg1_gap,PASS,"error 1.4e-08, component 7.7e-01",2026-12-23T03-06-33Z
+within_0.999 [acc] leaves 1 of the component at mlp4,reg1_gap,PASS,"error 4.9e-09, component 3.6e-01",2026-12-23T03-06-33Z
+within_0.999 [acc] leaves 1 of the component at out,reg1_gap,PASS,"error 1.6e-08, component 7.4e-01",2026-12-23T03-06-33Z
+every arm ran with all its hooks,reg1_gap,PASS,36,2026-12-23T03-06-33Z
+every arm saw every image,reg1_gap,PASS,,2026-12-23T03-06-33Z
+every step was probed at every site,reg1_gap,PASS,,2026-12-23T03-06-33Z
+repeated sweeps of an arm gave the same SSDC,reg1_gap,PASS,,2026-12-23T03-06-33Z
+forward grid is 14x14,supervised,PASS,14x14,2026-12-23T03-06-33Z
+APE floor finds the learned position embedding,supervised,PASS,vit.embeddings.position_embeddings,2026-12-23T03-06-33Z
+"first-layer numerics are TF32-level, as for every model in RB-1b (1e-04-2e-03)",supervised,PASS,3.3375e-04 (batch 256),2026-12-23T03-06-33Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),supervised,PASS,"['ViTLayer'], 12 blocks",2026-12-23T03-06-33Z
+each block's MLP norm runs exactly once per forward pass,supervised,PASS,12 calls for 12 blocks,2026-12-23T03-06-33Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",supervised,PASS,max rel. diff 1.1e-07 (float add order only; tolerance 1e-05); batch 256,2026-12-23T03-06-33Z
+a zero MLP-site edit leaves real blocks bit-identical,supervised,PASS,,2026-12-23T03-06-33Z
+cached replay reproduces streamed evaluate_ssdc [baseline],supervised,PASS,max |delta| 0.00e+00,2026-12-23T03-06-33Z
+cached replay reproduces streamed evaluate_ssdc [floor],supervised,PASS,max |delta| 0.00e+00,2026-12-23T03-06-33Z
+cached replay reproduces streamed top-1 on the first 512 images,supervised,PASS,0 images differ,2026-12-23T03-06-33Z
+intact SSDC equals RB-9's,supervised,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+our RPI sweep gives the repo's SSDC,supervised,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+SSDC with RB-9's fit equals RB-9's,supervised,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+baseline top-1 equals RB-9's on every image,supervised,PASS,81.16 vs 81.16,2026-12-23T03-06-33Z
+floor top-1 equals RB-9's on every image,supervised,PASS,24.12 vs 24.12,2026-12-23T03-06-33Z
+rb9_full_mean top-1 equals RB-9's on every image,supervised,PASS,28.16 vs 28.16,2026-12-23T03-06-33Z
+rb9_full_offset top-1 equals RB-9's on every image,supervised,PASS,65.58 vs 65.58,2026-12-23T03-06-33Z
+the 16384 fitting images [rep] are RB-9's,supervised,PASS,16384 images,2026-12-23T03-06-33Z
+the faster fit repeats RB-9's [rep] exactly,supervised,PASS,75 arrays,2026-12-23T03-06-33Z
+mean_0.25 [rep] leaves 0.75 of the component at mlp4,supervised,PASS,"error 2.4e-08, component 1.5e-01",2026-12-23T03-06-33Z
+mean_0.25 [rep] leaves 0.75 of the component at out,supervised,PASS,"error 2.2e-08, component 3.6e-02",2026-12-23T03-06-33Z
+mean_0.5 [rep] leaves 0.5 of the component at mlp4,supervised,PASS,"error 2.4e-08, component 1.2e-02",2026-12-23T03-06-33Z
+mean_0.5 [rep] leaves 0.5 of the component at out,supervised,PASS,"error 2.2e-08, component 2.3e-02",2026-12-23T03-06-33Z
+mean_0.75 [rep] leaves 0.25 of the component at mlp4,supervised,PASS,"error 2.4e-08, component 5.8e-03",2026-12-23T03-06-33Z
+mean_0.75 [rep] leaves 0.25 of the component at out,supervised,PASS,"error 2.2e-08, component 1.7e-02",2026-12-23T03-06-33Z
+mean_1 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 2.3e-08, component 4.8e-03",2026-12-23T03-06-33Z
+mean_1 [rep] leaves 0 of the component at out,supervised,PASS,"error 2.2e-08, component 1.3e-02",2026-12-23T03-06-33Z
+meansub_0.5 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 1.5e-08, component 7.7e-04",2026-12-23T03-06-33Z
+meansub_0.5 [rep] leaves 0 of the component at out,supervised,PASS,"error 1.8e-08, component 1.9e-04",2026-12-23T03-06-33Z
+meansub_0.9 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 2.1e-08, component 3.4e-05",2026-12-23T03-06-33Z
+meansub_0.9 [rep] leaves 0 of the component at out,supervised,PASS,"error 2.3e-08, component 5.2e-06",2026-12-23T03-06-33Z
+meansub_0.99 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 2.2e-08, component 2.6e-05",2026-12-23T03-06-33Z
+meansub_0.99 [rep] leaves 0 of the component at out,supervised,PASS,"error 2.3e-08, component 5.9e-07",2026-12-23T03-06-33Z
+meansub_0.999 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 2.2e-08, component 1.1e-05",2026-12-23T03-06-33Z
+meansub_0.999 [rep] leaves 0 of the component at out,supervised,PASS,"error 2.0e-08, component 9.6e-08",2026-12-23T03-06-33Z
+meanrand_0.5 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 2.3e-08, component 4.5e-03",2026-12-23T03-06-33Z
+meanrand_0.5 [rep] leaves 0 of the component at out,supervised,PASS,"error 1.6e-08, component 9.5e-03",2026-12-23T03-06-33Z
+meanrand_0.9 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 2.1e-08, component 4.1e-03",2026-12-23T03-06-33Z
+meanrand_0.9 [rep] leaves 0 of the component at out,supervised,PASS,"error 1.4e-08, component 4.9e-03",2026-12-23T03-06-33Z
+meanrand_0.99 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 1.7e-08, component 2.8e-03",2026-12-23T03-06-33Z
+meanrand_0.99 [rep] leaves 0 of the component at out,supervised,PASS,"error 1.3e-08, component 1.1e-03",2026-12-23T03-06-33Z
+meanrand_0.999 [rep] leaves 0 of the component at mlp4,supervised,PASS,"error 1.5e-08, component 1.7e-03",2026-12-23T03-06-33Z
+meanrand_0.999 [rep] leaves 0 of the component at out,supervised,PASS,"error 1.5e-08, component 4.6e-04",2026-12-23T03-06-33Z
+within_0.5 [rep] leaves 1 of the component at mlp4,supervised,PASS,"error 3.9e-09, component 4.0e-01",2026-12-23T03-06-33Z
+within_0.5 [rep] leaves 1 of the component at out,supervised,PASS,"error 8.6e-09, component 8.9e-01",2026-12-23T03-06-33Z
+within_0.9 [rep] leaves 1 of the component at mlp4,supervised,PASS,"error 3.8e-09, component 4.1e-01",2026-12-23T03-06-33Z
+within_0.9 [rep] leaves 1 of the component at out,supervised,PASS,"error 1.0e-08, component 8.7e-01",2026-12-23T03-06-33Z
+within_0.99 [rep] leaves 1 of the component at mlp4,supervised,PASS,"error 5.1e-09, component 4.3e-01",2026-12-23T03-06-33Z
+within_0.99 [rep] leaves 1 of the component at out,supervised,PASS,"error 1.0e-08, component 8.7e-01",2026-12-23T03-06-33Z
+within_0.999 [rep] leaves 1 of the component at mlp4,supervised,PASS,"error 8.2e-09, component 4.4e-01",2026-12-23T03-06-33Z
+within_0.999 [rep] leaves 1 of the component at out,supervised,PASS,"error 1.6e-08, component 8.7e-01",2026-12-23T03-06-33Z
+the 16384 fitting images [acc] are RB-9's,supervised,PASS,16384 images,2026-12-23T03-06-33Z
+the faster fit repeats RB-9's [acc] exactly,supervised,PASS,75 arrays,2026-12-23T03-06-33Z
+mean_0.25 [acc] leaves 0.75 of the component at mlp4,supervised,PASS,"error 2.4e-08, component 1.4e-01",2026-12-23T03-06-33Z
+mean_0.25 [acc] leaves 0.75 of the component at out,supervised,PASS,"error 2.3e-08, component 3.6e-02",2026-12-23T03-06-33Z
+mean_0.5 [acc] leaves 0.5 of the component at mlp4,supervised,PASS,"error 2.4e-08, component 1.1e-02",2026-12-23T03-06-33Z
+mean_0.5 [acc] leaves 0.5 of the component at out,supervised,PASS,"error 2.2e-08, component 2.0e-02",2026-12-23T03-06-33Z
+mean_0.75 [acc] leaves 0.25 of the component at mlp4,supervised,PASS,"error 2.3e-08, component 5.6e-03",2026-12-23T03-06-33Z
+mean_0.75 [acc] leaves 0.25 of the component at out,supervised,PASS,"error 2.2e-08, component 1.7e-02",2026-12-23T03-06-33Z
+mean_1 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 2.3e-08, component 4.5e-03",2026-12-23T03-06-33Z
+mean_1 [acc] leaves 0 of the component at out,supervised,PASS,"error 2.2e-08, component 1.4e-02",2026-12-23T03-06-33Z
+meansub_0.5 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 1.5e-08, component 1.1e-03",2026-12-23T03-06-33Z
+meansub_0.5 [acc] leaves 0 of the component at out,supervised,PASS,"error 2.0e-08, component 1.0e-05",2026-12-23T03-06-33Z
+meansub_0.9 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 2.0e-08, component 3.3e-05",2026-12-23T03-06-33Z
+meansub_0.9 [acc] leaves 0 of the component at out,supervised,PASS,"error 2.3e-08, component 7.0e-06",2026-12-23T03-06-33Z
+meansub_0.99 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 2.2e-08, component 2.4e-05",2026-12-23T03-06-33Z
+meansub_0.99 [acc] leaves 0 of the component at out,supervised,PASS,"error 2.2e-08, component 5.1e-07",2026-12-23T03-06-33Z
+meansub_0.999 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 2.2e-08, component 1.1e-05",2026-12-23T03-06-33Z
+meansub_0.999 [acc] leaves 0 of the component at out,supervised,PASS,"error 2.0e-08, component 9.4e-08",2026-12-23T03-06-33Z
+meanrand_0.5 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 2.3e-08, component 4.4e-03",2026-12-23T03-06-33Z
+meanrand_0.5 [acc] leaves 0 of the component at out,supervised,PASS,"error 1.8e-08, component 1.2e-02",2026-12-23T03-06-33Z
+meanrand_0.9 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 2.1e-08, component 4.0e-03",2026-12-23T03-06-33Z
+meanrand_0.9 [acc] leaves 0 of the component at out,supervised,PASS,"error 1.4e-08, component 6.1e-03",2026-12-23T03-06-33Z
+meanrand_0.99 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 1.8e-08, component 2.9e-03",2026-12-23T03-06-33Z
+meanrand_0.99 [acc] leaves 0 of the component at out,supervised,PASS,"error 1.4e-08, component 7.1e-04",2026-12-23T03-06-33Z
+meanrand_0.999 [acc] leaves 0 of the component at mlp4,supervised,PASS,"error 1.5e-08, component 1.6e-03",2026-12-23T03-06-33Z
+meanrand_0.999 [acc] leaves 0 of the component at out,supervised,PASS,"error 1.4e-08, component 4.9e-04",2026-12-23T03-06-33Z
+within_0.5 [acc] leaves 1 of the component at mlp4,supervised,PASS,"error 4.0e-09, component 4.2e-01",2026-12-23T03-06-33Z
+within_0.5 [acc] leaves 1 of the component at out,supervised,PASS,"error 3.5e-09, component 8.9e-01",2026-12-23T03-06-33Z
+within_0.9 [acc] leaves 1 of the component at mlp4,supervised,PASS,"error 4.2e-09, component 4.1e-01",2026-12-23T03-06-33Z
+within_0.9 [acc] leaves 1 of the component at out,supervised,PASS,"error 1.1e-08, component 8.6e-01",2026-12-23T03-06-33Z
+within_0.99 [acc] leaves 1 of the component at mlp4,supervised,PASS,"error 5.1e-09, component 4.3e-01",2026-12-23T03-06-33Z
+within_0.99 [acc] leaves 1 of the component at out,supervised,PASS,"error 1.2e-08, component 8.7e-01",2026-12-23T03-06-33Z
+within_0.999 [acc] leaves 1 of the component at mlp4,supervised,PASS,"error 8.2e-09, component 4.4e-01",2026-12-23T03-06-33Z
+within_0.999 [acc] leaves 1 of the component at out,supervised,PASS,"error 1.6e-08, component 8.7e-01",2026-12-23T03-06-33Z
+every arm ran with all its hooks,supervised,PASS,37,2026-12-23T03-06-33Z
+every arm saw every image,supervised,PASS,,2026-12-23T03-06-33Z
+every step was probed at every site,supervised,PASS,,2026-12-23T03-06-33Z
+repeated sweeps of an arm gave the same SSDC,supervised,PASS,,2026-12-23T03-06-33Z
+forward grid is 14x14,sam,PASS,14x14,2026-12-23T03-06-33Z
+APE floor finds the learned position embedding,sam,PASS,pos_embed,2026-12-23T03-06-33Z
+"first-layer numerics are TF32-level, as for every model in RB-1b (1e-04-2e-03)",sam,PASS,3.4938e-04 (batch 256),2026-12-23T03-06-33Z
+every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer),sam,PASS,"['Block'], 12 blocks",2026-12-23T03-06-33Z
+each block's MLP norm runs exactly once per forward pass,sam,PASS,12 calls for 12 blocks,2026-12-23T03-06-33Z
+"on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",sam,PASS,max rel. diff 6.9e-08 (float add order only; tolerance 1e-05); batch 256,2026-12-23T03-06-33Z
+a zero MLP-site edit leaves real blocks bit-identical,sam,PASS,,2026-12-23T03-06-33Z
+cached replay reproduces streamed evaluate_ssdc [baseline],sam,PASS,max |delta| 0.00e+00,2026-12-23T03-06-33Z
+cached replay reproduces streamed evaluate_ssdc [floor],sam,PASS,max |delta| 0.00e+00,2026-12-23T03-06-33Z
+cached replay reproduces streamed top-1 on the first 512 images,sam,PASS,0 images differ,2026-12-23T03-06-33Z
+intact SSDC equals RB-9's,sam,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+our RPI sweep gives the repo's SSDC,sam,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+SSDC with RB-9's fit equals RB-9's,sam,PASS,max |delta| 0.0e+00,2026-12-23T03-06-33Z
+baseline top-1 equals RB-9's on every image,sam,PASS,81.24 vs 81.24,2026-12-23T03-06-33Z
+floor top-1 equals RB-9's on every image,sam,PASS,39.14 vs 39.14,2026-12-23T03-06-33Z
+rb9_full_mean top-1 equals RB-9's on every image,sam,PASS,43.90 vs 43.90,2026-12-23T03-06-33Z
+rb9_full_offset top-1 equals RB-9's on every image,sam,PASS,76.08 vs 76.08,2026-12-23T03-06-33Z
+the 16384 fitting images [rep] are RB-9's,sam,PASS,16384 images,2026-12-23T03-06-33Z
+the faster fit repeats RB-9's [rep] exactly,sam,PASS,75 arrays,2026-12-23T03-06-33Z
+mean_0.25 [rep] leaves 0.75 of the component at mlp4,sam,PASS,"error 2.3e-08, component 1.5e-01",2026-12-23T03-06-33Z
+mean_0.25 [rep] leaves 0.75 of the component at out,sam,PASS,"error 1.9e-08, component 6.4e-03",2026-12-23T03-06-33Z
+mean_0.5 [rep] leaves 0.5 of the component at mlp4,sam,PASS,"error 2.3e-08, component 1.2e-02",2026-12-23T03-06-33Z
+mean_0.5 [rep] leaves 0.5 of the component at out,sam,PASS,"error 1.9e-08, component 3.3e-03",2026-12-23T03-06-33Z
+mean_0.75 [rep] leaves 0.25 of the component at mlp4,sam,PASS,"error 2.2e-08, component 4.0e-03",2026-12-23T03-06-33Z
+mean_0.75 [rep] leaves 0.25 of the component at out,sam,PASS,"error 1.9e-08, component 1.6e-03",2026-12-23T03-06-33Z
+mean_1 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 3.0e-03",2026-12-23T03-06-33Z
+mean_1 [rep] leaves 0 of the component at out,sam,PASS,"error 1.9e-08, component 1.3e-03",2026-12-23T03-06-33Z
+meansub_0.5 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 1.6e-08, component 8.2e-04",2026-12-23T03-06-33Z
+meansub_0.5 [rep] leaves 0 of the component at out,sam,PASS,"error 2.1e-08, component 3.3e-05",2026-12-23T03-06-33Z
+meansub_0.9 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.0e-08, component 1.1e-04",2026-12-23T03-06-33Z
+meansub_0.9 [rep] leaves 0 of the component at out,sam,PASS,"error 2.3e-08, component 3.9e-06",2026-12-23T03-06-33Z
+meansub_0.99 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 2.4e-05",2026-12-23T03-06-33Z
+meansub_0.99 [rep] leaves 0 of the component at out,sam,PASS,"error 2.0e-08, component 4.1e-07",2026-12-23T03-06-33Z
+meansub_0.999 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 1.5e-05",2026-12-23T03-06-33Z
+meansub_0.999 [rep] leaves 0 of the component at out,sam,PASS,"error 1.6e-08, component 1.6e-07",2026-12-23T03-06-33Z
+meanrand_0.5 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 3.0e-03",2026-12-23T03-06-33Z
+meanrand_0.5 [rep] leaves 0 of the component at out,sam,PASS,"error 1.9e-08, component 8.5e-04",2026-12-23T03-06-33Z
+meanrand_0.9 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 2.9e-03",2026-12-23T03-06-33Z
+meanrand_0.9 [rep] leaves 0 of the component at out,sam,PASS,"error 2.0e-08, component 2.1e-04",2026-12-23T03-06-33Z
+meanrand_0.99 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 2.0e-08, component 2.4e-03",2026-12-23T03-06-33Z
+meanrand_0.99 [rep] leaves 0 of the component at out,sam,PASS,"error 2.0e-08, component 1.8e-05",2026-12-23T03-06-33Z
+meanrand_0.999 [rep] leaves 0 of the component at mlp4,sam,PASS,"error 1.7e-08, component 1.7e-03",2026-12-23T03-06-33Z
+meanrand_0.999 [rep] leaves 0 of the component at out,sam,PASS,"error 2.2e-08, component 7.0e-06",2026-12-23T03-06-33Z
+within_0.5 [rep] leaves 1 of the component at mlp4,sam,PASS,"error 3.1e-09, component 5.3e-01",2026-12-23T03-06-33Z
+within_0.5 [rep] leaves 1 of the component at out,sam,PASS,"error 7.3e-09, component 4.2e-01",2026-12-23T03-06-33Z
+within_0.9 [rep] leaves 1 of the component at mlp4,sam,PASS,"error 3.4e-09, component 5.7e-01",2026-12-23T03-06-33Z
+within_0.9 [rep] leaves 1 of the component at out,sam,PASS,"error 1.2e-08, component 5.0e-01",2026-12-23T03-06-33Z
+within_0.99 [rep] leaves 1 of the component at mlp4,sam,PASS,"error 5.7e-09, component 5.2e-01",2026-12-23T03-06-33Z
+within_0.99 [rep] leaves 1 of the component at out,sam,PASS,"error 1.3e-08, component 4.6e-01",2026-12-23T03-06-33Z
+within_0.999 [rep] leaves 1 of the component at mlp4,sam,PASS,"error 6.4e-09, component 5.3e-01",2026-12-23T03-06-33Z
+within_0.999 [rep] leaves 1 of the component at out,sam,PASS,"error 1.4e-08, component 4.0e-01",2026-12-23T03-06-33Z
+the 16384 fitting images [acc] are RB-9's,sam,PASS,16384 images,2026-12-23T03-06-33Z
+the faster fit repeats RB-9's [acc] exactly,sam,PASS,75 arrays,2026-12-23T03-06-33Z
+mean_0.25 [acc] leaves 0.75 of the component at mlp4,sam,PASS,"error 2.4e-08, component 1.5e-01",2026-12-23T03-06-33Z
+mean_0.25 [acc] leaves 0.75 of the component at out,sam,PASS,"error 1.9e-08, component 6.7e-03",2026-12-23T03-06-33Z
+mean_0.5 [acc] leaves 0.5 of the component at mlp4,sam,PASS,"error 2.3e-08, component 1.2e-02",2026-12-23T03-06-33Z
+mean_0.5 [acc] leaves 0.5 of the component at out,sam,PASS,"error 1.9e-08, component 3.5e-03",2026-12-23T03-06-33Z
+mean_0.75 [acc] leaves 0.25 of the component at mlp4,sam,PASS,"error 2.2e-08, component 4.0e-03",2026-12-23T03-06-33Z
+mean_0.75 [acc] leaves 0.25 of the component at out,sam,PASS,"error 1.9e-08, component 1.7e-03",2026-12-23T03-06-33Z
+mean_1 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 3.0e-03",2026-12-23T03-06-33Z
+mean_1 [acc] leaves 0 of the component at out,sam,PASS,"error 1.9e-08, component 1.4e-03",2026-12-23T03-06-33Z
+meansub_0.5 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 1.6e-08, component 1.1e-03",2026-12-23T03-06-33Z
+meansub_0.5 [acc] leaves 0 of the component at out,sam,PASS,"error 1.9e-08, component 3.7e-05",2026-12-23T03-06-33Z
+meansub_0.9 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.0e-08, component 1.2e-04",2026-12-23T03-06-33Z
+meansub_0.9 [acc] leaves 0 of the component at out,sam,PASS,"error 2.3e-08, component 4.1e-06",2026-12-23T03-06-33Z
+meansub_0.99 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 2.3e-05",2026-12-23T03-06-33Z
+meansub_0.99 [acc] leaves 0 of the component at out,sam,PASS,"error 2.0e-08, component 3.8e-07",2026-12-23T03-06-33Z
+meansub_0.999 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 1.5e-05",2026-12-23T03-06-33Z
+meansub_0.999 [acc] leaves 0 of the component at out,sam,PASS,"error 1.7e-08, component 1.6e-07",2026-12-23T03-06-33Z
+meanrand_0.5 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.2e-08, component 3.0e-03",2026-12-23T03-06-33Z
+meanrand_0.5 [acc] leaves 0 of the component at out,sam,PASS,"error 1.9e-08, component 9.1e-04",2026-12-23T03-06-33Z
+meanrand_0.9 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.3e-08, component 2.9e-03",2026-12-23T03-06-33Z
+meanrand_0.9 [acc] leaves 0 of the component at out,sam,PASS,"error 2.0e-08, component 2.1e-04",2026-12-23T03-06-33Z
+meanrand_0.99 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 2.0e-08, component 2.3e-03",2026-12-23T03-06-33Z
+meanrand_0.99 [acc] leaves 0 of the component at out,sam,PASS,"error 2.0e-08, component 2.2e-05",2026-12-23T03-06-33Z
+meanrand_0.999 [acc] leaves 0 of the component at mlp4,sam,PASS,"error 1.8e-08, component 1.8e-03",2026-12-23T03-06-33Z
+meanrand_0.999 [acc] leaves 0 of the component at out,sam,PASS,"error 2.1e-08, component 7.5e-06",2026-12-23T03-06-33Z
+within_0.5 [acc] leaves 1 of the component at mlp4,sam,PASS,"error 2.7e-09, component 5.3e-01",2026-12-23T03-06-33Z
+within_0.5 [acc] leaves 1 of the component at out,sam,PASS,"error 8.3e-09, component 4.3e-01",2026-12-23T03-06-33Z
+within_0.9 [acc] leaves 1 of the component at mlp4,sam,PASS,"error 3.3e-09, component 5.7e-01",2026-12-23T03-06-33Z
+within_0.9 [acc] leaves 1 of the component at out,sam,PASS,"error 1.1e-08, component 5.0e-01",2026-12-23T03-06-33Z
+within_0.99 [acc] leaves 1 of the component at mlp4,sam,PASS,"error 5.9e-09, component 5.2e-01",2026-12-23T03-06-33Z
+within_0.99 [acc] leaves 1 of the component at out,sam,PASS,"error 1.3e-08, component 4.5e-01",2026-12-23T03-06-33Z
+within_0.999 [acc] leaves 1 of the component at mlp4,sam,PASS,"error 6.3e-09, component 5.3e-01",2026-12-23T03-06-33Z
+within_0.999 [acc] leaves 1 of the component at out,sam,PASS,"error 1.4e-08, component 4.0e-01",2026-12-23T03-06-33Z
+every arm ran with all its hooks,sam,PASS,37,2026-12-23T03-06-33Z
+every arm saw every image,sam,PASS,,2026-12-23T03-06-33Z
+every step was probed at every site,sam,PASS,,2026-12-23T03-06-33Z
+repeated sweeps of an arm gave the same SSDC,sam,PASS,,2026-12-23T03-06-33Z
+the rules are the ones stored before the first measurement,reg1_gap,PASS,,2026-12-23T03-06-33Z
+the rules are the ones stored before the first measurement,supervised,PASS,,2026-12-23T03-06-33Z
+the rules are the ones stored before the first measurement,sam,PASS,,2026-12-23T03-06-33Z
+CUDA available,env,PASS,,2026-12-23T07-53-07Z
+torch is 2.10.0+cu128,env,PASS,2.10.0+cu128,2026-12-23T07-53-07Z
+PyTorch reports cuDNN 91002 (9.10.2),env,PASS,91002,2026-12-23T07-53-07Z
+every loaded libcudnn file comes from this environment's nvidia/cudnn folder,env,PASS,libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910),2026-12-23T07-53-07Z
+the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13),env,PASS,{'nvidia-cudnn-cu12': '9.10.2.21'},2026-12-23T07-53-07Z
+TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0),env,PASS,"{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",2026-12-23T07-53-07Z
+imported metric satisfies its unit test,repo-metric,PASS,+1.000/-1.000/-0.005,2026-12-23T07-53-07Z
+w8_partA_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 be01ed6297ef819a... (expected be01ed6297ef819a...),2026-12-23T07-53-07Z
+w8_partC_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 bf895274486dfaa9... (expected bf895274486dfaa9...),2026-12-23T07-53-07Z
+w8_perimage_small.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),small,PASS,sha256 b9f6a3833766b736... (expected b9f6a3833766b736...),2026-12-23T07-53-07Z
+w8_partA_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 da5ae49a2abc21aa... (expected da5ae49a2abc21aa...),2026-12-23T07-53-07Z
+w8_partC_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 8b5641235e05b20b... (expected 8b5641235e05b20b...),2026-12-23T07-53-07Z
+w8_perimage_reg1_gap.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),reg1_gap,PASS,sha256 10310f0c0109d65f... (expected 10310f0c0109d65f...),2026-12-23T07-53-07Z
+w8_partA_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 679d30cbd1b8873d... (expected 679d30cbd1b8873d...),2026-12-23T07-53-07Z
+w8_partC_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 c0d4b9fec550b334... (expected c0d4b9fec550b334...),2026-12-23T07-53-07Z
+w8_perimage_rope_ape.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run),rope_ape,PASS,sha256 73bae58e5d02d103... (expected 73bae58e5d02d103...),2026-12-23T07-53-07Z
+RB-0 parts needed by RB-8 are present and complete,small,PASS,"A=complete, C=complete",2026-12-23T07-53-07Z
+RB-0 parts needed by RB-8 are present and complete,reg1_gap,PASS,"A=complete, C=complete",2026-12-23T07-53-07Z
+RB-0 parts needed by RB-8 are present and complete,rope_ape,PASS,"A=complete, C=complete",2026-12-23T07-53-07Z
+committed W1b file found and is the expected one (sha256),W1b,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/w1b/w1b_floors_2026-09-09T07-55-22Z.json sha256 cd776ee5f8e62d92...,2026-12-23T07-53-07Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),supervised,PASS,w7/w7ape_supervised_2026-09-24T18-12-56Z.json; w7/perimage/ape_supervised_correct.npz,2026-12-23T07-53-07Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),augreg,PASS,w7/w7ape_augreg_2026-09-24T18-12-56Z.json; w7/perimage/ape_augreg_correct.npz,2026-12-23T07-53-07Z
+committed W7 APE files (results + per-image) found and are the expected ones (sha256),sam,PASS,w7/w7ape_sam_MERGED.json; w7/perimage/ape_sam_correct.npz,2026-12-23T07-53-07Z
+"SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",data,PASS,benjamin-paine/imagenet-1k-256x256,2026-12-23T07-53-07Z
+"top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",data,PASS,ILSVRC/imagenet-1k,2026-12-23T07-53-07Z
+mean erasure: every slot's mean equals the average over slots,edit-algebra,PASS,,2026-12-23T07-53-07Z
+mean+scale erasure: equal slot means and equal slot spread,edit-algebra,PASS,spread range 104.0862-104.0862,2026-12-23T07-53-07Z
+subspace erasure removes >= 99% of the positional component's energy,edit-algebra,PASS,r=15 of 32; energy left 1.78e-30,2026-12-23T07-53-07Z
+"random subspace: orthonormal, same dimension as the positional subspace, reproducible",edit-algebra,PASS,,2026-12-23T07-53-07Z
+"random-subspace control leaves most of the positional component (it is a control, not an erasure)",edit-algebra,PASS,energy left 0.529,2026-12-23T07-53-07Z
+scramble: slot p carries slot pi(p)'s component; pi has no fixed point,edit-algebra,PASS,,2026-12-23T07-53-07Z
+derangement is reproducible,edit-algebra,PASS,,2026-12-23T07-53-07Z
+"edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",edit-algebra,PASS,,2026-12-23T07-53-07Z
+edit hook removed on exit,edit-algebra,PASS,,2026-12-23T07-53-07Z
+Part A: no positional component gives bias-corrected PVF ~ 0,partA-algebra,PASS,"raw 0.0002, corrected +0.00001",2026-12-23T07-53-07Z
+Part A: bias-corrected PVF recovers the true value; row / column split is right,partA-algebra,PASS,"PVF 0.6165 vs 0.6156; row 1.000, col 1.000",2026-12-23T07-53-07Z
+"AllEdit: the listed blocks are edited, the others are not, one hook per block",edit-algebra,PASS,,2026-12-23T07-53-07Z
+AllEdit hooks removed on exit,edit-algebra,PASS,,2026-12-23T07-53-07Z
+"offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",edit-algebra,PASS,,2026-12-23T07-53-07Z
+"MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T07-53-07Z
+"MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.9e-16,2026-12-23T07-53-07Z
+MLP-site edit with a zero component leaves a EvaBlock bit-identical,edit-algebra,PASS,,2026-12-23T07-53-07Z
+MLP-site hooks removed on exit (EvaBlock),edit-algebra,PASS,,2026-12-23T07-53-07Z
+"MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.8e-16,2026-12-23T07-53-07Z
+"MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.0e-16,2026-12-23T07-53-07Z
+MLP-site edit with a zero component leaves a Block bit-identical,edit-algebra,PASS,,2026-12-23T07-53-07Z
+MLP-site hooks removed on exit (Block),edit-algebra,PASS,,2026-12-23T07-53-07Z
+"MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 2.0e-16,2026-12-23T07-53-07Z
+"MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",edit-algebra,PASS,rel. diff 1.7e-16,2026-12-23T07-53-07Z
+MLP-site edit with a zero component leaves a ViTLayer bit-identical,edit-algebra,PASS,,2026-12-23T07-53-07Z
+MLP-site hooks removed on exit (ViTLayer),edit-algebra,PASS,,2026-12-23T07-53-07Z
+"AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",edit-algebra,PASS,rel. diff 2.0e-16; 9 hooks,2026-12-23T07-53-07Z
+"site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",edit-algebra,PASS,,2026-12-23T07-53-07Z
+"per-image RPI moves whole tokens, in a different order for every image",checks,PASS,,2026-12-23T07-53-07Z
+mean_0.5 leaves half of the component,checks,PASS,,2026-12-23T07-53-07Z
+mean_1 and offset_1 have RB-9's parameters,checks,PASS,,2026-12-23T07-53-07Z
+"meansub: equal slot means, nothing left along the removed directions",checks,PASS,,2026-12-23T07-53-07Z
+meansub removes the fewest directions that hold the share,checks,PASS,11 of 32,2026-12-23T07-53-07Z
+"meanrand: orthonormal, same rank as meansub, equal slot means",checks,PASS,,2026-12-23T07-53-07Z
+meanrand draws one fixed subspace per site,checks,PASS,,2026-12-23T07-53-07Z
+within keeps the slot means and is meansub once they are removed,checks,PASS,,2026-12-23T07-53-07Z
+"meansub at the MLP input, EvaBlock",checks,PASS,rel. diff 1.6e-16,2026-12-23T07-53-07Z
+"meanrand at the MLP input, EvaBlock",checks,PASS,rel. diff 9.4e-17,2026-12-23T07-53-07Z
+"within at the MLP input, EvaBlock",checks,PASS,rel. diff 2.0e-16,2026-12-23T07-53-07Z
+"hooks removed, EvaBlock",checks,PASS,,2026-12-23T07-53-07Z
+"meansub at the MLP input, Block",checks,PASS,rel. diff 1.6e-16,2026-12-23T07-53-07Z
+"meanrand at the MLP input, Block",checks,PASS,rel. diff 9.3e-17,2026-12-23T07-53-07Z
+"within at the MLP input, Block",checks,PASS,rel. diff 1.0e-16,2026-12-23T07-53-07Z
+"hooks removed, Block",checks,PASS,,2026-12-23T07-53-07Z
+"meansub at the MLP input, ViTLayer",checks,PASS,rel. diff 1.7e-16,2026-12-23T07-53-07Z
+"meanrand at the MLP input, ViTLayer",checks,PASS,rel. diff 9.4e-17,2026-12-23T07-53-07Z
+"within at the MLP input, ViTLayer",checks,PASS,rel. diff 1.0e-16,2026-12-23T07-53-07Z
+"hooks removed, ViTLayer",checks,PASS,,2026-12-23T07-53-07Z
+meansub at six sites of a three-block model,checks,PASS,rel. diff 6.4e-16,2026-12-23T07-53-07Z
+RB-9 result files found,small,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T07-53-07Z
+"RB-9 result is complete, with the same configuration",small,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [rep] is the one its result used (sha256),small,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [acc] is the one its result used (sha256),small,PASS,,2026-12-23T07-53-07Z
+RB-9 result files found,reg1_gap,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T07-53-07Z
+"RB-9 result is complete, with the same configuration",reg1_gap,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [rep] is the one its result used (sha256),reg1_gap,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [acc] is the one its result used (sha256),reg1_gap,PASS,,2026-12-23T07-53-07Z
+RB-9 result files found,rope_ape,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T07-53-07Z
+"RB-9 result is complete, with the same configuration",rope_ape,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [rep] is the one its result used (sha256),rope_ape,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [acc] is the one its result used (sha256),rope_ape,PASS,,2026-12-23T07-53-07Z
+RB-9 result files found,supervised,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T07-53-07Z
+"RB-9 result is complete, with the same configuration",supervised,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [rep] is the one its result used (sha256),supervised,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [acc] is the one its result used (sha256),supervised,PASS,,2026-12-23T07-53-07Z
+RB-9 result files found,augreg,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T07-53-07Z
+"RB-9 result is complete, with the same configuration",augreg,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [rep] is the one its result used (sha256),augreg,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [acc] is the one its result used (sha256),augreg,PASS,,2026-12-23T07-53-07Z
+RB-9 result files found,sam,PASS,/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9,2026-12-23T07-53-07Z
+"RB-9 result is complete, with the same configuration",sam,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [rep] is the one its result used (sha256),sam,PASS,,2026-12-23T07-53-07Z
+RB-9 fit [acc] is the one its result used (sha256),sam,PASS,,2026-12-23T07-53-07Z
+the rules are the ones stored before the first measurement,small,PASS,,2026-12-23T07-53-07Z
+the rules are the ones stored before the first measurement,reg1_gap,PASS,,2026-12-23T07-53-07Z
+the rules are the ones stored before the first measurement,rope_ape,PASS,,2026-12-23T07-53-07Z
+the rules are the ones stored before the first measurement,supervised,PASS,,2026-12-23T07-53-07Z
+the rules are the ones stored before the first measurement,augreg,PASS,,2026-12-23T07-53-07Z
+the rules are the ones stored before the first measurement,sam,PASS,,2026-12-23T07-53-07Z
