@@ -115,7 +115,7 @@ The same for the heads that read the prefix token (CLS, or the register on reg1-
 - **The 224 px position heads of naver ViT-B and ViT-S do not carry over to 448 px.** With the pooled head they keep 14 to 36% of their 224 px tracking, and their CLS heads fail as well. The five APE models keep at least 83% with the pooled head.
 - reg1-gap depends on the readout. Its pooled head keeps 32 to 39%, its register head 77 to 80%. DINOv3 keeps tracking with both, and its CLS head overshoots. The RoPE+APE model keeps rows and loses columns.
 - Pooled heads trained at 448 px follow the move on every model, so the features still hold the position in a form that the old head cannot read. ViT-S loses some columns even then.
-- **The reason is open.** At 448 px the position code differs in two ways at once. The naver models count rotations in patches, while reg1-gap, DINOv3 and the interpolated APE tables stretch with the image. So naver ViT-B against DeiT-III changes the scaling and the encoding together, although they share a training recipe. Stretching alone does not explain reg1-gap's pooled head, which drops about as much as naver ViT-B's. The control is to change only the scaling inside one model.
+- At 448 px scaling and encoding change together. The naver models count rotations in patches, while reg1-gap, DINOv3 and the interpolated APE tables stretch with the image. [Changing only the scaling](#rotation-scaling-inside-one-model) shows how much of the drop it explains.
 - Segmentation hardly notices the change of size: the 224 heads are 0.1 to 3.4 mIoU below the ones trained at 448 px.
 
 Recovery is weaker at 448 px (heads trained at 448 px):
@@ -146,18 +146,71 @@ Recovery is weaker at 448 px (heads trained at 448 px):
 | APE-B (DeiT-III) | 94.4 ± 0.4 | 68.4 ± 0.4 |  |  |
 | APE-B (DINO) | 96.2 ± 0.2 | 90.9 ± 0.3 |  |  |
 
+## Rotation scaling inside one model
+
+At 448 px the naver models take 28 patch steps where they took 14 at 224 px. Here the same model gets half steps, so its positions cover the 224 px range again. reg1-gap already stretches with the image, so it gets the reverse: full patch steps. Weights, images and patches stay the same. The [design and the reading rule](../../../../project_code/src/dense_prediction/README.md#rotation-scaling-inside-one-model-fixed-on-23-december-2026-before-its-first-run) were fixed before the run. ViT-B's two old heads are the exception, because [PR 16](../rope_scale/README.md) had already scored them.
+
+**On naver ViT-B and ViT-S, scaling explains a large part of the drop, but not all of it.** With half steps the frozen 224 head gets the rows back and falls short on the columns. A new head passes on both.
+
+Tracking in %, rows / columns, for the pooled heads. "Needed" is two thirds of what the 224 head follows at 224 px.
+
+| Model | Needed | 224 head, normal | 224 head, rescaled | 224 head, rows only | 224 head, columns only | New head, rescaled | 448 head, normal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RoPE-B (naver) | 58.4 / 49.7 | 31.9 / 26.7 | 83.1 / 49.3 | 88.9 / 23.7 | 30.2 / 48.2 | 84.5 / 58.5 | 93.9 / 73.7 |
+| RoPE-S (naver) | 62.6 / 52.0 | 12.7 / 23.9 | 74.4 / 37.7 | 78.1 / 24.8 | 14.6 / 34.7 | 81.4 / 57.7 | 89.0 / 56.0 |
+| RoPE-B (reg1-gap) | 46.2 / 48.1 | 21.8 / 28.1 | -8.5 / -30.8 | -10.0 / 53.0 | 45.6 / -23.0 | 84.4 / 75.8 | 77.8 / 79.2 |
+
+Distance to that line, paired by image:
+
+| Model | 224 head, rows | 224 head, columns | New head, rows | New head, columns | Reading |
+| --- | --- | --- | --- | --- | --- |
+| RoPE-B (naver) | 24.70 ± 0.27 | -0.36 ± 0.30 | 26.16 ± 0.25 | 8.80 ± 0.30 | scaling is not the whole reason |
+| RoPE-S (naver) | 11.79 ± 0.51 | -14.35 ± 0.54 | 18.86 ± 0.46 | 5.63 ± 0.48 | scaling is not the whole reason |
+| RoPE-B (reg1-gap) | -54.67 ± 0.52 | -78.95 ± 0.66 | 38.21 ± 0.45 | 27.65 ± 0.57 | read on its own |
+
+- **Columns are the open part.** ViT-B misses the line by 0.36 ± 0.30 points, which is a borderline miss. ViT-S misses it by 14.35 ± 0.54, so it carries the reading.
+- **The new head passes, so the position is still there** in a linear form that the old head does not read. On ViT-B some of it is lost: the new head follows 15.2 ± 0.4 points less of a column move than the 448 head does on the normal model, and 9.3 ± 0.4 less of a row move.
+- **Each axis mostly depends on its own scaling.** Half steps along the rows alone restore the rows, and half steps along the columns alone restore part of the columns.
+- **reg1-gap needs its stretching.** With patch steps all its old heads fail, and most of them point the wrong way. New heads follow the move well, so the position moved to a form the old ones cannot read. Stretching is still not enough for its pooled 224 head, which stays under two thirds on the normal model. With patch steps on one axis alone, its 224 heads follow moves along the other axis better, which we cannot explain yet.
+
+The heads that read the prefix token (CLS, or the register on reg1-gap):
+
+| Model | Needed | 224 head, normal | 224 head, rescaled | 224 head, rows only | 224 head, columns only | New head, rescaled | 448 head, normal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RoPE-B (naver) | 38.0 / 15.0 | 32.3 / -8.6 | 62.2 / 24.8 | 59.9 / -12.3 | 32.9 / 26.1 | 50.9 / 24.9 | 84.9 / 57.8 |
+| RoPE-S (naver) | 50.7 / 44.2 | 5.0 / 19.6 | 66.7 / 30.7 | 75.3 / 43.2 | 16.8 / 34.5 | 66.6 / 36.8 | 92.6 / 78.5 |
+| RoPE-B (reg1-gap) | 65.0 / 65.0 | 78.1 / 75.3 | -19.8 / -9.9 | -27.2 / 96.3 | 96.6 / -8.8 | 99.0 / 99.5 | 101.2 / 98.2 |
+
+- ViT-S agrees on the old head: rows pass, columns miss. Its new CLS head misses the columns too, so by the rule the CLS reading stays open.
+- ViT-B's old CLS head passes on both axes. Its columns say little, because that head followed only 22.5% of a column move at 224 px, below our 25% limit for a usable readout.
+
+Half steps do not break the naver models:
+
+| Model | mIoU, normal | mIoU, rescaled | Change | Lost after recovery, normal | Lost after recovery, rescaled | Top-1, normal | Change in top-1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RoPE-B (naver) | 93.75 | 94.89 | 1.14 ± 0.05 | 9.29 ± 0.30 | 5.45 ± 0.25 | 78.22 | -1.72 ± 0.43 |
+| RoPE-S (naver) | 89.43 | 90.80 | 1.37 ± 0.06 | 27.84 ± 0.38 | 20.95 ± 0.37 | 71.58 | -0.48 ± 0.49 |
+| RoPE-B (reg1-gap) | 93.80 | 91.18 | -2.62 ± 0.08 | 39.88 ± 0.41 | 39.73 ± 0.36 | 77.52 | 0.24 ± 0.43 |
+
+- Segmentation gets better on both naver models, and less is lost after recovery. So part of the weaker recovery at 448 px comes from the scaling. reg1-gap loses mIoU with patch steps.
+- Top-1 falls by 1.72 ± 0.43 points on ViT-B. On ViT-S and reg1-gap the change is within two standard errors. These are 5,000 ImageNet images upsampled from 256 px.
+
+This is one task on three checkpoints. It says that the scaling decides much of what an old head can read at a new size. It does not say that half steps make the models better in general, and it leaves the columns unexplained.
+
 ## Checks
 
-All 36 checks at 224 px and all 20 at 448 px pass.
+All 36 checks at 224 px, all 20 at 448 px and all 25 of the scaling runs pass.
 
 - mIoU on naver ViT-B and ViT-S is within 0.03 points of the P4 runs, intact, without position and after recovery. P4 used an A100 with torch 2.7, this run Tesla T4s with torch 2.11.
 - Without position, no head predicts a move above 0.03% of the shift at 224 px, or above 0.3% at 448 px. The limit was 1%.
 - Every backbone gives the same features, bit for bit, after all conditions.
+- In the scaling runs the normal arms repeat our earlier 224 and 448 px tracking to four decimals, and ViT-B matches PR 16 within 0.004 points on 16 values. The rescaled rotation tables equal the 224 px ones where the positions coincide.
 
 ## Files
 
 - `<model>.json`: all metrics with standard errors, paired losses, checks, usable readouts and the environment.
 - `<model>_448.json`: the same at 448 px, with the 224 heads under `heads_224`. `<model>_refit_from_6.json`: heads trained during recovery.
+- `<model>_scaling_448.json`: every arm of the scaling runs with all three heads, margins and checks. `<model>_scaling_top1_448.json`: top-1, with one digit per image for right or wrong. The new heads are `heads/<model>_scaling_448.npz`.
 - `heads/`: the frozen heads. `load_heads("naver")` and `load_heads("naver", 448)` find them here. `<model>_scenes.npz` are the [ADE20K](../../ade20k_val/dense_prediction/README.md) ones. Please score with these and don't retrain them, so that our numbers stay comparable.
 
 ```bash

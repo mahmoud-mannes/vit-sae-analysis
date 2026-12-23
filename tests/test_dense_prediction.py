@@ -603,6 +603,34 @@ def test_scaling_top1_on_the_same_images(tmp_path, monkeypatch, capsys):
     assert "top-1" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("name", ["naver", "small", "reg1_gap"])
+def test_the_shipped_scaling_records_fit_together(name):
+    import json
+
+    folder = suite.HEADS.parent
+    record = json.loads((folder / f"{name}_scaling_448.json").read_text())
+    top1 = json.loads((folder / f"{name}_scaling_top1_448.json").read_text())
+    assert suite.Heads.load(suite.HEADS / f"{name}_scaling_448.npz").digest() == record["heads"]["rescaled"]
+    assert [record["heads"][str(size)] for size in (224, 448)] == [suite.load_heads(name, s).digest() for s in (224, 448)]
+    assert all(passed for passed, _ in record["gates"].values())
+    for readout, rows in record["reading"].items():
+        for head in ("224", "rescaled"):
+            for axis in "yx":
+                row = rows[f"{head}_{axis}"]
+                line = record["tracking_224"][f"tracking_{readout}_{axis}"][0] * 2 / 3
+                assert row["line"] == pytest.approx(line) and row["passes"] == (row["tracking"] >= line)
+    right = {arm: 100 * np.mean([int(c) for c in digits]) for arm, digits in top1["correct"].items()}
+    assert right == {arm: pytest.approx(top1["top1"][arm][0]) for arm in right}
+
+
+def test_the_results_page_shows_the_scaling_tables():
+    found = tables.records(suite.HEADS.parent, "_scaling_448")
+    page = (suite.HEADS.parent / "README.md").read_text()
+    for text in (tables.scaling(found), tables.scaling(found, "prefix"), tables.scaling_margins(found),
+                 tables.scaling_health(found, suite.HEADS.parent)):
+        assert text in page
+
+
 @pytest.mark.parametrize("name", backbones.MODELS)
 def test_the_shipped_heads_are_the_recorded_ones(name):
     import json
