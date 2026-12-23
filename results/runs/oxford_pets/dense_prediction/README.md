@@ -112,10 +112,10 @@ The same for the heads that read the prefix token (CLS, or the register on reg1-
 | APE-B (DeiT-III) | 80.8 ± 0.6 | 66.9 ± 0.4 | 40.2 ± 0.4 | 34.5 ± 0.3 |
 | APE-B (DINO) | 87.3 ± 0.3 | 88.0 ± 0.3 | 80.2 ± 0.3 | 81.4 ± 0.4 |
 
-- **What a position head learned at 224 px carries over on the APE models and mostly not on the naver RoPE models.** The five APE models keep at least 83% of their 224 px tracking with the pooled head. naver ViT-B and ViT-S keep 14 to 36%, and their CLS heads fail as well. DeiT-III is the closest comparison to naver ViT-B, because they share a training recipe.
+- **The 224 px position heads of naver ViT-B and ViT-S do not carry over to 448 px.** With the pooled head they keep 14 to 36% of their 224 px tracking, and their CLS heads fail as well. The five APE models keep at least 83% with the pooled head.
 - reg1-gap depends on the readout. Its pooled head keeps 32 to 39%, its register head 77 to 80%. DINOv3 keeps tracking with both, and its CLS head overshoots. The RoPE+APE model keeps rows and loses columns.
 - Pooled heads trained at 448 px follow the move on every model, so the features still hold the position in a form that the old head cannot read. ViT-S loses some columns even then.
-- reg1-gap and DINOv3 rescale their rotations to the image, and the naver models count in patches. That fits the prefix-token results but not reg1-gap's pooled head, so it is not a full explanation.
+- **The reason is open.** At 448 px the position code differs in two ways at once. The naver models count rotations in patches, while reg1-gap, DINOv3 and the interpolated APE tables stretch with the image. So naver ViT-B against DeiT-III changes the scaling and the encoding together, although they share a training recipe. Stretching alone does not explain reg1-gap's pooled head, which drops about as much as naver ViT-B's. The control is to change only the scaling inside one model.
 - Segmentation hardly notices the change of size: the 224 heads are 0.1 to 3.4 mIoU below the ones trained at 448 px.
 
 Recovery is weaker at 448 px (heads trained at 448 px):
