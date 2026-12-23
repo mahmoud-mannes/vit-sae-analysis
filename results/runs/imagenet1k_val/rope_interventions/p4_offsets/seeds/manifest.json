@@ -1,0 +1,51 @@
+{
+  "calibration": "2ee0cafda8c9a6262fe8e23d08e4d80683e4651e94a491d3921b081eab70737f",
+  "environment": {
+    "cuda": "12.8",
+    "cuda_available": true,
+    "cudnn": 91002,
+    "cudnn_tf32": true,
+    "datasets": "5.1.0",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "matmul_tf32": false,
+    "numpy": "2.4.6",
+    "nvidia-cudnn-cu12": "9.10.2.21",
+    "pillow": "13.0.0",
+    "python": "3.11",
+    "requests": "2.32.5",
+    "safetensors": "0.8.0",
+    "scipy": "1.17.1",
+    "timm": "1.0.29",
+    "torch": "2.10.0+cu128",
+    "torch_runtime": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128"
+  },
+  "files": {
+    "SEEDS.md": "51a4705ab10e7e59a28865fd957d7ef3e94079e1c09a90d848a0c4164f7b591a",
+    "attention.py": "2f438c2a75704d34b5d3776954457a634aefac936c53df631b88bf8a57173beb",
+    "environment.py": "f85725dbaa9337875815d933e6c577b765c993003acc052c591b707782b361b0",
+    "late_read.py": "6c8eba4dfda3bbc6a8d4231fbf63bea9c860f67a638dbfc81246fbf7f9b43def",
+    "late_run.py": "9f2414e547ccb5a3550e7c741ad4f6c2ac62da3b41866bb571699ba78340786a",
+    "manifest.json": "e7a1401f94ed6aee29e7cee1592052141de25affc1f455e9eb2f34881797cbbb",
+    "paired.npz": "91fdd80ef23a3a668a09340a86ba2e635d7256ae2c9a7b75197e39d20f4d9082",
+    "probes.npz": "2d2f9ed257510c8abfd5250d050a0f27fb8e5ce6505912a1d6cfc069575c6ef9",
+    "ranks.json": "870de8dc583c375136bc901e229bdc124a1af18ba3ab31b97da952ea05fe5a1b",
+    "run.py": "e8f0a102d2944cb1dfe8d7f2c704777dcabfc09dcd41d4ca072ea5c40d4ed2a8",
+    "seed_run.py": "34b83733811f8c80ef092437fd4bfa9e27a5cb160a31c6a3e22c803449f99eb9",
+    "shuffle.py": "856898473087ca413d7b1329b3ba573453e3d7aa8aa9fe46711e8cd4aba80234",
+    "slot_swap.py": "0d3a978d575ec98ec116983b898aec759518eeb2e0d139ae23f1b2fdb8e1f335",
+    "spatial.py": "ea6ab04ea696d4da7d4b28cc8c8604d9bc847abded83d69901d8be85d057ef27",
+    "stage.py": "70abd3a41bd5304638dba0f2750f5a11882d3b3efb8d65e2b4def7068edb81b4",
+    "staged.py": "9a8321932b318560ef6de6b77b8c6e4581a9ad6fde99ad0c75589fbf3b50f421"
+  },
+  "inputs": "80627b6d9a61acf1a0d8737a900f32c51f54962d7b6c25f3906f7f276eb5dc7d",
+  "model": "34d8c0b43e43c878e3c89cd6a69cf51a70da5e5b06625597874adde97b4770fe",
+  "seeds": [
+    4132,
+    4135,
+    4138,
+    4141,
+    4144,
+    4147
+  ]
+}

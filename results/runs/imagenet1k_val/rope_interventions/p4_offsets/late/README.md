@@ -1,5 +1,7 @@
 # Does CLS need position when it reads the recovered patches?
 
+**[Follow-up with six random draws and the within-slot control](../seeds/README.md).** The targeted projection scored 63.40% with the slot means kept and 63.40% with them removed. The excess cost over random projections persists with those means intact.
+
 **On Naver ViT-B, most of the classification gain survived changes to how CLS reads patches in blocks 9–11.** Dropping the patch-key rotations for CLS and subtracting slot means retained 34.52 of 35.00 points. A stronger projection reduced exact-slot decoding below the chosen cutoff and retained 33.22 points. That projection also hurt accuracy more than a random projection. These results concern the *late reads* and leave room for spatial information in the residual stream.
 
 [Decision rules](../../../../../../project_code/src/experiments/rope/p4_offsets/NATIVE_CLS.md) · [All scores](scores.csv) · [Probe results](probes.csv) · [Placement results](placement.csv) · [Reproduction](#reproduction)
