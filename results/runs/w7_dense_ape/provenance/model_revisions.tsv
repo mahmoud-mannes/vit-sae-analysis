@@ -1,0 +1,6 @@
+model	repository	revision
+supervised	google/vit-base-patch16-224	3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3
+dino	timm/vit_base_patch16_224.dino	4735e392aa9f07d74d9aa296f7be800da73699df
+augreg	timm/vit_base_patch16_224.augreg_in1k	458542882691a06a8b667c6fb5fe5c9573093a81
+sam	timm/vit_base_patch16_224.sam_in1k	9549a58a4a1439f13f0f81d724da8b6b293b0c71
+deit3	timm/deit3_base_patch16_224.fb_in1k	19c7b54db6681c96466eaa67507afba7cf8db449

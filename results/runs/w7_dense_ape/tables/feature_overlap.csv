@@ -1,0 +1,361 @@
+model,sae,axis,draw,draw_size,row_features,column_features,shared_features,overlap_target,overlap_row,overlap_column,overlap_union,ids_in_union
+supervised,top64_5x,both,uniform,20,10,10,0,0,0,0,0,
+supervised,top64_5x,both,matched_0,20,10,10,0,0,0,0,0,
+supervised,top64_5x,both,matched_1,20,10,10,0,0,0,0,0,
+supervised,top64_5x,both,matched_2,20,10,10,0,0,0,0,0,
+supervised,top64_5x,both,matched_3,20,10,10,0,0,0,0,0,
+supervised,top64_5x,both,matched_4,20,10,10,0,0,0,0,0,
+supervised,top64_5x,row,uniform,10,10,10,0,0,0,0,0,
+supervised,top64_5x,row,matched_0,10,10,10,0,0,0,4,4,318 924 1921 2884
+supervised,top64_5x,row,matched_1,10,10,10,0,0,0,1,1,588
+supervised,top64_5x,row,matched_2,10,10,10,0,0,0,3,3,318 2884 3706
+supervised,top64_5x,row,matched_3,10,10,10,0,0,0,4,4,318 924 2884 3821
+supervised,top64_5x,row,matched_4,10,10,10,0,0,0,3,3,1549 2288 2884
+supervised,top64_5x,column,uniform,10,10,10,0,0,0,0,0,
+supervised,top64_5x,column,matched_0,10,10,10,0,0,4,0,4,124 1205 3350 3556
+supervised,top64_5x,column,matched_1,10,10,10,0,0,2,0,2,124 3340
+supervised,top64_5x,column,matched_2,10,10,10,0,0,3,0,3,124 1384 3350
+supervised,top64_5x,column,matched_3,10,10,10,0,0,3,0,3,1205 2563 3340
+supervised,top64_5x,column,matched_4,10,10,10,0,0,4,0,4,61 1384 2563 3340
+supervised,top64_8x,both,uniform,21,12,10,1,0,0,0,0,
+supervised,top64_8x,both,matched_0,21,12,10,1,0,0,0,0,
+supervised,top64_8x,both,matched_1,21,12,10,1,0,0,0,0,
+supervised,top64_8x,both,matched_2,21,12,10,1,0,0,0,0,
+supervised,top64_8x,both,matched_3,21,12,10,1,0,0,0,0,
+supervised,top64_8x,both,matched_4,21,12,10,1,0,0,0,0,
+supervised,top64_8x,row,uniform,12,12,10,1,0,0,0,0,
+supervised,top64_8x,row,matched_0,12,12,10,1,0,0,2,2,2466 5191
+supervised,top64_8x,row,matched_1,12,12,10,1,0,0,3,3,213 5191 5877
+supervised,top64_8x,row,matched_2,12,12,10,1,0,0,3,3,2372 2466 4147
+supervised,top64_8x,row,matched_3,12,12,10,1,0,0,2,2,2466 5891
+supervised,top64_8x,row,matched_4,12,12,10,1,0,0,3,3,1549 2372 5191
+supervised,top64_8x,column,uniform,10,12,10,1,0,0,0,0,
+supervised,top64_8x,column,matched_0,10,12,10,1,0,5,0,5,1384 2563 3340 3350 3977
+supervised,top64_8x,column,matched_1,10,12,10,1,0,1,0,1,2563
+supervised,top64_8x,column,matched_2,10,12,10,1,0,4,0,4,1384 3340 3350 3977
+supervised,top64_8x,column,matched_3,10,12,10,1,0,3,0,3,2563 3350 6013
+supervised,top64_8x,column,matched_4,10,12,10,1,0,3,0,3,2563 3340 6013
+supervised,top96_5x,both,uniform,21,11,10,0,0,0,0,0,
+supervised,top96_5x,both,matched_0,21,11,10,0,0,0,0,0,
+supervised,top96_5x,both,matched_1,21,11,10,0,0,0,0,0,
+supervised,top96_5x,both,matched_2,21,11,10,0,0,0,0,0,
+supervised,top96_5x,both,matched_3,21,11,10,0,0,0,0,0,
+supervised,top96_5x,both,matched_4,21,11,10,0,0,0,0,0,
+supervised,top96_5x,row,uniform,11,11,10,0,0,0,0,0,
+supervised,top96_5x,row,matched_0,11,11,10,0,0,0,3,3,924 1549 1999
+supervised,top96_5x,row,matched_1,11,11,10,0,0,0,3,3,2288 2372 2466
+supervised,top96_5x,row,matched_2,11,11,10,0,0,0,5,5,213 458 1549 2372 2466
+supervised,top96_5x,row,matched_3,11,11,10,0,0,0,4,4,213 924 2372 2466
+supervised,top96_5x,row,matched_4,11,11,10,0,0,0,3,3,213 458 3706
+supervised,top96_5x,column,uniform,10,11,10,0,0,0,0,0,
+supervised,top96_5x,column,matched_0,10,11,10,0,0,5,0,5,902 1138 1384 2563 3340
+supervised,top96_5x,column,matched_1,10,11,10,0,0,2,0,2,1205 1384
+supervised,top96_5x,column,matched_2,10,11,10,0,0,3,0,3,1384 2563 3350
+supervised,top96_5x,column,matched_3,10,11,10,0,0,5,0,5,61 2563 3340 3350 3556
+supervised,top96_5x,column,matched_4,10,11,10,0,0,4,0,4,61 1209 3340 3350
+supervised,top96_8x,both,uniform,21,11,10,0,0,0,0,0,
+supervised,top96_8x,both,matched_0,21,11,10,0,0,0,0,0,
+supervised,top96_8x,both,matched_1,21,11,10,0,0,0,0,0,
+supervised,top96_8x,both,matched_2,21,11,10,0,0,0,0,0,
+supervised,top96_8x,both,matched_3,21,11,10,0,0,0,0,0,
+supervised,top96_8x,both,matched_4,21,11,10,0,0,0,0,0,
+supervised,top96_8x,row,uniform,11,11,10,0,0,0,0,0,
+supervised,top96_8x,row,matched_0,11,11,10,0,0,0,5,5,213 1160 1999 2466 5877
+supervised,top96_8x,row,matched_1,11,11,10,0,0,0,3,3,213 1160 2372
+supervised,top96_8x,row,matched_2,11,11,10,0,0,0,2,2,2466 4147
+supervised,top96_8x,row,matched_3,11,11,10,0,0,0,7,7,213 1160 1999 2372 4147 5877 5891
+supervised,top96_8x,row,matched_4,11,11,10,0,0,0,4,4,213 2372 2466 5877
+supervised,top96_8x,column,uniform,10,11,10,0,0,0,0,0,
+supervised,top96_8x,column,matched_0,10,11,10,0,0,6,0,6,1384 2563 3350 3977 4112 6013
+supervised,top96_8x,column,matched_1,10,11,10,0,0,1,0,1,2563
+supervised,top96_8x,column,matched_2,10,11,10,0,0,1,0,1,3350
+supervised,top96_8x,column,matched_3,10,11,10,0,0,3,0,3,124 3350 5714
+supervised,top96_8x,column,matched_4,10,11,10,0,0,4,0,4,124 2563 3340 6013
+dino,top64_5x,both,uniform,18,9,12,3,0,0,0,0,
+dino,top64_5x,both,matched_0,18,9,12,3,0,0,0,0,
+dino,top64_5x,both,matched_1,18,9,12,3,0,0,0,0,
+dino,top64_5x,both,matched_2,18,9,12,3,0,0,0,0,
+dino,top64_5x,both,matched_3,18,9,12,3,0,0,0,0,
+dino,top64_5x,both,matched_4,18,9,12,3,0,0,0,0,
+dino,top64_5x,row,uniform,9,9,12,3,0,0,0,0,
+dino,top64_5x,row,matched_0,9,9,12,3,0,0,1,1,2971
+dino,top64_5x,row,matched_1,9,9,12,3,0,0,3,3,313 1932 3698
+dino,top64_5x,row,matched_2,9,9,12,3,0,0,4,4,1932 2212 2971 3698
+dino,top64_5x,row,matched_3,9,9,12,3,0,0,3,3,313 2515 2971
+dino,top64_5x,row,matched_4,9,9,12,3,0,0,2,2,313 2212
+dino,top64_5x,column,uniform,12,9,12,3,0,0,0,0,
+dino,top64_5x,column,matched_0,12,9,12,3,0,4,0,4,491 516 1144 1234
+dino,top64_5x,column,matched_1,12,9,12,3,0,3,0,3,516 1144 1234
+dino,top64_5x,column,matched_2,12,9,12,3,0,1,0,1,491
+dino,top64_5x,column,matched_3,12,9,12,3,0,2,0,2,516 1144
+dino,top64_5x,column,matched_4,12,9,12,3,0,2,0,2,516 2905
+dino,top64_8x,both,uniform,18,8,12,2,0,0,0,0,
+dino,top64_8x,both,matched_0,18,8,12,2,0,0,0,0,
+dino,top64_8x,both,matched_1,18,8,12,2,0,0,0,0,
+dino,top64_8x,both,matched_2,18,8,12,2,0,0,0,0,
+dino,top64_8x,both,matched_3,18,8,12,2,0,0,0,0,
+dino,top64_8x,both,matched_4,18,8,12,2,0,0,0,0,
+dino,top64_8x,row,uniform,8,8,12,2,0,0,0,0,
+dino,top64_8x,row,matched_0,8,8,12,2,0,0,2,2,313 4274
+dino,top64_8x,row,matched_1,8,8,12,2,0,0,0,0,
+dino,top64_8x,row,matched_2,8,8,12,2,0,0,1,1,313
+dino,top64_8x,row,matched_3,8,8,12,2,0,0,1,1,4274
+dino,top64_8x,row,matched_4,8,8,12,2,0,0,1,1,5398
+dino,top64_8x,column,uniform,12,8,12,2,0,0,0,0,
+dino,top64_8x,column,matched_0,12,8,12,2,0,2,0,2,516 3305
+dino,top64_8x,column,matched_1,12,8,12,2,0,1,0,1,4871
+dino,top64_8x,column,matched_2,12,8,12,2,0,2,0,2,2704 3305
+dino,top64_8x,column,matched_3,12,8,12,2,0,1,0,1,3305
+dino,top64_8x,column,matched_4,12,8,12,2,0,1,0,1,3305
+dino,top96_5x,both,uniform,22,16,15,9,0,0,0,0,
+dino,top96_5x,both,matched_0,22,16,15,9,0,0,0,0,
+dino,top96_5x,both,matched_1,22,16,15,9,0,0,0,0,
+dino,top96_5x,both,matched_2,22,16,15,9,0,0,0,0,
+dino,top96_5x,both,matched_3,22,16,15,9,0,0,0,0,
+dino,top96_5x,both,matched_4,22,16,15,9,0,0,0,0,
+dino,top96_5x,row,uniform,16,16,15,9,0,0,0,0,
+dino,top96_5x,row,matched_0,16,16,15,9,0,0,2,2,786 2251
+dino,top96_5x,row,matched_1,16,16,15,9,0,0,3,3,786 1439 2212
+dino,top96_5x,row,matched_2,16,16,15,9,0,0,1,1,2251
+dino,top96_5x,row,matched_3,16,16,15,9,0,0,0,0,
+dino,top96_5x,row,matched_4,16,16,15,9,0,0,1,1,786
+dino,top96_5x,column,uniform,15,16,15,9,0,0,0,0,
+dino,top96_5x,column,matched_0,15,16,15,9,0,1,0,1,516
+dino,top96_5x,column,matched_1,15,16,15,9,0,0,0,0,
+dino,top96_5x,column,matched_2,15,16,15,9,0,2,0,2,1462 3282
+dino,top96_5x,column,matched_3,15,16,15,9,0,0,0,0,
+dino,top96_5x,column,matched_4,15,16,15,9,0,0,0,0,
+dino,top96_8x,both,uniform,23,17,16,10,0,0,0,0,
+dino,top96_8x,both,matched_0,23,17,16,10,0,0,0,0,
+dino,top96_8x,both,matched_1,23,17,16,10,0,0,0,0,
+dino,top96_8x,both,matched_2,23,17,16,10,0,0,0,0,
+dino,top96_8x,both,matched_3,23,17,16,10,0,0,0,0,
+dino,top96_8x,both,matched_4,23,17,16,10,0,0,0,0,
+dino,top96_8x,row,uniform,17,17,16,10,0,0,0,0,
+dino,top96_8x,row,matched_0,17,17,16,10,0,0,2,2,313 2212
+dino,top96_8x,row,matched_1,17,17,16,10,0,0,2,2,313 1496
+dino,top96_8x,row,matched_2,17,17,16,10,0,0,1,1,2212
+dino,top96_8x,row,matched_3,17,17,16,10,0,0,1,1,1871
+dino,top96_8x,row,matched_4,17,17,16,10,0,0,3,3,1496 2212 5881
+dino,top96_8x,column,uniform,16,17,16,10,0,0,0,0,
+dino,top96_8x,column,matched_0,16,17,16,10,0,1,0,1,5827
+dino,top96_8x,column,matched_1,16,17,16,10,0,1,0,1,3989
+dino,top96_8x,column,matched_2,16,17,16,10,0,2,0,2,2803 5827
+dino,top96_8x,column,matched_3,16,17,16,10,0,2,0,2,1144 2803
+dino,top96_8x,column,matched_4,16,17,16,10,0,1,0,1,3989
+augreg,top64_5x,both,uniform,20,10,11,1,0,0,0,0,
+augreg,top64_5x,both,matched_0,20,10,11,1,0,0,0,0,
+augreg,top64_5x,both,matched_1,20,10,11,1,0,0,0,0,
+augreg,top64_5x,both,matched_2,20,10,11,1,0,0,0,0,
+augreg,top64_5x,both,matched_3,20,10,11,1,0,0,0,0,
+augreg,top64_5x,both,matched_4,20,10,11,1,0,0,0,0,
+augreg,top64_5x,row,uniform,10,10,11,1,0,0,0,0,
+augreg,top64_5x,row,matched_0,10,10,11,1,0,0,4,4,390 2852 3139 3496
+augreg,top64_5x,row,matched_1,10,10,11,1,0,0,1,1,3496
+augreg,top64_5x,row,matched_2,10,10,11,1,0,0,3,3,183 2852 3139
+augreg,top64_5x,row,matched_3,10,10,11,1,0,0,4,4,183 2423 2852 3496
+augreg,top64_5x,row,matched_4,10,10,11,1,0,0,2,2,183 3496
+augreg,top64_5x,column,uniform,11,10,11,1,0,0,0,0,
+augreg,top64_5x,column,matched_0,11,10,11,1,0,4,0,4,450 736 745 1642
+augreg,top64_5x,column,matched_1,11,10,11,1,0,1,0,1,1515
+augreg,top64_5x,column,matched_2,11,10,11,1,0,3,0,3,450 1960 2733
+augreg,top64_5x,column,matched_3,11,10,11,1,0,4,0,4,450 745 1515 2733
+augreg,top64_5x,column,matched_4,11,10,11,1,0,2,0,2,1515 1642
+augreg,top64_8x,both,uniform,20,11,10,1,0,0,0,0,
+augreg,top64_8x,both,matched_0,20,11,10,1,0,0,0,0,
+augreg,top64_8x,both,matched_1,20,11,10,1,0,0,0,0,
+augreg,top64_8x,both,matched_2,20,11,10,1,0,0,0,0,
+augreg,top64_8x,both,matched_3,20,11,10,1,0,0,0,0,
+augreg,top64_8x,both,matched_4,20,11,10,1,0,0,0,0,
+augreg,top64_8x,row,uniform,11,11,10,1,0,0,0,0,
+augreg,top64_8x,row,matched_0,11,11,10,1,0,0,4,4,183 2644 2852 6117
+augreg,top64_8x,row,matched_1,11,11,10,1,0,0,1,1,1680
+augreg,top64_8x,row,matched_2,11,11,10,1,0,0,3,3,390 2644 6117
+augreg,top64_8x,row,matched_3,11,11,10,1,0,0,4,4,130 183 2644 6117
+augreg,top64_8x,row,matched_4,11,11,10,1,0,0,4,4,183 390 1680 2852
+augreg,top64_8x,column,uniform,10,11,10,1,0,0,0,0,
+augreg,top64_8x,column,matched_0,10,11,10,1,0,2,0,2,1344 5404
+augreg,top64_8x,column,matched_1,10,11,10,1,0,0,0,0,
+augreg,top64_8x,column,matched_2,10,11,10,1,0,2,0,2,1344 6057
+augreg,top64_8x,column,matched_3,10,11,10,1,0,3,0,3,1960 5404 6057
+augreg,top64_8x,column,matched_4,10,11,10,1,0,3,0,3,1960 5404 6057
+augreg,top96_5x,both,uniform,22,11,12,1,0,0,0,0,
+augreg,top96_5x,both,matched_0,22,11,12,1,0,0,0,0,
+augreg,top96_5x,both,matched_1,22,11,12,1,0,0,0,0,
+augreg,top96_5x,both,matched_2,22,11,12,1,0,0,0,0,
+augreg,top96_5x,both,matched_3,22,11,12,1,0,0,0,0,
+augreg,top96_5x,both,matched_4,22,11,12,1,0,0,0,0,
+augreg,top96_5x,row,uniform,11,11,12,1,0,0,0,0,
+augreg,top96_5x,row,matched_0,11,11,12,1,0,0,3,3,390 1425 3496
+augreg,top96_5x,row,matched_1,11,11,12,1,0,0,2,2,390 3139
+augreg,top96_5x,row,matched_2,11,11,12,1,0,0,3,3,2273 2644 3496
+augreg,top96_5x,row,matched_3,11,11,12,1,0,0,6,6,390 1425 2273 2644 3139 3496
+augreg,top96_5x,row,matched_4,11,11,12,1,0,0,2,2,2273 2644
+augreg,top96_5x,column,uniform,12,11,12,1,0,0,0,0,
+augreg,top96_5x,column,matched_0,12,11,12,1,0,3,0,3,450 1344 1642
+augreg,top96_5x,column,matched_1,12,11,12,1,0,2,0,2,1642 1960
+augreg,top96_5x,column,matched_2,12,11,12,1,0,3,0,3,1515 1960 2403
+augreg,top96_5x,column,matched_3,12,11,12,1,0,4,0,4,450 736 1765 1960
+augreg,top96_5x,column,matched_4,12,11,12,1,0,3,0,3,450 1515 1642
+augreg,top96_8x,both,uniform,22,11,11,0,1,1,0,1,5211
+augreg,top96_8x,both,matched_0,22,11,11,0,0,0,0,0,
+augreg,top96_8x,both,matched_1,22,11,11,0,0,0,0,0,
+augreg,top96_8x,both,matched_2,22,11,11,0,0,0,0,0,
+augreg,top96_8x,both,matched_3,22,11,11,0,0,0,0,0,
+augreg,top96_8x,both,matched_4,22,11,11,0,0,0,0,0,
+augreg,top96_8x,row,uniform,11,11,11,0,1,1,0,1,5211
+augreg,top96_8x,row,matched_0,11,11,11,0,0,0,3,3,130 1425 2226
+augreg,top96_8x,row,matched_1,11,11,11,0,0,0,1,1,1425
+augreg,top96_8x,row,matched_2,11,11,11,0,0,0,2,2,2273 2644
+augreg,top96_8x,row,matched_3,11,11,11,0,0,0,3,3,1425 2644 2852
+augreg,top96_8x,row,matched_4,11,11,11,0,0,0,1,1,2273
+augreg,top96_8x,column,uniform,11,11,11,0,0,1,0,1,5211
+augreg,top96_8x,column,matched_0,11,11,11,0,0,2,0,2,1344 5211
+augreg,top96_8x,column,matched_1,11,11,11,0,0,1,0,1,745
+augreg,top96_8x,column,matched_2,11,11,11,0,0,2,0,2,5211 5404
+augreg,top96_8x,column,matched_3,11,11,11,0,0,2,0,2,736 5404
+augreg,top96_8x,column,matched_4,11,11,11,0,0,2,0,2,1960 5404
+sam,top64_5x,both,uniform,24,12,12,0,0,0,0,0,
+sam,top64_5x,both,matched_0,24,12,12,0,0,0,0,0,
+sam,top64_5x,both,matched_1,24,12,12,0,0,0,0,0,
+sam,top64_5x,both,matched_2,24,12,12,0,0,0,0,0,
+sam,top64_5x,both,matched_3,24,12,12,0,0,0,0,0,
+sam,top64_5x,both,matched_4,24,12,12,0,0,0,0,0,
+sam,top64_5x,row,uniform,12,12,12,0,0,0,0,0,
+sam,top64_5x,row,matched_0,12,12,12,0,0,0,3,3,673 1374 3652
+sam,top64_5x,row,matched_1,12,12,12,0,0,0,3,3,673 3425 3665
+sam,top64_5x,row,matched_2,12,12,12,0,0,0,3,3,673 822 3652
+sam,top64_5x,row,matched_3,12,12,12,0,0,0,2,2,673 1374
+sam,top64_5x,row,matched_4,12,12,12,0,0,0,3,3,1374 1441 3659
+sam,top64_5x,column,uniform,12,12,12,0,0,0,0,0,
+sam,top64_5x,column,matched_0,12,12,12,0,0,1,0,1,2175
+sam,top64_5x,column,matched_1,12,12,12,0,0,2,0,2,868 2615
+sam,top64_5x,column,matched_2,12,12,12,0,0,3,0,3,11 1754 2175
+sam,top64_5x,column,matched_3,12,12,12,0,0,4,0,4,868 1754 2175 2735
+sam,top64_5x,column,matched_4,12,12,12,0,0,2,0,2,505 1643
+sam,top64_8x,both,uniform,25,13,12,0,0,0,0,0,
+sam,top64_8x,both,matched_0,25,13,12,0,0,0,0,0,
+sam,top64_8x,both,matched_1,25,13,12,0,0,0,0,0,
+sam,top64_8x,both,matched_2,25,13,12,0,0,0,0,0,
+sam,top64_8x,both,matched_3,25,13,12,0,0,0,0,0,
+sam,top64_8x,both,matched_4,25,13,12,0,0,0,0,0,
+sam,top64_8x,row,uniform,13,13,12,0,0,0,0,0,
+sam,top64_8x,row,matched_0,13,13,12,0,0,0,3,3,4014 4559 5822
+sam,top64_8x,row,matched_1,13,13,12,0,0,0,2,2,4014 5326
+sam,top64_8x,row,matched_2,13,13,12,0,0,0,4,4,4014 4670 5326 5822
+sam,top64_8x,row,matched_3,13,13,12,0,0,0,4,4,1374 3824 4670 5822
+sam,top64_8x,row,matched_4,13,13,12,0,0,0,1,1,4559
+sam,top64_8x,column,uniform,12,13,12,0,0,0,0,0,
+sam,top64_8x,column,matched_0,12,13,12,0,0,4,0,4,505 1006 2816 4412
+sam,top64_8x,column,matched_1,12,13,12,0,0,4,0,4,2175 2741 4412 5991
+sam,top64_8x,column,matched_2,12,13,12,0,0,3,0,3,505 1006 3634
+sam,top64_8x,column,matched_3,12,13,12,0,0,7,0,7,505 2741 2816 3400 4412 5221 5812
+sam,top64_8x,column,matched_4,12,13,12,0,0,2,0,2,1006 6046
+sam,top96_5x,both,uniform,24,12,12,0,0,0,0,0,
+sam,top96_5x,both,matched_0,24,12,12,0,0,0,0,0,
+sam,top96_5x,both,matched_1,24,12,12,0,0,0,0,0,
+sam,top96_5x,both,matched_2,24,12,12,0,0,0,0,0,
+sam,top96_5x,both,matched_3,24,12,12,0,0,0,0,0,
+sam,top96_5x,both,matched_4,24,12,12,0,0,0,0,0,
+sam,top96_5x,row,uniform,12,12,12,0,0,0,0,0,
+sam,top96_5x,row,matched_0,12,12,12,0,0,0,5,5,673 2296 3475 3512 3652
+sam,top96_5x,row,matched_1,12,12,12,0,0,0,3,3,1560 1721 1742
+sam,top96_5x,row,matched_2,12,12,12,0,0,0,6,6,673 951 1374 2296 3512 3652
+sam,top96_5x,row,matched_3,12,12,12,0,0,0,5,5,673 951 2296 3475 3652
+sam,top96_5x,row,matched_4,12,12,12,0,0,0,4,4,1441 1560 1856 3475
+sam,top96_5x,column,uniform,12,12,12,0,0,0,0,0,
+sam,top96_5x,column,matched_0,12,12,12,0,0,4,0,4,1643 1754 2615 2735
+sam,top96_5x,column,matched_1,12,12,12,0,0,2,0,2,1643 2615
+sam,top96_5x,column,matched_2,12,12,12,0,0,5,0,5,1754 2175 2615 2735 3083
+sam,top96_5x,column,matched_3,12,12,12,0,0,4,0,4,11 1754 2175 2615
+sam,top96_5x,column,matched_4,12,12,12,0,0,2,0,2,11 1754
+sam,top96_8x,both,uniform,28,19,10,1,0,0,0,0,
+sam,top96_8x,both,matched_0,28,19,10,1,0,0,0,0,
+sam,top96_8x,both,matched_1,28,19,10,1,0,0,0,0,
+sam,top96_8x,both,matched_2,28,19,10,1,0,0,0,0,
+sam,top96_8x,both,matched_3,28,19,10,1,0,0,0,0,
+sam,top96_8x,both,matched_4,28,19,10,1,0,0,0,0,
+sam,top96_8x,row,uniform,19,19,10,1,0,0,0,0,
+sam,top96_8x,row,matched_0,19,19,10,1,0,0,1,1,951
+sam,top96_8x,row,matched_1,19,19,10,1,0,0,2,2,1374 3665
+sam,top96_8x,row,matched_2,19,19,10,1,0,0,2,2,1374 4670
+sam,top96_8x,row,matched_3,19,19,10,1,0,0,1,1,5822
+sam,top96_8x,row,matched_4,19,19,10,1,0,0,3,3,951 3665 4668
+sam,top96_8x,column,uniform,10,19,10,1,0,0,0,0,
+sam,top96_8x,column,matched_0,10,19,10,1,0,3,0,3,2615 4176 6046
+sam,top96_8x,column,matched_1,10,19,10,1,0,0,0,0,
+sam,top96_8x,column,matched_2,10,19,10,1,0,4,0,4,2615 4176 4412 6046
+sam,top96_8x,column,matched_3,10,19,10,1,0,4,0,4,2251 2615 3131 4176
+sam,top96_8x,column,matched_4,10,19,10,1,0,5,0,5,2249 2251 2615 3131 6046
+deit3,top64_5x,both,uniform,36,20,19,3,0,0,0,0,
+deit3,top64_5x,both,matched_0,36,20,19,3,0,0,0,0,
+deit3,top64_5x,both,matched_1,36,20,19,3,0,0,0,0,
+deit3,top64_5x,both,matched_2,36,20,19,3,0,0,0,0,
+deit3,top64_5x,both,matched_3,36,20,19,3,0,0,0,0,
+deit3,top64_5x,both,matched_4,36,20,19,3,0,0,0,0,
+deit3,top64_5x,row,uniform,20,20,19,3,0,0,0,0,
+deit3,top64_5x,row,matched_0,20,20,19,3,0,0,7,7,346 552 721 854 955 2580 3479
+deit3,top64_5x,row,matched_1,20,20,19,3,0,0,9,9,73 346 552 721 854 949 1013 2886 3534
+deit3,top64_5x,row,matched_2,20,20,19,3,0,0,5,5,346 949 2580 2886 3534
+deit3,top64_5x,row,matched_3,20,20,19,3,0,0,7,7,73 346 552 949 1013 2886 3479
+deit3,top64_5x,row,matched_4,20,20,19,3,0,0,9,9,346 552 721 854 955 1649 2580 2886 3534
+deit3,top64_5x,column,uniform,19,20,19,3,0,0,0,0,
+deit3,top64_5x,column,matched_0,19,20,19,3,0,7,0,7,311 387 810 811 900 1963 3047
+deit3,top64_5x,column,matched_1,19,20,19,3,0,9,0,9,101 311 810 811 1251 1963 2194 2818 2928
+deit3,top64_5x,column,matched_2,19,20,19,3,0,8,0,8,101 311 810 811 900 2308 2710 3047
+deit3,top64_5x,column,matched_3,19,20,19,3,0,6,0,6,101 311 387 810 1251 3047
+deit3,top64_5x,column,matched_4,19,20,19,3,0,6,0,6,311 387 811 1251 2928 3047
+deit3,top64_8x,both,uniform,38,22,20,4,0,0,0,0,
+deit3,top64_8x,both,matched_0,38,22,20,4,0,0,0,0,
+deit3,top64_8x,both,matched_1,38,22,20,4,0,0,0,0,
+deit3,top64_8x,both,matched_2,38,22,20,4,0,0,0,0,
+deit3,top64_8x,both,matched_3,38,22,20,4,0,0,0,0,
+deit3,top64_8x,both,matched_4,38,22,20,4,0,0,0,0,
+deit3,top64_8x,row,uniform,22,22,20,4,0,0,0,0,
+deit3,top64_8x,row,matched_0,22,22,20,4,0,0,6,6,1649 2018 2249 2511 3714 6056
+deit3,top64_8x,row,matched_1,22,22,20,4,0,0,8,8,721 949 1649 2018 2249 2511 2869 3479
+deit3,top64_8x,row,matched_2,22,22,20,4,0,0,6,6,73 721 1649 2511 2869 2886
+deit3,top64_8x,row,matched_3,22,22,20,4,0,0,6,6,73 552 721 2018 5943 6056
+deit3,top64_8x,row,matched_4,22,22,20,4,0,0,7,7,73 721 949 2018 3479 5254 6056
+deit3,top64_8x,column,uniform,20,22,20,4,0,0,0,0,
+deit3,top64_8x,column,matched_0,20,22,20,4,0,9,0,9,311 387 810 1963 2710 3427 4057 5512 5881
+deit3,top64_8x,column,matched_1,20,22,20,4,0,9,0,9,810 900 1963 2497 4057 4713 5197 5461 5512
+deit3,top64_8x,column,matched_2,20,22,20,4,0,8,0,8,810 841 900 1963 2497 2710 3427 4057
+deit3,top64_8x,column,matched_3,20,22,20,4,0,6,0,6,311 387 810 2497 5461 5881
+deit3,top64_8x,column,matched_4,20,22,20,4,0,8,0,8,311 900 2497 3427 4057 5317 5512 5881
+deit3,top96_5x,both,uniform,38,22,18,2,2,1,1,2,778 2846
+deit3,top96_5x,both,matched_0,38,22,18,2,0,0,0,0,
+deit3,top96_5x,both,matched_1,38,22,18,2,0,0,0,0,
+deit3,top96_5x,both,matched_2,38,22,18,2,0,0,0,0,
+deit3,top96_5x,both,matched_3,38,22,18,2,0,0,0,0,
+deit3,top96_5x,both,matched_4,38,22,18,2,0,0,0,0,
+deit3,top96_5x,row,uniform,22,22,18,2,1,1,1,2,778 2846
+deit3,top96_5x,row,matched_0,22,22,18,2,0,0,6,6,73 721 949 2580 2846 3479
+deit3,top96_5x,row,matched_1,22,22,18,2,0,0,10,10,346 552 593 949 1649 2580 2886 3287 3479 3534
+deit3,top96_5x,row,matched_2,22,22,18,2,0,0,6,6,346 552 854 949 2580 3479
+deit3,top96_5x,row,matched_3,22,22,18,2,0,0,8,8,73 552 593 1013 1649 2886 3534 3714
+deit3,top96_5x,row,matched_4,22,22,18,2,0,0,7,7,552 721 854 2886 3287 3479 3714
+deit3,top96_5x,column,uniform,18,22,18,2,0,1,0,1,778
+deit3,top96_5x,column,matched_0,18,22,18,2,0,8,0,8,886 900 1963 2538 2818 2979 3047 3427
+deit3,top96_5x,column,matched_1,18,22,18,2,0,8,0,8,778 810 886 900 1820 2937 2979 3047
+deit3,top96_5x,column,matched_2,18,22,18,2,0,9,0,9,387 810 886 1251 1890 2818 2979 3047 3427
+deit3,top96_5x,column,matched_3,18,22,18,2,0,4,0,4,900 1963 2818 3047
+deit3,top96_5x,column,matched_4,18,22,18,2,0,8,0,8,778 810 811 886 900 2710 2979 3427
+deit3,top96_8x,both,uniform,33,19,15,1,0,0,0,0,
+deit3,top96_8x,both,matched_0,33,19,15,1,0,0,0,0,
+deit3,top96_8x,both,matched_1,33,19,15,1,0,0,0,0,
+deit3,top96_8x,both,matched_2,33,19,15,1,0,0,0,0,
+deit3,top96_8x,both,matched_3,33,19,15,1,0,0,0,0,
+deit3,top96_8x,both,matched_4,33,19,15,1,0,0,0,0,
+deit3,top96_8x,row,uniform,19,19,15,1,0,0,0,0,
+deit3,top96_8x,row,matched_0,19,19,15,1,0,0,4,4,552 3479 4437 6056
+deit3,top96_8x,row,matched_1,19,19,15,1,0,0,8,8,73 721 1649 2249 2511 3287 4437 6056
+deit3,top96_8x,row,matched_2,19,19,15,1,0,0,5,5,73 949 1649 2511 4437
+deit3,top96_8x,row,matched_3,19,19,15,1,0,0,5,5,552 721 2249 3714 6056
+deit3,top96_8x,row,matched_4,19,19,15,1,0,0,6,6,73 552 1649 2886 3287 5943
+deit3,top96_8x,column,uniform,15,19,15,1,0,0,0,0,
+deit3,top96_8x,column,matched_0,15,19,15,1,0,8,0,8,311 634 900 1963 2130 4057 5374 5461
+deit3,top96_8x,column,matched_1,15,19,15,1,0,8,0,8,311 810 900 2130 2928 4057 5374 5512
+deit3,top96_8x,column,matched_2,15,19,15,1,0,8,0,8,311 634 810 900 2130 2928 4057 5461
+deit3,top96_8x,column,matched_3,15,19,15,1,0,6,0,6,810 1963 2130 2937 4057 5374
+deit3,top96_8x,column,matched_4,15,19,15,1,0,5,0,5,900 1963 2130 2928 5881
