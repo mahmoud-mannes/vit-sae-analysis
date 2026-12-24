@@ -1,0 +1,4 @@
+pets_*_full.json text eol=lf linguist-generated=true
+outputs/*.npz binary linguist-generated=true
+provenance/* text eol=lf
+tables/*.csv text eol=lf linguist-generated=true
