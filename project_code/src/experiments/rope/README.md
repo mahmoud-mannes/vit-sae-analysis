@@ -154,3 +154,143 @@ The [routing recovery follow-up](routing_recovery/README.md) separates patch mix
 CLS weight in the six RB-7 heads on Naver ViT-S and ViT-B. It compares SSDC, ImageNet
 classification and a frozen Oxford-IIIT Pet segmentation readout, with paired image-level
 checks and [results](../../../../results/runs/imagenet1k_val/rope_interventions/routing_recovery/README.md).
+
+
+## W7 dense decomposition
+
+`w7_dense_decomposition.py` runs the W7 APE controls with frozen Pet or ADE20K
+heads and adds two sets of interventions. The default `axis="both"` selects the
+union of the W7 row and column features. The existing `row` and `column` options
+remain available. There are no separate row/column mean decompositions.
+
+### What is measured
+
+At the input of block 2, let `e = x - SAE.decode(z)` and let `r'` be the
+reconstruction after zeroing the selected positional latents. The patch arms
+start from `r'` and add the original error on prefix tokens in every arm.
+The original W7 `pos_zero` also removes prefix error, so it differs from
+`patch_none`. The full-error reference is `pos_zero_err`.
+
+| Condition | Patch correction |
+| --- | --- |
+| `patch_none` | None |
+| `patch_global` | Mean error over training images and patches |
+| `patch_image` | Mean error over patches of the current evaluation image |
+| `patch_other_image` | Mean error from a different evaluation source image |
+| `patch_position` | Training mean error for each patch slot |
+| `patch_position_perm` | The same training position means, assigned to shuffled slots |
+| `patch_image_position` | Current image mean plus the centered training position mean |
+
+Global and position means are estimated together on a seeded subset of the
+natural training split, without labels. The default is 1,000 images.
+`decomposition_images` controls this independently of the evaluation pilot.
+Image means are deliberately computed on the image being evaluated. The donor
+control rotates sources within each batch. For Pet placement it rotates
+complete four-view groups and keeps the view index fixed. Placement image means
+are computed per view. Training means come from natural images, including when
+scoring placement canvases.
+
+The position permutation is fixed across images. `seed` controls it and the
+embedding permutation. The embedding arms `embed_mean` and `embed_centered`
+respectively retain the mean patch PE and the patch PE minus that mean.
+`embed_zero` and `embed_perm` operate on the effective patch grid after
+interpolation. Prefix embeddings are preserved. At higher resolutions this
+permutation need not equal a permutation of the original 224px table.
+
+A benefit from the correctly assigned position mean over its permutation
+supports a role for spatial assignment under this intervention. The means may
+also encode dataset priors. A small difference does not establish that all
+remaining error is non-spatial. Donor contrasts and their standard errors are
+conditional on the batch assignment.
+
+### Notebook use
+
+Set paths **before importing** the runner. The SAE checkpoints are external.
+Point `W7_SAE_DIR` at the directory containing the `SAE_residual_APE_2_*.pt`
+files. Selectivity JSONs are read from the repository results directory by
+default; set `W7_SEL_DIR` if they live elsewhere. Keep their original
+subdirectory structure.
+
+```python
+import os, sys
+sys.path.insert(0, "/content/vit-sae-analysis/project_code/src")  # adjust to checkout
+os.environ["W7_SAE_DIR"] = "/content/drive/MyDrive/SAE_Models"  # adjust
+# os.environ["W7_SEL_DIR"] = "/path/to/SAE_20k_images_analysis"
+from experiments.rope.w7_dense_decomposition import run_model, run_models
+
+result = run_model("supervised", axis="both", pilot=True, pilot_images=500,
+                   output_dir="/content/w7_decomposition")
+```
+
+Defaults run all four W7 SAE configurations. Choose `dataset="ade20k"` for
+scene mIoU and pixel accuracy. Pets reports segmentation, box centre and
+placement. `resolution` accepts 224, 320 and 448. The runner uses the matching
+frozen head when available and otherwise records the 224px fallback.
+`data_root` overrides the data location. Without it, `DENSE_DATA` and
+`ADE_DATA` select the Pet and ADE20K caches. Data may download on first use.
+
+Other options include `sae_configs=[(64, 5)]`, `batch_size`,
+`placement_limit`, `latent_stat_images` (default 200), `decomposition_images`
+(default 1,000), `seed` and `conditions` (a list of base condition names).
+`intact` is always included. Omit `pilot=True` for the full evaluation.
+`run_models(models=["supervised", "dino", "augreg", "sam", "deit3"], ...)`
+runs several models. Each condition prints its progress and elapsed time.
+
+For a shell launcher from the repository root
+
+```bash
+PYTHONPATH=project_code/src python -m experiments.rope.run_w7_dense_decomposition \
+  --models supervised dino augreg sam deit3 --axis both --dataset pets \
+  --resolution 224 --pilot --pilot-images 500 --output-dir ./w7_decomposition
+```
+
+### Outputs
+
+Set `output_dir` or `W7_DECOMPOSITION_OUTPUT` to choose the output folder.
+Each model writes a readable JSON summary and per-condition NPZ arrays under
+`outputs/`. Filenames include dataset, model, resolution, axis, pilot/full
+mode and a protocol signature. The JSON records calibration rows, SAE paths,
+head digest, metric estimates and standard errors, paired contrasts and array
+paths. Contrast names state the subtraction order. A rerun with the same
+settings overwrites those outputs.
+
+### Smoke tests
+
+From the repository root, run the following in a Colab cell with the repo
+checked out. The first command needs PyTorch and makes no downloads.
+
+```python
+!python tests/smoke_w7_decomposition.py
+```
+
+The optional architecture check uses installed `transformers` and `timm`
+with random weights and checks PE edits at 224 and 320px.
+
+```python
+!python tests/smoke_w7_decomposition.py --architectures
+```
+
+For a small real run, set the paths above and export them to the subprocess.
+This loads the actual model, SAE and frozen head and scores eight images.
+It may download the backbone or dataset on first use.
+
+```python
+!python tests/smoke_w7_decomposition.py --real --model supervised --images 8 --output /content/w7_smoke
+```
+
+A failure prints the condition and Python traceback. Check the missing path,
+GPU memory or traceback before starting a full run. The synthetic runner test
+also checks JSON output and paired contrasts with the repo dependencies installed.
+
+```python
+!python tests/test_w7_decomposition_runner.py
+```
+
+
+An offline integration smoke test also runs a small random ViT and SAE through
+the real Pet and ADE20K scoring paths with synthetic data. It requires the
+repository's model libraries and downloads no weights.
+
+```python
+!python tests/smoke_w7_decomposition_integration.py
+```
