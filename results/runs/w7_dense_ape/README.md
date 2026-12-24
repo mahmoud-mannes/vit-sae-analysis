@@ -1,5 +1,7 @@
 # W7 APE interventions on Oxford-IIIT Pet at 224 px
 
+> **Updated single-axis matched controls.** For results that exclude the full union of row and column features, use the [corrected controls and paired comparisons](../w7_dense_ape_union_controls/). This directory preserves the original runs from PR #18. The direct positional edits, resampling conditions and both-axis controls are unchanged.
+
 **The placement heads track the pet much better when the selected features stay at the correct patch location.** Across all five models and four SAE configurations, borrowing the features from the same location in another image beat shuffling them across locations in the same image. This held for both vertical and horizontal moves, including when scored by absolute error.
 
 Adding back the SAE reconstruction error after zeroing the selected features improved segmentation in all 20 model–SAE combinations. Signed tracking rose in 9 of 20 vertically and 7 of 20 horizontally. The results support a role for the spatial arrangement of the selected features. They leave open what other information the residual carries.

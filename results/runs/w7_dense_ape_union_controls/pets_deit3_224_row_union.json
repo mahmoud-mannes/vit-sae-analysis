@@ -1,0 +1,5424 @@
+{
+  "experiment": "w7_dense_ape_union_controls",
+  "selection": "exclude_row_column_union",
+  "model": "deit3",
+  "axis": "row",
+  "source": "results/runs/w7_dense_ape/pets_deit3_224_row_full.json",
+  "source_sha256": "ec5a655f052faaf4cf30a16f8bd895fc010a28d4c78389d4de1b3e829f53867e",
+  "head_digest": "372e002b79170897",
+  "environment": {
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA A100-PCIE-40GB"
+  },
+  "saes": {
+    "top64_5x": {
+      "positional_features": [
+        2089,
+        810,
+        2928,
+        101,
+        2710,
+        3400,
+        2249,
+        811,
+        3688,
+        2308,
+        387,
+        2194,
+        1251,
+        311,
+        3047,
+        3427,
+        900,
+        2818,
+        1963,
+        1820
+      ],
+      "excluded_union": [
+        73,
+        101,
+        311,
+        346,
+        387,
+        552,
+        593,
+        721,
+        810,
+        811,
+        854,
+        900,
+        949,
+        955,
+        1013,
+        1251,
+        1649,
+        1820,
+        1963,
+        2089,
+        2194,
+        2249,
+        2308,
+        2580,
+        2710,
+        2818,
+        2886,
+        2928,
+        2937,
+        3047,
+        3400,
+        3427,
+        3479,
+        3534,
+        3688,
+        3714
+      ],
+      "matched_draws": [
+        [
+          1836,
+          1218,
+          2402,
+          1770,
+          2239,
+          3287,
+          2932,
+          562,
+          1962,
+          49,
+          217,
+          3791,
+          306,
+          1298,
+          3071,
+          1650,
+          2380,
+          830,
+          349,
+          1564
+        ],
+        [
+          2056,
+          2739,
+          3451,
+          2511,
+          2239,
+          3306,
+          1097,
+          2402,
+          2475,
+          49,
+          2380,
+          3071,
+          1770,
+          2343,
+          562,
+          1218,
+          1904,
+          3124,
+          283,
+          2797
+        ],
+        [
+          2203,
+          2511,
+          1770,
+          562,
+          2797,
+          2921,
+          830,
+          2380,
+          3670,
+          778,
+          1218,
+          2353,
+          2739,
+          2343,
+          306,
+          283,
+          349,
+          1581,
+          673,
+          2239
+        ],
+        [
+          1836,
+          1218,
+          558,
+          1770,
+          1150,
+          3762,
+          3181,
+          349,
+          2632,
+          3659,
+          2055,
+          2353,
+          2739,
+          283,
+          2380,
+          3071,
+          1904,
+          1564,
+          3451,
+          3287
+        ],
+        [
+          301,
+          1650,
+          3071,
+          1770,
+          1564,
+          1339,
+          3181,
+          217,
+          2475,
+          3306,
+          2055,
+          3791,
+          1218,
+          2402,
+          558,
+          2380,
+          1904,
+          2932,
+          283,
+          2239
+        ]
+      ],
+      "replaced_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matching_stats": "matching/deit3_top64_5x.npz",
+      "matching_sha256": "4600df550329e9c91ef08ff20a6a475e7b6a207230720734486060f3ce5a375e"
+    },
+    "top64_8x": {
+      "positional_features": [
+        5317,
+        6095,
+        3287,
+        810,
+        5197,
+        4713,
+        5881,
+        4057,
+        634,
+        2710,
+        2497,
+        3400,
+        387,
+        311,
+        5461,
+        955,
+        5512,
+        3427,
+        900,
+        1963,
+        1820,
+        841
+      ],
+      "excluded_union": [
+        73,
+        311,
+        387,
+        552,
+        634,
+        721,
+        810,
+        841,
+        900,
+        949,
+        955,
+        1649,
+        1820,
+        1963,
+        2018,
+        2249,
+        2497,
+        2511,
+        2710,
+        2869,
+        2886,
+        3287,
+        3400,
+        3427,
+        3479,
+        3714,
+        4057,
+        4713,
+        5197,
+        5254,
+        5317,
+        5461,
+        5512,
+        5881,
+        5886,
+        5943,
+        6056,
+        6095
+      ],
+      "matched_draws": [
+        [
+          1175,
+          796,
+          4861,
+          918,
+          4420,
+          6111,
+          2921,
+          5469,
+          2194,
+          704,
+          4080,
+          4258,
+          1770,
+          2353,
+          2055,
+          2932,
+          1904,
+          1650,
+          558,
+          744,
+          1097,
+          2964
+        ],
+        [
+          2797,
+          953,
+          3188,
+          558,
+          722,
+          6111,
+          1175,
+          744,
+          5356,
+          4661,
+          53,
+          2232,
+          881,
+          1650,
+          5469,
+          1564,
+          5973,
+          2353,
+          4482,
+          4080,
+          2937,
+          2928
+        ],
+        [
+          6111,
+          796,
+          4861,
+          2353,
+          5137,
+          2921,
+          4563,
+          881,
+          5356,
+          1908,
+          558,
+          2232,
+          3924,
+          1650,
+          5658,
+          4619,
+          1904,
+          4482,
+          2055,
+          5973,
+          5781,
+          2928
+        ],
+        [
+          191,
+          5740,
+          5356,
+          2239,
+          5137,
+          2932,
+          1013,
+          1770,
+          4861,
+          3181,
+          53,
+          2485,
+          4080,
+          2739,
+          558,
+          788,
+          5973,
+          744,
+          2055,
+          918,
+          2921,
+          4563
+        ],
+        [
+          1097,
+          4852,
+          3188,
+          558,
+          2194,
+          1013,
+          4861,
+          4080,
+          796,
+          4563,
+          3924,
+          2485,
+          2739,
+          4482,
+          744,
+          2934,
+          918,
+          5658,
+          881,
+          1770,
+          4258,
+          4661
+        ]
+      ],
+      "replaced_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matching_stats": "matching/deit3_top64_8x.npz",
+      "matching_sha256": "18fb20ca2541c3a7ea27bc7e6fbdf6feb5ac63c4b94165f16c965bef6fa505db"
+    },
+    "top96_5x": {
+      "positional_features": [
+        810,
+        959,
+        2928,
+        634,
+        886,
+        2710,
+        778,
+        811,
+        3400,
+        387,
+        2249,
+        1890,
+        1251,
+        3047,
+        2538,
+        3427,
+        900,
+        2818,
+        1963,
+        2979,
+        2937,
+        1820
+      ],
+      "excluded_union": [
+        73,
+        346,
+        387,
+        552,
+        593,
+        634,
+        721,
+        778,
+        810,
+        811,
+        854,
+        886,
+        900,
+        949,
+        959,
+        1013,
+        1251,
+        1649,
+        1820,
+        1890,
+        1963,
+        2249,
+        2538,
+        2580,
+        2710,
+        2818,
+        2846,
+        2886,
+        2928,
+        2937,
+        2979,
+        3047,
+        3287,
+        3400,
+        3427,
+        3479,
+        3534,
+        3714
+      ],
+      "matched_draws": [
+        [
+          2921,
+          611,
+          3124,
+          796,
+          881,
+          3188,
+          2511,
+          2374,
+          2194,
+          1218,
+          3001,
+          1589,
+          1650,
+          2739,
+          3722,
+          217,
+          2666,
+          1770,
+          3314,
+          3181,
+          88,
+          2239
+        ],
+        [
+          1218,
+          3762,
+          2921,
+          3454,
+          217,
+          3188,
+          562,
+          2353,
+          1339,
+          2402,
+          326,
+          3571,
+          744,
+          1650,
+          2849,
+          2511,
+          2739,
+          3659,
+          3597,
+          1589,
+          3197,
+          545
+        ],
+        [
+          1589,
+          611,
+          3124,
+          2568,
+          2402,
+          2374,
+          562,
+          52,
+          2239,
+          2666,
+          1770,
+          3793,
+          2511,
+          2739,
+          3722,
+          1650,
+          3451,
+          2964,
+          3264,
+          3597,
+          2194,
+          545
+        ],
+        [
+          2402,
+          49,
+          830,
+          3022,
+          562,
+          3613,
+          217,
+          52,
+          3188,
+          2666,
+          326,
+          3571,
+          2009,
+          131,
+          2232,
+          283,
+          881,
+          3597,
+          2921,
+          1564,
+          2568,
+          611
+        ],
+        [
+          3597,
+          3188,
+          2921,
+          3454,
+          2402,
+          49,
+          562,
+          1888,
+          3762,
+          2511,
+          2374,
+          3571,
+          2009,
+          558,
+          2239,
+          2055,
+          2666,
+          52,
+          1589,
+          326,
+          545,
+          3197
+        ]
+      ],
+      "replaced_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matching_stats": "matching/deit3_top96_5x.npz",
+      "matching_sha256": "3fbd6ffb931c54c29631354b23ccfc027775a25a6c85ab06b76e6b11b047d04a"
+    },
+    "top96_8x": {
+      "positional_features": [
+        6095,
+        810,
+        5317,
+        2928,
+        4713,
+        4057,
+        5881,
+        634,
+        2130,
+        3400,
+        5374,
+        311,
+        5461,
+        5512,
+        900,
+        1963,
+        2937,
+        36,
+        1820
+      ],
+      "excluded_union": [
+        36,
+        73,
+        311,
+        552,
+        634,
+        721,
+        810,
+        900,
+        949,
+        1649,
+        1820,
+        1963,
+        2130,
+        2249,
+        2511,
+        2886,
+        2928,
+        2937,
+        3287,
+        3400,
+        3479,
+        3714,
+        4057,
+        4437,
+        4713,
+        5317,
+        5374,
+        5461,
+        5512,
+        5881,
+        5943,
+        6056,
+        6095
+      ],
+      "matched_draws": [
+        [
+          5854,
+          4080,
+          191,
+          3188,
+          2921,
+          53,
+          5197,
+          1770,
+          5469,
+          2964,
+          5497,
+          2009,
+          5658,
+          2055,
+          3451,
+          4592,
+          5137,
+          5356,
+          780
+        ],
+        [
+          1679,
+          1770,
+          2568,
+          2932,
+          6111,
+          2353,
+          4861,
+          131,
+          53,
+          191,
+          5973,
+          2934,
+          744,
+          3264,
+          3188,
+          316,
+          5137,
+          1013,
+          780
+        ],
+        [
+          49,
+          2402,
+          953,
+          316,
+          6111,
+          3924,
+          5197,
+          3659,
+          558,
+          2932,
+          2353,
+          4080,
+          2055,
+          5973,
+          5497,
+          2239,
+          2964,
+          52,
+          2568
+        ],
+        [
+          1729,
+          131,
+          2932,
+          6111,
+          5781,
+          5973,
+          5657,
+          1564,
+          3924,
+          5000,
+          5497,
+          2934,
+          5533,
+          2739,
+          4592,
+          4080,
+          191,
+          841,
+          5240
+        ],
+        [
+          1141,
+          131,
+          191,
+          4482,
+          780,
+          4592,
+          1013,
+          1097,
+          562,
+          2710,
+          3722,
+          3188,
+          2055,
+          5973,
+          2353,
+          5644,
+          2932,
+          2568,
+          4920
+        ]
+      ],
+      "replaced_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matching_stats": "matching/deit3_top96_8x.npz",
+      "matching_sha256": "56f2c0e7a4966ffee92a1d37225c3403128531b943ebade6381fbcbe27e7a8ef"
+    }
+  },
+  "conditions": {
+    "rand_matched_0": {
+      "sae": "top64_5x",
+      "draw": 0,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.15671983706872,
+            "standard_error": 0.15341663489681834,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.427428434049878,
+            "standard_error": 0.06858095447225009,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31084641575896993,
+            "standard_error": 0.0195625013459305,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.484225041117396,
+            "standard_error": 0.09265000723478917,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.025213084341239485,
+            "standard_error": 0.012979784996774513,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.613685176349648,
+            "standard_error": 0.07167043918561389,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12458967345919958,
+            "standard_error": 0.01354991959752735,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.479959982093674,
+            "standard_error": 0.09289761155689369,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.02094802531751831,
+            "standard_error": 0.01240518231645973,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 70.47755432128906,
+            "standard_error": 0.37611129879951477,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": -3.9632890224456787,
+            "standard_error": 0.5213016271591187,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 87.6,
+            "standard_error": 0.6831593567438762,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.522804873877641,
+            "standard_error": 0.10878743176300118,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 16.049718856811523,
+            "standard_error": 0.4766072928905487,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 5.515680313110352,
+            "standard_error": 0.30830690264701843,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 86.9000015258789,
+            "standard_error": 1.0413810014724731,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 53.2,
+            "standard_error": 0.4122255813628382,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 16.291333192510873,
+            "standard_error": 0.22498315409818317,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 60.77350997924805,
+            "standard_error": 0.5646923780441284,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -1.3581491708755493,
+            "standard_error": 0.45854952931404114,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 86.1,
+            "standard_error": 0.7087258230742636,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.1289919034710945,
+            "standard_error": 0.13007367652015,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 28.383453369140625,
+            "standard_error": 0.4487168788909912,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 5.0811767578125,
+            "standard_error": 0.3829600214958191,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 96.80000305175781,
+            "standard_error": 0.5431897640228271,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 59.8,
+            "standard_error": 0.6398197944494758,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.711295617903982,
+            "standard_error": 0.1731717885609936,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0.npz",
+      "sha256": "8725ac69f0cd5f4615f64b2021ae778568f72350469bcc0ae5ecb7434df5f626"
+    },
+    "rand_matched_0_err": {
+      "sae": "top64_5x",
+      "draw": 0,
+      "error_preserved": true,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.36691014094637,
+            "standard_error": 0.15373919335616862,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.432059468824573,
+            "standard_error": 0.06898213743705199,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3062153809842744,
+            "standard_error": 0.018539038149556087,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.479508275778122,
+            "standard_error": 0.09279773399834122,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.020496319001965597,
+            "standard_error": 0.012218760868795756,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.622187043460323,
+            "standard_error": 0.07163564979457741,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.11608780634852447,
+            "standard_error": 0.014650349934719632,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.487238479914342,
+            "standard_error": 0.09301212604801326,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.028226523138184478,
+            "standard_error": 0.012675134077332268,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 96.73308563232422,
+            "standard_error": 0.38270676136016846,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": -3.881159782409668,
+            "standard_error": 0.48749691247940063,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 99.25,
+            "standard_error": 0.1922874787251486,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.107824900427035,
+            "standard_error": 0.09436993949854178,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 47.1204719543457,
+            "standard_error": 0.42152172327041626,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": -2.5361216068267822,
+            "standard_error": 0.2186102569103241,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 99.80000305175781,
+            "standard_error": 0.14135056734085083,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 75.25,
+            "standard_error": 0.7909254472218371,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 9.209883729566116,
+            "standard_error": 0.15206171413348993,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 61.92427062988281,
+            "standard_error": 0.48427432775497437,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -4.025101184844971,
+            "standard_error": 0.3039182126522064,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 89.35,
+            "standard_error": 0.6476858783368655,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.690173903031616,
+            "standard_error": 0.12851751548060558,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 32.8838996887207,
+            "standard_error": 0.2921324074268341,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -1.5302549600601196,
+            "standard_error": 0.23698373138904572,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 99.8499984741211,
+            "standard_error": 0.11175863444805145,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 72.45,
+            "standard_error": 0.7868396384376023,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 8.475460597355754,
+            "standard_error": 0.11820154109453855,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_err.npz",
+      "sha256": "3f5e225b193547815eb7c17cd64035078c8258ee0ec0b9eb8317fd1e7104a0f2"
+    },
+    "rand_matched_1": {
+      "sae": "top64_5x",
+      "draw": 1,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.15073683722125,
+            "standard_error": 0.15289792724135745,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.421765434046269,
+            "standard_error": 0.06857619523646019,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3165094157625789,
+            "standard_error": 0.019275888554889223,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.478072935406499,
+            "standard_error": 0.09257880760722541,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.019060978630342982,
+            "standard_error": 0.013080490409935199,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.614856922887849,
+            "standard_error": 0.07174890506832386,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12341792692099761,
+            "standard_error": 0.013698985609158193,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.479392349464227,
+            "standard_error": 0.09286040779411314,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.020380392688070504,
+            "standard_error": 0.012714119945392333,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 63.25546646118164,
+            "standard_error": 0.4112169146537781,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 5.201656341552734,
+            "standard_error": 0.610748291015625,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 84.8,
+            "standard_error": 0.7276602843975268,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 7.007727960193035,
+            "standard_error": 0.10670972010377441,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 25.10403060913086,
+            "standard_error": 0.5443173050880432,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 7.982946872711182,
+            "standard_error": 0.35419023036956787,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 93.0999984741211,
+            "standard_error": 0.7667972445487976,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 58.4,
+            "standard_error": 0.6122212139535962,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 14.227077860719694,
+            "standard_error": 0.20318040467951357,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 70.28258514404297,
+            "standard_error": 0.6337026357650757,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -10.330947875976562,
+            "standard_error": 0.5513415932655334,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 99.80000305175781,
+            "standard_error": 0.14135056734085083,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 88.5,
+            "standard_error": 0.665727566796804,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.027446448559663,
+            "standard_error": 0.13626625333570164,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 25.672496795654297,
+            "standard_error": 0.5552427172660828,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 4.139442443847656,
+            "standard_error": 0.5162734985351562,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 94.5,
+            "standard_error": 0.7072836756706238,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 60.05,
+            "standard_error": 0.6456891004302415,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.853008918236105,
+            "standard_error": 0.17890451049544573,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_1.npz",
+      "sha256": "7fc26c6787065508e6a462615d9609cc5fe6390c6d4fbabb9b912ce98e3e92ab"
+    },
+    "rand_matched_2": {
+      "sae": "top64_5x",
+      "draw": 2,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.04946429004137,
+            "standard_error": 0.15346466321355642,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.4238576486914845,
+            "standard_error": 0.06855970343487518,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31441720111736343,
+            "standard_error": 0.019381841230004533,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.481953977078276,
+            "standard_error": 0.09261982380818615,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.022942020302119417,
+            "standard_error": 0.01316818969881279,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.616093034257641,
+            "standard_error": 0.07168577646795643,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1221818155512065,
+            "standard_error": 0.01381817920232088,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.477629669981999,
+            "standard_error": 0.09278495175941504,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.018617713205842414,
+            "standard_error": 0.01253313526450299,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 63.724273681640625,
+            "standard_error": 0.47806474566459656,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 12.141613960266113,
+            "standard_error": 0.6304830312728882,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 99.9000015258789,
+            "standard_error": 0.10000000149011612,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 88.0,
+            "standard_error": 0.6756156129460423,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.512829579260885,
+            "standard_error": 0.10085497602168673,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 24.92909049987793,
+            "standard_error": 0.5781722664833069,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 4.390410900115967,
+            "standard_error": 0.3993273079395294,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 92.0,
+            "standard_error": 0.8226036429405212,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 55.5,
+            "standard_error": 0.514796090714581,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 15.834823834941702,
+            "standard_error": 0.22041101944769448,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 69.4411849975586,
+            "standard_error": 0.6283830404281616,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -4.613826751708984,
+            "standard_error": 0.5366733074188232,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 99.80000305175781,
+            "standard_error": 0.14135058224201202,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 89.3,
+            "standard_error": 0.6487919010984423,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.880759425491702,
+            "standard_error": 0.13499813294323873,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 16.312795639038086,
+            "standard_error": 0.5255229473114014,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 0.3357473313808441,
+            "standard_error": 0.49664080142974854,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 84.4000015258789,
+            "standard_error": 1.1148465871810913,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 59.2,
+            "standard_error": 0.6639283099859509,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.079085648044638,
+            "standard_error": 0.15095399244185026,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_2.npz",
+      "sha256": "51e86394a182643d027232535c009eea705d097e707c9d0d3c1dd5a78a007259"
+    },
+    "rand_matched_3": {
+      "sae": "top64_5x",
+      "draw": 3,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.92117433740627,
+            "standard_error": 0.15324780530062937,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.426212318045697,
+            "standard_error": 0.06859993755918224,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31206253176315096,
+            "standard_error": 0.019072764649062924,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.477064762740869,
+            "standard_error": 0.09257909880222104,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.018052805964712506,
+            "standard_error": 0.01327101018870298,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.612890017974801,
+            "standard_error": 0.07174028712769825,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12538483183404578,
+            "standard_error": 0.013598807897359084,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.477870051394091,
+            "standard_error": 0.09282994004179115,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.018858094617934806,
+            "standard_error": 0.012854518886128765,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 69.96798706054688,
+            "standard_error": 0.36596596240997314,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 4.879958152770996,
+            "standard_error": 0.5337575674057007,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 87.4,
+            "standard_error": 0.6868127195325606,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.807903129394565,
+            "standard_error": 0.11317606853094427,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 20.217023849487305,
+            "standard_error": 0.5028049945831299,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 3.3808603286743164,
+            "standard_error": 0.31909531354904175,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 90.6500015258789,
+            "standard_error": 0.8949181437492371,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 57.7,
+            "standard_error": 0.6008918963266778,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 13.011690424093787,
+            "standard_error": 0.18208201029191778,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 61.39348602294922,
+            "standard_error": 0.5502275228500366,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -2.8316431045532227,
+            "standard_error": 0.4847337007522583,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 99.80000305175781,
+            "standard_error": 0.14135056734085083,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 87.15,
+            "standard_error": 0.6912708263447512,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.880072979644244,
+            "standard_error": 0.12871407046239497,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 28.865863800048828,
+            "standard_error": 0.4817102551460266,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 3.0034730434417725,
+            "standard_error": 0.4037281572818756,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 96.5999984741211,
+            "standard_error": 0.5511294603347778,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 59.8,
+            "standard_error": 0.651447913792334,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 12.18804260986496,
+            "standard_error": 0.17718969593000872,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_3.npz",
+      "sha256": "59679fbddc021f17f26d5f85724f36b884c2d2dcac4bd2d105505ebebbb425ca"
+    },
+    "rand_matched_4": {
+      "sae": "top64_5x",
+      "draw": 4,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.97651492360654,
+            "standard_error": 0.15220512787111112,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.425137129218361,
+            "standard_error": 0.06862166276898214,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31313772059048706,
+            "standard_error": 0.018990648517187066,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.47581106737306,
+            "standard_error": 0.09256177869887844,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.01679911059690371,
+            "standard_error": 0.01284780049499343,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.611965056267247,
+            "standard_error": 0.07169796958828538,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12630979354160005,
+            "standard_error": 0.01367919628126546,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.477660770124957,
+            "standard_error": 0.09288979371634971,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.018648813348799698,
+            "standard_error": 0.012704535039455261,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 68.8673095703125,
+            "standard_error": 0.3728065490722656,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 0.8465847969055176,
+            "standard_error": 0.5306892991065979,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 89.55,
+            "standard_error": 0.6432038644249669,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.093120225594968,
+            "standard_error": 0.09994232682194057,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 20.245630264282227,
+            "standard_error": 0.49393871426582336,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 5.310849666595459,
+            "standard_error": 0.31204551458358765,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 90.5,
+            "standard_error": 0.9003113508224487,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 55.3,
+            "standard_error": 0.5021575073243078,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 14.67975414351237,
+            "standard_error": 0.20850762314217025,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 61.26336669921875,
+            "standard_error": 0.5545956492424011,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -3.8772127628326416,
+            "standard_error": 0.4744594991207123,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 86.3,
+            "standard_error": 0.7055549644129846,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.062184022686312,
+            "standard_error": 0.13288745491995602,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 30.774682998657227,
+            "standard_error": 0.46216922998428345,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 5.065369606018066,
+            "standard_error": 0.38684791326522827,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 98.0,
+            "standard_error": 0.4372541606426239,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 60.65,
+            "standard_error": 0.6553678409923751,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 12.059128730744124,
+            "standard_error": 0.17783398069945333,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_4.npz",
+      "sha256": "1fb019d02ba72287d00723eb2389f681e4ee54ebd5211208091c8eb380b00df9"
+    },
+    "rand_matched_0_top64_8x": {
+      "sae": "top64_8x",
+      "draw": 0,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.67166492184877,
+            "standard_error": 0.1551159901798262,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.429195973703305,
+            "standard_error": 0.06859292081077668,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.309078876105543,
+            "standard_error": 0.01867061960463338,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.477245714945903,
+            "standard_error": 0.09263837640386541,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.01823375816974694,
+            "standard_error": 0.01278025383383261,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.609631045779674,
+            "standard_error": 0.07159026043164193,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12864380402917308,
+            "standard_error": 0.013413820293845104,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.4779439632230575,
+            "standard_error": 0.09290154058209552,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.01893200644690054,
+            "standard_error": 0.01260831821527596,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 75.56792449951172,
+            "standard_error": 0.3629711866378784,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 5.6700029373168945,
+            "standard_error": 0.6102020144462585,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 92.65,
+            "standard_error": 0.5601707697580188,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 5.980034785474442,
+            "standard_error": 0.10926610339109016,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 18.24603271484375,
+            "standard_error": 0.5239449739456177,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 4.223563194274902,
+            "standard_error": 0.33242177963256836,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 86.69999694824219,
+            "standard_error": 1.0412465333938599,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 51.65,
+            "standard_error": 0.32385549614354603,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 19.691730490661396,
+            "standard_error": 0.2409993891591463,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 61.4500617980957,
+            "standard_error": 0.5535514950752258,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 0.5891280770301819,
+            "standard_error": 0.40572991967201233,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 86.85,
+            "standard_error": 0.6964643297129888,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.032309190776883,
+            "standard_error": 0.12649138524334752,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 29.10993003845215,
+            "standard_error": 0.4007799029350281,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -2.387086868286133,
+            "standard_error": 0.3785799443721771,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 98.94999694824219,
+            "standard_error": 0.3106348216533661,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 65.85,
+            "standard_error": 0.7360837719440086,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.841944994123615,
+            "standard_error": 0.1342137511984058,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_top64_8x.npz",
+      "sha256": "0f47cf61282bd1804b2535b15c6986b961f6f9a9b00815b10d08f8f4395c44d8"
+    },
+    "rand_matched_0_err_top64_8x": {
+      "sae": "top64_8x",
+      "draw": 0,
+      "error_preserved": true,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 91.74943027668321,
+            "standard_error": 0.1573778829966001,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.437504452644147,
+            "standard_error": 0.06899386299536148,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.30077039716470116,
+            "standard_error": 0.01781508719582506,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.475400605197629,
+            "standard_error": 0.09276848012879087,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.016388648421472102,
+            "standard_error": 0.012086821620713555,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.616344281065861,
+            "standard_error": 0.07158017313982275,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12193056874298633,
+            "standard_error": 0.014620430738509622,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.485939347689113,
+            "standard_error": 0.0930010054082374,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.0269273909129562,
+            "standard_error": 0.012766986500365767,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 96.31483459472656,
+            "standard_error": 0.37405917048454285,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 4.468505859375,
+            "standard_error": 0.41840770840644836,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 98.9,
+            "standard_error": 0.23204276296373444,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.305042203166047,
+            "standard_error": 0.09711461860528668,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 54.51515579223633,
+            "standard_error": 0.34073030948638916,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 3.810946464538574,
+            "standard_error": 0.20230843126773834,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 78.2,
+            "standard_error": 0.784458651157201,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 8.681929550760863,
+            "standard_error": 0.15622550821242373,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 61.23423385620117,
+            "standard_error": 0.5055800676345825,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -1.9104045629501343,
+            "standard_error": 0.34687796235084534,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 90.2,
+            "standard_error": 0.6279763963353673,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.519977437750416,
+            "standard_error": 0.12261847272773281,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 32.34096908569336,
+            "standard_error": 0.31085705757141113,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 1.0908783674240112,
+            "standard_error": 0.24629433453083038,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 99.55000305175781,
+            "standard_error": 0.2057664394378662,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 72.75,
+            "standard_error": 0.7909254472218371,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 8.453718849986185,
+            "standard_error": 0.11806288161069828,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_err_top64_8x.npz",
+      "sha256": "b64e6118da3da08a0a2d66754b8b14276e09c4bc93ae83f0a9905785ac58a9b4"
+    },
+    "rand_matched_1_top64_8x": {
+      "sae": "top64_8x",
+      "draw": 1,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.03807968357594,
+            "standard_error": 0.15515852484915357,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.4199462989623495,
+            "standard_error": 0.06846344397659662,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3183285508464983,
+            "standard_error": 0.019077977216034183,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.4763681714142445,
+            "standard_error": 0.09264763291888452,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.01735621463808817,
+            "standard_error": 0.013035582459794498,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.615209962287056,
+            "standard_error": 0.07158549835736887,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12306488752179082,
+            "standard_error": 0.013564920021229342,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.482280848006185,
+            "standard_error": 0.09291955659851565,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.023268891230029044,
+            "standard_error": 0.012676155966730426,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 74.5810775756836,
+            "standard_error": 0.3709471821784973,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 15.173068046569824,
+            "standard_error": 0.6079779863357544,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 92.75,
+            "standard_error": 0.55699887589451,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.019887436044459,
+            "standard_error": 0.11221027701188357,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 19.794015884399414,
+            "standard_error": 0.5621525645256042,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": -1.1238692998886108,
+            "standard_error": 0.3439100384712219,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 87.25,
+            "standard_error": 1.0227333307266235,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 52.3,
+            "standard_error": 0.3388581190186017,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 19.710643321458175,
+            "standard_error": 0.2581871545153831,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 63.39286804199219,
+            "standard_error": 0.5692095160484314,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -0.6478146910667419,
+            "standard_error": 0.3950636684894562,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 87.8,
+            "standard_error": 0.6794274218940692,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.897632344158328,
+            "standard_error": 0.13248295702660873,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 23.08113670349121,
+            "standard_error": 0.37455934286117554,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 0.7584511637687683,
+            "standard_error": 0.3520656228065491,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 97.75,
+            "standard_error": 0.45015567541122437,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 63.85,
+            "standard_error": 0.7114658696548162,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.85495932274023,
+            "standard_error": 0.1263939152657357,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_1_top64_8x.npz",
+      "sha256": "7a7ce3dbc0f0ecbafa70c60189ae865173df5df1589547d0fb5ca269b04fd6e0"
+    },
+    "rand_matched_2_top64_8x": {
+      "sae": "top64_8x",
+      "draw": 2,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.12138883089499,
+            "standard_error": 0.15403747473763646,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.427649166786402,
+            "standard_error": 0.068616482320175,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3106256830224456,
+            "standard_error": 0.01916166349483816,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.476684792780081,
+            "standard_error": 0.09261834443775349,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.017672836003925156,
+            "standard_error": 0.013080202965681397,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.609741319953033,
+            "standard_error": 0.07155620353001271,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1285335298558148,
+            "standard_error": 0.013499269089922225,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.4821610069548345,
+            "standard_error": 0.09293497195640837,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.023149050178678098,
+            "standard_error": 0.012688049545425413,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 84.5009994506836,
+            "standard_error": 0.3850115239620209,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 1.376063346862793,
+            "standard_error": 0.598015546798706,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 96.7,
+            "standard_error": 0.39276489693487665,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 5.17863293191304,
+            "standard_error": 0.10349669651356454,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 39.52472686767578,
+            "standard_error": 0.5357261300086975,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 0.6092563271522522,
+            "standard_error": 0.33278560638427734,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 99.05000305175781,
+            "standard_error": 0.2944217920303345,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 56.35,
+            "standard_error": 0.5267399310427824,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 16.944932161119517,
+            "standard_error": 0.24170910768958384,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 62.82647705078125,
+            "standard_error": 0.5501412749290466,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 0.6795752048492432,
+            "standard_error": 0.3810451030731201,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 89.6,
+            "standard_error": 0.6420687286048529,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.737307615061195,
+            "standard_error": 0.12812362238974617,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 20.70911407470703,
+            "standard_error": 0.3738887310028076,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -1.6846588850021362,
+            "standard_error": 0.324372798204422,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 96.44999694824219,
+            "standard_error": 0.5658778548240662,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 61.8,
+            "standard_error": 0.6828076055714568,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.906771947930054,
+            "standard_error": 0.12371089371357934,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_2_top64_8x.npz",
+      "sha256": "0a8e1dbf4681033f69583b2a6e6aab03be943a9cc70bf1cf43a5ee5b2cf8013e"
+    },
+    "rand_matched_3_top64_8x": {
+      "sae": "top64_8x",
+      "draw": 3,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.78671277239677,
+            "standard_error": 0.1536064553543383,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.429583620139642,
+            "standard_error": 0.06862828890200258,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.30869122966920515,
+            "standard_error": 0.01827442908220973,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.476313593426296,
+            "standard_error": 0.09255033762744296,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.017301636650138685,
+            "standard_error": 0.012988084463200126,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.616951590057021,
+            "standard_error": 0.07163951421661063,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12132325975182655,
+            "standard_error": 0.01391186580062479,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.483615919269823,
+            "standard_error": 0.09286206301930418,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.024603962493666382,
+            "standard_error": 0.012704215222381314,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 72.85760498046875,
+            "standard_error": 0.35865962505340576,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 21.671260833740234,
+            "standard_error": 0.5774989724159241,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 92.9,
+            "standard_error": 0.5521728849689153,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 5.8988816867981635,
+            "standard_error": 0.10721941228870006,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 29.14478874206543,
+            "standard_error": 0.5202418565750122,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 1.3179174661636353,
+            "standard_error": 0.3101254999637604,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 95.80000305175781,
+            "standard_error": 0.6146036982536316,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 52.15,
+            "standard_error": 0.3361405814395079,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 21.084676272741387,
+            "standard_error": 0.2625445672563473,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 59.67253494262695,
+            "standard_error": 0.5532103180885315,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -2.7342145442962646,
+            "standard_error": 0.4200357496738434,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 88.75,
+            "standard_error": 0.6605860079307416,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.041894999344129,
+            "standard_error": 0.12324715811816551,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 31.889793395996094,
+            "standard_error": 0.41582950949668884,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -4.2511701583862305,
+            "standard_error": 0.3776809573173523,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 99.3499984741211,
+            "standard_error": 0.23902855813503265,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 70.25,
+            "standard_error": 0.7765568495226479,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 8.812188399491868,
+            "standard_error": 0.11756327976186737,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_3_top64_8x.npz",
+      "sha256": "97d8d463f27acb40ef5200150bf049c894f54af724d0030465d64a024b6c9d52"
+    },
+    "rand_matched_4_top64_8x": {
+      "sae": "top64_8x",
+      "draw": 4,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.27029879698584,
+            "standard_error": 0.1567984849946835,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.438482127398348,
+            "standard_error": 0.06870916494309859,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.29979272241049976,
+            "standard_error": 0.0184620726495793,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.478458711553533,
+            "standard_error": 0.09264251235220758,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.019446754777376573,
+            "standard_error": 0.012824761531220698,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.614934201981633,
+            "standard_error": 0.07157371436323132,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12334064782721439,
+            "standard_error": 0.013667082878346993,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.4778524996003455,
+            "standard_error": 0.09296025105913265,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.018840542824189975,
+            "standard_error": 0.012677443276879955,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 68.51111602783203,
+            "standard_error": 0.36239761114120483,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 14.483531951904297,
+            "standard_error": 0.5651017427444458,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 85.25,
+            "standard_error": 0.7214277219222712,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 7.5965073213741485,
+            "standard_error": 0.12210106153331467,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 30.55428123474121,
+            "standard_error": 0.528182327747345,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 3.6337366104125977,
+            "standard_error": 0.30230021476745605,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 95.9000015258789,
+            "standard_error": 0.6070902347564697,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 51.65,
+            "standard_error": 0.2913114525080714,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 22.376242056473785,
+            "standard_error": 0.26258878823863785,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 61.52079772949219,
+            "standard_error": 0.5616341233253479,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -1.1847331523895264,
+            "standard_error": 0.42430028319358826,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 89.2,
+            "standard_error": 0.6509867769653881,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.95859896578655,
+            "standard_error": 0.12708280022229423,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 33.11577606201172,
+            "standard_error": 0.43646666407585144,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -5.0927863121032715,
+            "standard_error": 0.3979509174823761,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 99.05000305175781,
+            "standard_error": 0.2944217622280121,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 71.35,
+            "standard_error": 0.7888598099788072,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 8.81969771342618,
+            "standard_error": 0.12326586314426002,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_4_top64_8x.npz",
+      "sha256": "cdc8812bb22483199f89507b3901c28e47d4003e6256b65aed3eedcf0cbcd340"
+    },
+    "rand_matched_0_top96_5x": {
+      "sae": "top96_5x",
+      "draw": 0,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.77845954375601,
+            "standard_error": 0.15526844139058452,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.419227101398795,
+            "standard_error": 0.0685640801578925,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31904774841005157,
+            "standard_error": 0.018466355147926418,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.476796210146995,
+            "standard_error": 0.09258716216696793,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.017784253370839026,
+            "standard_error": 0.012837486628700599,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.6125536144658685,
+            "standard_error": 0.07166127049400754,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12572123534297883,
+            "standard_error": 0.0141686719323644,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.479197620689807,
+            "standard_error": 0.092984618657045,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.020185663913651765,
+            "standard_error": 0.012523822794648776,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 48.63590621948242,
+            "standard_error": 0.42988330125808716,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 6.425649642944336,
+            "standard_error": 0.6642258763313293,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 73.2,
+            "standard_error": 0.7889121512452336,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 9.219416992868087,
+            "standard_error": 0.11616003510913098,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 13.259540557861328,
+            "standard_error": 0.5895534753799438,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 11.925479888916016,
+            "standard_error": 0.35459497570991516,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 78.0999984741211,
+            "standard_error": 1.281417965888977,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 53.15,
+            "standard_error": 0.4447193219045866,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 16.608626736122737,
+            "standard_error": 0.20765396467266764,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 65.610107421875,
+            "standard_error": 0.6145055890083313,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 1.4114971160888672,
+            "standard_error": 0.45450401306152344,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 99.9000015258789,
+            "standard_error": 0.09999999403953552,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 88.65,
+            "standard_error": 0.6626587482381989,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.038806566976162,
+            "standard_error": 0.12731896004358445,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 12.958273887634277,
+            "standard_error": 0.46211671829223633,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 14.009318351745605,
+            "standard_error": 0.5129457116127014,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 82.0999984741211,
+            "standard_error": 1.1730157136917114,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 56.5,
+            "standard_error": 0.5942247917270896,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.490995957535139,
+            "standard_error": 0.1353708280711458,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_top96_5x.npz",
+      "sha256": "214ab909949db04d78ddf75e9e41bf2a658a0c76a96dbc34e25300fc2816d6f8"
+    },
+    "rand_matched_0_err_top96_5x": {
+      "sae": "top96_5x",
+      "draw": 0,
+      "error_preserved": true,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.59719681263545,
+            "standard_error": 0.1549819416795984,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.428446092210862,
+            "standard_error": 0.0689928739069914,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3098287575979858,
+            "standard_error": 0.017963751629761014,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.480043112482939,
+            "standard_error": 0.0927627537438004,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.02103115570678196,
+            "standard_error": 0.012093454780421793,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.626135951626122,
+            "standard_error": 0.07159636180657421,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1121388981827262,
+            "standard_error": 0.015474452587903146,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.486694489639077,
+            "standard_error": 0.0930290036722876,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.027682532862920457,
+            "standard_error": 0.012782084694730491,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 83.36729431152344,
+            "standard_error": 0.3791043162345886,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 0.4088432192802429,
+            "standard_error": 0.509285569190979,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 96.5,
+            "standard_error": 0.4036247179161763,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 5.606928882154883,
+            "standard_error": 0.1094018606754548,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 45.5914421081543,
+            "standard_error": 0.5964937210083008,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 6.05397891998291,
+            "standard_error": 0.36052364110946655,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 99.4000015258789,
+            "standard_error": 0.24433526396751404,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 73.95,
+            "standard_error": 0.7902670574065593,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 9.247753405723037,
+            "standard_error": 0.15356697849207976,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 65.05178833007812,
+            "standard_error": 0.5240875482559204,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -3.5203540325164795,
+            "standard_error": 0.34500858187675476,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 86.75,
+            "standard_error": 0.6981582377405032,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.554412916758839,
+            "standard_error": 0.1412845396264997,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 29.369178771972656,
+            "standard_error": 0.4503635764122009,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -1.780336856842041,
+            "standard_error": 0.4384044110774994,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 98.3499984741211,
+            "standard_error": 0.39361461997032166,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 69.55,
+            "standard_error": 0.7783979723787848,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 8.842200080518213,
+            "standard_error": 0.12094229748317224,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_err_top96_5x.npz",
+      "sha256": "249cb734f25204bb8898bc4867dcee8ba401fa645b277781d6d2d5b624fff2eb"
+    },
+    "rand_matched_1_top96_5x": {
+      "sae": "top96_5x",
+      "draw": 1,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.44881996364731,
+            "standard_error": 0.15673834520236588,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.415738065831326,
+            "standard_error": 0.06840846180111539,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.32253678397752095,
+            "standard_error": 0.018209470905533105,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.476008067769454,
+            "standard_error": 0.09265201290227716,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.016996110993297696,
+            "standard_error": 0.012539265059890139,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.615670353641578,
+            "standard_error": 0.0716546542907149,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12260449616726905,
+            "standard_error": 0.013839350894309547,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.477686731070524,
+            "standard_error": 0.09292606614299398,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.018674774294367515,
+            "standard_error": 0.012417733739458918,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 34.358665466308594,
+            "standard_error": 0.3901122510433197,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 27.968265533447266,
+            "standard_error": 0.6247260570526123,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 99.8499984741211,
+            "standard_error": 0.11175863444805145,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 65.7,
+            "standard_error": 0.7341995975544041,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 9.786805863465583,
+            "standard_error": 0.1036345220007321,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 36.538787841796875,
+            "standard_error": 0.6480105519294739,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 15.863956451416016,
+            "standard_error": 0.3756602704524994,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 95.94999694824219,
+            "standard_error": 0.6135746836662292,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 70.95,
+            "standard_error": 0.7963866722464231,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 10.388336286116012,
+            "standard_error": 0.1503950168705363,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 58.82261657714844,
+            "standard_error": 0.6605284810066223,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 2.8598990440368652,
+            "standard_error": 0.4831790626049042,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 86.15,
+            "standard_error": 0.7079397422653136,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.276581917687946,
+            "standard_error": 0.12378618644064215,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 8.664600372314453,
+            "standard_error": 0.5212176442146301,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 10.268014907836914,
+            "standard_error": 0.5097243785858154,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 71.05000305175781,
+            "standard_error": 1.3843098878860474,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 54.35,
+            "standard_error": 0.6032755932751146,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.374525293844695,
+            "standard_error": 0.1313402222080234,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_1_top96_5x.npz",
+      "sha256": "83290437c3270c3ef835c9b53507e0f106be95eb463f436614010f011533b937"
+    },
+    "rand_matched_2_top96_5x": {
+      "sae": "top96_5x",
+      "draw": 2,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.05982374241508,
+            "standard_error": 0.1532867651825888,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.418953344152639,
+            "standard_error": 0.06854842290942369,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31932150565620837,
+            "standard_error": 0.018548331430865084,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.4777154804178245,
+            "standard_error": 0.09258431442498136,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.01870352364166796,
+            "standard_error": 0.012895854030260013,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.610033957273863,
+            "standard_error": 0.0717639742724422,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12824089253498433,
+            "standard_error": 0.013610930472195623,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.480046595078582,
+            "standard_error": 0.09300327361525867,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.021034638302424934,
+            "standard_error": 0.012577031091917495,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 62.76163101196289,
+            "standard_error": 0.4241947829723358,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 14.16301155090332,
+            "standard_error": 0.542488157749176,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 86.65,
+            "standard_error": 0.6998337425898148,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 7.3803682161837205,
+            "standard_error": 0.11190296260038127,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 16.9493350982666,
+            "standard_error": 0.540378212928772,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": -3.4928534030914307,
+            "standard_error": 0.3105517625808716,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 84.69999694824219,
+            "standard_error": 1.1100188493728638,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 53.3,
+            "standard_error": 0.4234256596963501,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 18.168966815970382,
+            "standard_error": 0.2202145120213793,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 69.64038848876953,
+            "standard_error": 0.5653695464134216,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 0.9455987215042114,
+            "standard_error": 0.4201403856277466,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 91.95,
+            "standard_error": 0.5814082348363631,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.485064241791866,
+            "standard_error": 0.12628384339563598,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 13.98481273651123,
+            "standard_error": 0.44198429584503174,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 1.598535418510437,
+            "standard_error": 0.42667779326438904,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 84.9000015258789,
+            "standard_error": 1.0900357961654663,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 57.0,
+            "standard_error": 0.5885119763831034,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.203803940999263,
+            "standard_error": 0.13771055276463762,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_2_top96_5x.npz",
+      "sha256": "e781967218a861bb531411e1942bed2e71d73764271cf6612fd13fe9d77cf461"
+    },
+    "rand_matched_3_top96_5x": {
+      "sae": "top96_5x",
+      "draw": 3,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.93766165674572,
+            "standard_error": 0.15303256106615593,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.424871721598439,
+            "standard_error": 0.06842431686644741,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3134031282104083,
+            "standard_error": 0.019166385916286534,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.4826945363056865,
+            "standard_error": 0.09268807101564258,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.023682579529530002,
+            "standard_error": 0.01313880346595197,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.61340749866925,
+            "standard_error": 0.07161565219658966,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12486735113959709,
+            "standard_error": 0.01371080164707417,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.478531276034781,
+            "standard_error": 0.09295617578293744,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.019519319258623827,
+            "standard_error": 0.012793698145018328,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 80.20331573486328,
+            "standard_error": 0.3528003692626953,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": -1.0831526517868042,
+            "standard_error": 0.4887946844100952,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 97.15,
+            "standard_error": 0.3667587926853452,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.737353777033942,
+            "standard_error": 0.08859024056181859,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 36.95451354980469,
+            "standard_error": 0.4476538598537445,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": -9.298599243164062,
+            "standard_error": 0.3120098412036896,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 99.25,
+            "standard_error": 0.2683458924293518,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 54.4,
+            "standard_error": 0.44815269812960057,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 18.8871355349312,
+            "standard_error": 0.25120003565244625,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 69.08648681640625,
+            "standard_error": 0.5074021220207214,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 3.8295063972473145,
+            "standard_error": 0.4225389361381531,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 91.4,
+            "standard_error": 0.5969894441247654,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.526406889971421,
+            "standard_error": 0.1321476215352544,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 4.74387264251709,
+            "standard_error": 0.5640745759010315,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -5.673194408416748,
+            "standard_error": 0.35124364495277405,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 58.95000076293945,
+            "standard_error": 1.5279829502105713,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 53.45,
+            "standard_error": 0.6212756904011967,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 11.434897616855343,
+            "standard_error": 0.12898054035528536,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_3_top96_5x.npz",
+      "sha256": "1fef7b1fe7e3256b444684397f1fc912ad006c93ad0391f220542607c6d2b4cb"
+    },
+    "rand_matched_4_top96_5x": {
+      "sae": "top96_5x",
+      "draw": 4,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.8551500586812,
+            "standard_error": 0.15326433144272794,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.42037453382726,
+            "standard_error": 0.06849184631880098,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31790031598158747,
+            "standard_error": 0.018225611584712302,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.474550986607138,
+            "standard_error": 0.0926246115212549,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.015539029830981089,
+            "standard_error": 0.013080355047086772,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.609718678372786,
+            "standard_error": 0.07168372828745548,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1285561714360612,
+            "standard_error": 0.013598323942596118,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.476732713086859,
+            "standard_error": 0.09292513591731265,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.017720756310703023,
+            "standard_error": 0.012738784358944455,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 49.264122009277344,
+            "standard_error": 0.4048280715942383,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 43.99221420288086,
+            "standard_error": 0.6765908002853394,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 77.75,
+            "standard_error": 0.7861650943380504,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 7.798475924103844,
+            "standard_error": 0.10219559503037323,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 22.995948791503906,
+            "standard_error": 0.6064536571502686,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 4.4752326011657715,
+            "standard_error": 0.3391152024269104,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 88.55000305175781,
+            "standard_error": 0.9809993505477905,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 54.6,
+            "standard_error": 0.47861160565647487,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 16.931745041100957,
+            "standard_error": 0.215166575778729,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 68.98297119140625,
+            "standard_error": 0.6184406280517578,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -0.20371665060520172,
+            "standard_error": 0.47741761803627014,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 90.2,
+            "standard_error": 0.6279763963353673,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.1511717745388035,
+            "standard_error": 0.13386842210992725,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 4.546626567840576,
+            "standard_error": 0.5862581729888916,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -0.05765044316649437,
+            "standard_error": 0.47447845339775085,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 59.400001525878906,
+            "standard_error": 1.52116858959198,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 52.7,
+            "standard_error": 0.6148886794274945,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 12.002581553434839,
+            "standard_error": 0.13672554366137024,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_4_top96_5x.npz",
+      "sha256": "07fddd9653fc86ce161a6e6820414e7b337c680b55f71cf8d2b9036eef26df5b"
+    },
+    "rand_matched_0_top96_8x": {
+      "sae": "top96_8x",
+      "draw": 0,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.11160724064955,
+            "standard_error": 0.1516400415471141,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.420956052078829,
+            "standard_error": 0.06854922320443328,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.31731879773001914,
+            "standard_error": 0.018954575531610268,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.469461411467913,
+            "standard_error": 0.09250569377313893,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.01044945469175657,
+            "standard_error": 0.013329791600484055,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.607890681998354,
+            "standard_error": 0.07171308777683734,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1303841678104934,
+            "standard_error": 0.013448404127982937,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.480763167470723,
+            "standard_error": 0.09287257739226669,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.02175121069456711,
+            "standard_error": 0.012918624703777113,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 71.5245132446289,
+            "standard_error": 0.40226370096206665,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 1.16353178024292,
+            "standard_error": 0.579842746257782,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 86.0,
+            "standard_error": 0.7102848052045775,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 7.9218363193529,
+            "standard_error": 0.1316961950403934,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 8.744136810302734,
+            "standard_error": 0.48487424850463867,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 7.383307456970215,
+            "standard_error": 0.3388868272304535,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 71.55000305175781,
+            "standard_error": 1.398231863975525,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 50.6,
+            "standard_error": 0.23386896907177468,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 20.561511190843827,
+            "standard_error": 0.2480000503328992,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 60.66128158569336,
+            "standard_error": 0.6023972630500793,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": 1.663176417350769,
+            "standard_error": 0.4514825940132141,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 84.3,
+            "standard_error": 0.7341995975544041,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.288187199937445,
+            "standard_error": 0.13207764397509247,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 20.507070541381836,
+            "standard_error": 0.35996007919311523,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -3.0383460521698,
+            "standard_error": 0.35919588804244995,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 96.75,
+            "standard_error": 0.5405827760696411,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 60.3,
+            "standard_error": 0.6397806806393261,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 10.204327341762124,
+            "standard_error": 0.1259980169520809,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_top96_8x.npz",
+      "sha256": "a9fa8923a3f52518531e2e885775a4f1b63fab9ef0bd580bf2e5447c58047ae5"
+    },
+    "rand_matched_0_err_top96_8x": {
+      "sae": "top96_8x",
+      "draw": 0,
+      "error_preserved": true,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.10637865887608,
+            "standard_error": 0.15460037563378404,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.434820905931192,
+            "standard_error": 0.06898627392600898,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.30345394387765645,
+            "standard_error": 0.01827418153343299,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.471077930637089,
+            "standard_error": 0.09271840773350097,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.012065973860932664,
+            "standard_error": 0.012439305222622923,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.621015791496044,
+            "standard_error": 0.07164375180576474,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1172590583128034,
+            "standard_error": 0.014444699613133494,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.487146121082602,
+            "standard_error": 0.0929569184674658,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.028134164306445344,
+            "standard_error": 0.01303668620699847,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 76.48603057861328,
+            "standard_error": 0.385463148355484,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": -22.099746704101562,
+            "standard_error": 0.5564428567886353,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 95.7,
+            "standard_error": 0.44351629812973803,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.448795254574139,
+            "standard_error": 0.11254243839482779,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 45.88364028930664,
+            "standard_error": 0.43859341740608215,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 1.2044479846954346,
+            "standard_error": 0.21236637234687805,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 65.55,
+            "standard_error": 0.7322798192861345,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 11.71280381238582,
+            "standard_error": 0.19547503688513082,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 63.373878479003906,
+            "standard_error": 0.5166193246841431,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -5.384775161743164,
+            "standard_error": 0.3750101625919342,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 88.65,
+            "standard_error": 0.6626587482381989,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.8510170851282925,
+            "standard_error": 0.1332689320748592,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 32.372276306152344,
+            "standard_error": 0.312542587518692,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": -0.516674816608429,
+            "standard_error": 0.24335159361362457,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 99.44999694824219,
+            "standard_error": 0.22858205437660217,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 70.6,
+            "standard_error": 0.7850199081910321,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 8.70277494029427,
+            "standard_error": 0.11991019166884372,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_0_err_top96_8x.npz",
+      "sha256": "fef2a6d7f001c9a201edaa527207cdcdcc3711bb59849624e5e0580ed957be3b"
+    },
+    "rand_matched_1_top96_8x": {
+      "sae": "top96_8x",
+      "draw": 1,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 92.4920559709246,
+            "standard_error": 0.1533065012283312,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.417047815235634,
+            "standard_error": 0.06859721158847112,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3212270345732137,
+            "standard_error": 0.0180421890221799,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.471188382922165,
+            "standard_error": 0.09249795658351645,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.012176426146009355,
+            "standard_error": 0.01249328965038698,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.616549751302275,
+            "standard_error": 0.07175302265942338,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.12172509850657291,
+            "standard_error": 0.013688492721240758,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.480093224772966,
+            "standard_error": 0.0929281539461006,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.02108126799680978,
+            "standard_error": 0.012609107525214523,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 52.38230514526367,
+            "standard_error": 0.446180522441864,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 16.69776153564453,
+            "standard_error": 0.6223887801170349,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 55.2,
+            "standard_error": 0.482900810926212,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 14.894722473955884,
+            "standard_error": 0.16403828796986727,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 35.78780746459961,
+            "standard_error": 0.5793312191963196,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 10.933351516723633,
+            "standard_error": 0.40175873041152954,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 97.5,
+            "standard_error": 0.473258912563324,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 59.0,
+            "standard_error": 0.6159378047980002,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 15.726748645564125,
+            "standard_error": 0.21619953304649095,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 53.94178009033203,
+            "standard_error": 0.5660640597343445,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -17.477624893188477,
+            "standard_error": 0.48222261667251587,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 75.4,
+            "standard_error": 0.7908637464604541,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 8.465835439565838,
+            "standard_error": 0.14674719801151248,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 25.467470169067383,
+            "standard_error": 0.445795476436615,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 3.6297481060028076,
+            "standard_error": 0.4454520642757416,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 95.8499984741211,
+            "standard_error": 0.6088088750839233,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 63.8,
+            "standard_error": 0.7141919000311261,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.978073980446371,
+            "standard_error": 0.12797169104150474,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_1_top96_8x.npz",
+      "sha256": "918c937813fc26fa3b1f67dac036ecfb3d94266a969b3d222b40b374d98bb808"
+    },
+    "rand_matched_2_top96_8x": {
+      "sae": "top96_8x",
+      "draw": 2,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.1426364617026,
+            "standard_error": 0.15012588701463428,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.4107323748008636,
+            "standard_error": 0.06837223922370154,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3275424750079841,
+            "standard_error": 0.019009097412506976,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.472923592275917,
+            "standard_error": 0.09258294465931721,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.01391163549976058,
+            "standard_error": 0.012866546740734881,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.61068691053191,
+            "standard_error": 0.07161810710223337,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.1275879392769366,
+            "standard_error": 0.013465858242682023,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.480678969573758,
+            "standard_error": 0.09292034265632775,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.021667012797602116,
+            "standard_error": 0.012486021929013462,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 69.28362274169922,
+            "standard_error": 0.37999144196510315,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 12.243365287780762,
+            "standard_error": 0.5916248559951782,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 88.35,
+            "standard_error": 0.6687486259609995,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 6.943571750241883,
+            "standard_error": 0.1182423493346609,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 4.369289875030518,
+            "standard_error": 0.6231405735015869,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 1.3484257459640503,
+            "standard_error": 0.39036983251571655,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 59.5,
+            "standard_error": 1.5089821815490723,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 50.5,
+            "standard_error": 0.46364314398572204,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 15.683986023357328,
+            "standard_error": 0.18636645358602572,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 66.26688385009766,
+            "standard_error": 0.537345290184021,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -7.29209041595459,
+            "standard_error": 0.4634411036968231,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 89.95,
+            "standard_error": 0.6339553607308636,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 6.611017521577222,
+            "standard_error": 0.12303067809138418,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 16.75493049621582,
+            "standard_error": 0.4202105700969696,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 4.330205917358398,
+            "standard_error": 0.4332762062549591,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 89.9000015258789,
+            "standard_error": 0.9240366816520691,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 61.2,
+            "standard_error": 0.6892278542216901,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.78163421883875,
+            "standard_error": 0.10632449880025152,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_2_top96_8x.npz",
+      "sha256": "1141b1a6429064a7a24f1129a704324c61afa047bf0b9a1dd8b6ec068d77bce4"
+    },
+    "rand_matched_3_top96_8x": {
+      "sae": "top96_8x",
+      "draw": 3,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.09914207000976,
+            "standard_error": 0.15207296629543218,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.407178733974237,
+            "standard_error": 0.06840283055608366,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.33109611583461046,
+            "standard_error": 0.01933506742350369,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.476449514757018,
+            "standard_error": 0.09254720319402596,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.017437557980861114,
+            "standard_error": 0.013333938581864713,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.605174113698336,
+            "standard_error": 0.0716806397892454,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.13310073611051182,
+            "standard_error": 0.013446918209242048,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.484390849873494,
+            "standard_error": 0.09297326493873038,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.02537889309733777,
+            "standard_error": 0.012946183832239526,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 61.40182876586914,
+            "standard_error": 0.40425485372543335,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 2.579378366470337,
+            "standard_error": 0.5231277942657471,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 85.6,
+            "standard_error": 0.7163470898615791,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 7.36432830574257,
+            "standard_error": 0.11228556539237557,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 8.91826343536377,
+            "standard_error": 0.5476426482200623,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 7.183924198150635,
+            "standard_error": 0.3669026792049408,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 69.5999984741211,
+            "standard_error": 1.422273874282837,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 51.85,
+            "standard_error": 0.36634916638599263,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 16.220139572130783,
+            "standard_error": 0.21167315913059273,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 62.69942855834961,
+            "standard_error": 0.5704652667045593,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -1.9324909448623657,
+            "standard_error": 0.410782128572464,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 84.85,
+            "standard_error": 0.7269841855267596,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.458473009448878,
+            "standard_error": 0.13974794348892688,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 17.385791778564453,
+            "standard_error": 0.3841242492198944,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 3.18152117729187,
+            "standard_error": 0.42165765166282654,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 93.44999694824219,
+            "standard_error": 0.7517729997634888,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 60.4,
+            "standard_error": 0.6687954001690557,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.950294089454168,
+            "standard_error": 0.11318438775186425,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_3_top96_8x.npz",
+      "sha256": "d65ec6b8e7ed18022ef0306eeee05b5e9665fce45cb1fb32e676df2e7d57e493"
+    },
+    "rand_matched_4_top96_8x": {
+      "sae": "top96_8x",
+      "draw": 4,
+      "error_preserved": false,
+      "images_scored": {
+        "segmentation": 3669,
+        "box_centre": 3662,
+        "placement": 1000
+      },
+      "metrics": {
+        "segmentation": {
+          "miou": {
+            "label": "Mean intersection over union",
+            "estimate": 93.39852609710803,
+            "standard_error": 0.15136877898728415,
+            "unit": "%"
+          }
+        },
+        "box_centre": {
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 4.411069909877261,
+            "standard_error": 0.06840754004817562,
+            "unit": "% of image side"
+          },
+          "gain_pooled_y": {
+            "label": "Error reduction against the constant training-set guess (pooled y)",
+            "estimate": 0.3272049399315868,
+            "standard_error": 0.018945535523665288,
+            "unit": "% of image side"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 6.480347647596802,
+            "standard_error": 0.09258330234519282,
+            "unit": "% of image side"
+          },
+          "gain_pooled_x": {
+            "label": "Error reduction against the constant training-set guess (pooled x)",
+            "estimate": -0.021335690820645865,
+            "standard_error": 0.012990879766689988,
+            "unit": "% of image side"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 4.603837718920468,
+            "standard_error": 0.07165017075728765,
+            "unit": "% of image side"
+          },
+          "gain_prefix_y": {
+            "label": "Error reduction against the constant training-set guess (prefix y)",
+            "estimate": 0.13443713088838052,
+            "standard_error": 0.013542254761726396,
+            "unit": "% of image side"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 6.4801689358558185,
+            "standard_error": 0.09291852706676651,
+            "unit": "% of image side"
+          },
+          "gain_prefix_x": {
+            "label": "Error reduction against the constant training-set guess (prefix x)",
+            "estimate": -0.02115697907966204,
+            "standard_error": 0.012630339379574595,
+            "unit": "% of image side"
+          }
+        },
+        "placement": {
+          "tracking_pooled_y": {
+            "label": "Placement tracking along the moved axis (pooled y)",
+            "estimate": 78.60192108154297,
+            "standard_error": 0.3815213441848755,
+            "unit": "% of true move"
+          },
+          "leak_pooled_y": {
+            "label": "Unintended movement along the other axis (pooled y)",
+            "estimate": 9.999338150024414,
+            "standard_error": 0.5642834305763245,
+            "unit": "% of true move"
+          },
+          "direction_pooled_y": {
+            "label": "Correct movement direction (pooled y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_pooled_y": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled y)",
+            "estimate": 85.7,
+            "standard_error": 0.7148573431259001,
+            "unit": "%"
+          },
+          "error_pooled_y": {
+            "label": "Absolute coordinate prediction error (pooled y)",
+            "estimate": 8.678211063861239,
+            "standard_error": 0.13957874767120657,
+            "unit": "% of image side"
+          },
+          "tracking_pooled_x": {
+            "label": "Placement tracking along the moved axis (pooled x)",
+            "estimate": 14.822994232177734,
+            "standard_error": 0.46566635370254517,
+            "unit": "% of true move"
+          },
+          "leak_pooled_x": {
+            "label": "Unintended movement along the other axis (pooled x)",
+            "estimate": 5.705179691314697,
+            "standard_error": 0.3160235583782196,
+            "unit": "% of true move"
+          },
+          "direction_pooled_x": {
+            "label": "Correct movement direction (pooled x)",
+            "estimate": 84.3499984741211,
+            "standard_error": 1.110770583152771,
+            "unit": "%"
+          },
+          "side_pooled_x": {
+            "label": "Predictions on the correct side of the pair midpoint (pooled x)",
+            "estimate": 51.05,
+            "standard_error": 0.24790917481803484,
+            "unit": "%"
+          },
+          "error_pooled_x": {
+            "label": "Absolute coordinate prediction error (pooled x)",
+            "estimate": 21.417523575482928,
+            "standard_error": 0.26018573145367274,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_y": {
+            "label": "Placement tracking along the moved axis (prefix y)",
+            "estimate": 65.81783294677734,
+            "standard_error": 0.5688385367393494,
+            "unit": "% of true move"
+          },
+          "leak_prefix_y": {
+            "label": "Unintended movement along the other axis (prefix y)",
+            "estimate": -8.899723052978516,
+            "standard_error": 0.4756333827972412,
+            "unit": "% of true move"
+          },
+          "direction_prefix_y": {
+            "label": "Correct movement direction (prefix y)",
+            "estimate": 100.0,
+            "standard_error": 0.0,
+            "unit": "%"
+          },
+          "side_prefix_y": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix y)",
+            "estimate": 84.15,
+            "standard_error": 0.7360837719440086,
+            "unit": "%"
+          },
+          "error_prefix_y": {
+            "label": "Absolute coordinate prediction error (prefix y)",
+            "estimate": 7.608096512726374,
+            "standard_error": 0.14705540595057498,
+            "unit": "% of image side"
+          },
+          "tracking_prefix_x": {
+            "label": "Placement tracking along the moved axis (prefix x)",
+            "estimate": 22.009288787841797,
+            "standard_error": 0.3744707703590393,
+            "unit": "% of true move"
+          },
+          "leak_prefix_x": {
+            "label": "Unintended movement along the other axis (prefix x)",
+            "estimate": 2.0050930976867676,
+            "standard_error": 0.3585817813873291,
+            "unit": "% of true move"
+          },
+          "direction_prefix_x": {
+            "label": "Correct movement direction (prefix x)",
+            "estimate": 97.30000305175781,
+            "standard_error": 0.48779910802841187,
+            "unit": "%"
+          },
+          "side_prefix_x": {
+            "label": "Predictions on the correct side of the pair midpoint (prefix x)",
+            "estimate": 61.25,
+            "standard_error": 0.6792634973991307,
+            "unit": "%"
+          },
+          "error_prefix_x": {
+            "label": "Absolute coordinate prediction error (prefix x)",
+            "estimate": 9.969679362174807,
+            "standard_error": 0.120971913109678,
+            "unit": "% of image side"
+          }
+        }
+      },
+      "file": "outputs/pets_deit3_224_row_union__rand_matched_4_top96_8x.npz",
+      "sha256": "43c391ee7471584f8bc349deac8dda0a9bc9b613d06b34b0107b3791c53b0c06"
+    }
+  }
+}

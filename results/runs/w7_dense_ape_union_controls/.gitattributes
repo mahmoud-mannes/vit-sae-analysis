@@ -1,0 +1,5 @@
+pets_*_union.json text eol=lf linguist-generated=true
+outputs/*.npz binary linguist-generated=true
+matching/*.npz binary linguist-generated=true
+tables/*.csv text eol=lf linguist-generated=true
+results.sha256 text eol=lf
