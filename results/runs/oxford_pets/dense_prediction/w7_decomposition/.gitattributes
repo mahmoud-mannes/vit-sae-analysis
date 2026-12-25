@@ -1,0 +1,5 @@
+pets_*.json text eol=lf linguist-generated=true
+supplemental_pairs.json text eol=lf linguist-generated=true
+outputs/*.npz binary linguist-generated=true
+results.sha256 text eol=lf linguist-generated=true
+tables/*.csv text eol=lf linguist-generated=true
