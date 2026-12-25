@@ -173,6 +173,7 @@ The original W7 `pos_zero` also removes prefix error, so it differs from
 
 | Condition | Patch correction |
 | --- | --- |
+| `patch_error_perm` | Restore the full error after shuffling patch slots within each image |
 | `patch_none` | None |
 | `patch_global` | Mean error over training images and patches |
 | `patch_image` | Mean error over patches of the current evaluation image |
@@ -181,6 +182,14 @@ The original W7 `pos_zero` also removes prefix error, so it differs from
 | `patch_position_perm` | The same training position means, assigned to shuffled slots |
 | `patch_image_position` | Current image mean plus the centered training position mean |
 
+
+`patch_error_perm` zeroes the same positional latents as `pos_zero_err` and
+restores the original prefix error. It permutes complete patch-error vectors
+within each image, using the same seeded permutation across images. This
+preserves each image's set of error vectors while changing their patch
+alignment. The paired contrast `pos_zero_err minus patch_error_perm` measures
+the effect of alignment. A difference may reflect local content alignment or
+spatial information. The shuffle alone cannot distinguish them.
 Global and position means are estimated together on a seeded subset of the
 natural training split, without labels. The default is 1,000 images.
 `decomposition_images` controls this independently of the evaluation pilot.

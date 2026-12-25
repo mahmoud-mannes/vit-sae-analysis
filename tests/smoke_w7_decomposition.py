@@ -40,6 +40,14 @@ class DecompositionSmoke(unittest.TestCase):
         torch.testing.assert_close(c("full"), x)
         torch.testing.assert_close(c("none"), torch.zeros_like(x))
 
+    def test_full_error_patch_shuffle(self):
+        x = torch.arange(3 * 9 * 4, dtype=torch.float32).reshape(3, 9, 4)
+        shuffled = core.correction(x, None, "error_perm", seed=12)
+        order = core.permutation(9, 12, x.device)
+        torch.testing.assert_close(shuffled, x[:, order])
+        torch.testing.assert_close(shuffled[:, torch.argsort(order)], x)
+        self.assertFalse(torch.equal(shuffled, x))
+
     def test_donors_are_other_sources_same_view(self):
         idx = core.donor_indices(12, 4, "cpu")
         self.assertEqual(idx.tolist(), [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7])

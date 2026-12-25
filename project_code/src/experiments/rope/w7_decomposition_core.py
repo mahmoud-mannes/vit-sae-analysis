@@ -42,6 +42,8 @@ def correction(error, means, mode, group=1, seed=0):
         return torch.zeros_like(error)
     if mode == "full":
         return error
+    if mode == "error_perm":
+        return error.index_select(1, permutation(error.shape[1], seed, error.device))
     mu, pos = (v.to(device=error.device, dtype=error.dtype) for v in means)
     if tuple(pos.shape) != tuple(error.shape[1:]):
         raise ValueError(f"calibration grid {pos.shape} != evaluation grid {error.shape[1:]}")

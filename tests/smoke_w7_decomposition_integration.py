@@ -44,9 +44,10 @@ def main():
             pilot_images=4, batch_size=2, latent_stat_images=4, decomposition_images=4,
             output_dir=folder, conditions=["embed_mean", "embed_centered", "pos_zero",
                 "pos_zero_err", "patch_none", "patch_global", "patch_image", "patch_other_image",
-                "patch_position", "patch_position_perm", "patch_image_position"],
+                "patch_position", "patch_position_perm", "patch_image_position", "patch_error_perm"],
         )
         assert "patch_position__top64_5x_minus_patch_position_perm__top64_5x" in result["primary_pairwise_controls"]
+        assert "pos_zero_err__top64_5x_minus_patch_error_perm__top64_5x" in result["primary_pairwise_controls"]
         assert all(Path(p).is_file() for p in result["output_arrays"].values())
     print("Synthetic ViT + SAE + dense scoring integration passed.", flush=True)
 
@@ -87,7 +88,7 @@ def pet_smoke():
         result = runner.run_model("supervised", dataset="pets", sae_configs=[(64, 5)], pilot=True,
             pilot_images=4, batch_size=2, latent_stat_images=4, decomposition_images=4,
             output_dir=folder, conditions=["recon", "recon_err", "pos_zero", "rand_uniform", "rand_matched_0", "rand_matched_0_err", "pos_mean_err", "pos_resample_diffpos_err", "embed_perm", "pos_zero_err", "patch_image", "patch_other_image",
-                                            "pos_resample_samepos_err"])
+                                            "patch_error_perm", "pos_resample_samepos_err"])
         assert "placement" in result["conditions"]["patch_other_image__top64_5x"]["metrics"]
     print("Synthetic Pet placement and donor integration passed.", flush=True)
 

@@ -20,6 +20,7 @@ DESCRIPTIONS = {
     "embed_perm": "Permute effective patch positional embeddings with a fixed seed.",
     "embed_mean": "Replace every patch positional embedding by their mean.",
     "embed_centered": "Subtract the mean patch positional embedding.",
+    "patch_error_perm": "Restore the full SAE error with patches shuffled within each image.",
     "patch_none": "Zero positional SAE latents; restore prefix error only.",
     "patch_global": "Restore the training global mean patch error.",
     "patch_image": "Restore the current image's mean patch error.",
@@ -36,6 +37,8 @@ CONTRASTS = [
     ("patch_position", "patch_position_perm"),
     ("patch_image_position", "patch_image"),
     ("pos_zero_err", "patch_image_position"),
+    ("pos_zero_err", "patch_error_perm"),
+    ("patch_error_perm", "patch_none"),
 ]
 
 
@@ -112,7 +115,7 @@ def _arms(backbone, sae, pos, stats, draws, means, seed):
             backbone.n_prefix, means, mode, group, seed,
         )
 
-    for mode in ("none", "global", "image", "other_image", "position", "position_perm", "image_position"):
+    for mode in ("none", "global", "image", "other_image", "position", "position_perm", "image_position", "error_perm"):
         arms[f"patch_{mode}"] = (decomposed(mode, 1), decomposed(mode, 4))
     return arms, uniform
 
@@ -180,6 +183,7 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
                     calibration_split="train", evaluation_split="test" if dataset == "pets" else "val",
                     prefix_policy="Patch decomposition arms restore original prefix error; pos_zero does not.",
                     position_permutation="Fixed across images, applied to centered training position means.",
+                    error_permutation="Fixed seeded patch permutation shared across images; prefix error unchanged.",
                     donor_policy="Previous source in batch; placement rotates complete four-view groups.")
     signature = hashlib.sha256(json.dumps([protocol, configs], sort_keys=True).encode()).hexdigest()[:10]
     variant = f"pilot_{limit}" if pilot else "full"
@@ -200,7 +204,7 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
     sae_names = {"recon", "recon_err", "pos_zero", "pos_zero_err", "rand_uniform",
                  "pos_mean_err", "pos_resample_samepos_err", "pos_resample_diffpos_err",
                  "rand_matched_0_err"} | {f"rand_matched_{i}" for i in range(5)} | {
-        f"patch_{mode}" for mode in ("none", "global", "image", "other_image", "position", "position_perm", "image_position")
+        f"patch_{mode}" for mode in ("none", "global", "image", "other_image", "position", "position_perm", "image_position", "error_perm")
     }
     if selected is not None and selected - set(direct_names) - sae_names:
         raise ValueError(f"unknown conditions: {sorted(selected - set(direct_names) - sae_names)}")
@@ -225,7 +229,7 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
             # Keep only reference arms needed for later paired comparisons.
             if name == "intact" or name.split("__")[0] in {
                 "patch_none", "patch_global", "patch_image", "patch_position", "patch_position_perm",
-                "patch_image_position", "pos_zero", "pos_zero_err", "embed_zero"
+                "patch_image_position", "patch_error_perm", "pos_zero", "pos_zero_err", "embed_zero"
             }:
                 cache[name] = outputs
             base, sep, tag = name.partition("__")
