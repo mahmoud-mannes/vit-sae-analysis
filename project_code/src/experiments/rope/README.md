@@ -303,3 +303,24 @@ repository's model libraries and downloads no weights.
 ```python
 !python tests/smoke_w7_decomposition_integration.py
 ```
+
+
+### Removing PE before the SAE edit
+
+The suite also runs `embed_zero_pos_zero` and `embed_zero_pos_zero_err`.
+Both zero the input patch positional embeddings, then zero the same selected
+block-2 SAE latents used in the intact-PE run. The first passes the edited
+SAE reconstruction downstream. The second adds back the SAE error computed
+from that very same no-PE block-2 activation. Prefix tokens follow the
+corresponding W7 plain or error-preserving edit.
+
+The selected feature indices come from the existing intact-model selectivity
+files. Their activations may change or remain active when PE is removed.
+
+The JSON includes paired `embed_zero_pos_zero_err minus embed_zero_pos_zero`
+and comparisons with `embed_zero`. It also compares `pos_zero_err` with
+`embed_zero_pos_zero_err`. The first contrast measures error restoration
+under no PE. Compare it with `pos_zero_err minus pos_zero` for the PE-present
+case. Both error-restoration contrasts include prefix error. A difference can
+reflect changes in the no-PE activation distribution as well as PE-dependent
+processing. These conditions alone do not identify positional content in the error.

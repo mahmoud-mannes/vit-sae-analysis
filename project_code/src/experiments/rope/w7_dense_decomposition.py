@@ -1,5 +1,5 @@
 """W7 dense prediction with SAE-error and patch-embedding decompositions."""
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -20,6 +20,8 @@ DESCRIPTIONS = {
     "embed_perm": "Permute effective patch positional embeddings with a fixed seed.",
     "embed_mean": "Replace every patch positional embedding by their mean.",
     "embed_centered": "Subtract the mean patch positional embedding.",
+    "embed_zero_pos_zero": "Zero input patch PE, then zero the selected block-2 SAE latents and decode without restoring error.",
+    "embed_zero_pos_zero_err": "Zero input patch PE, then zero the selected block-2 SAE latents and restore error from the same no-PE activation.",
     "patch_error_perm": "Restore the full SAE error with patches shuffled within each image.",
     "patch_none": "Zero positional SAE latents; restore prefix error only.",
     "patch_global": "Restore the training global mean patch error.",
@@ -30,6 +32,9 @@ DESCRIPTIONS = {
     "patch_image_position": "Restore the current image mean plus centered training position mean.",
 }
 CONTRASTS = [
+    ("embed_zero_pos_zero_err", "embed_zero_pos_zero"),
+    ("pos_zero_err", "embed_zero_pos_zero_err"),
+    ("pos_zero", "embed_zero_pos_zero"),
     ("patch_global", "patch_none"),
     ("patch_image", "patch_global"),
     ("patch_image", "patch_other_image"),
@@ -105,6 +110,18 @@ def _arms(backbone, sae, pos, stats, draws, means, seed):
         "pos_resample_samepos_err": legacy("samepos", pos, True),
         "pos_resample_diffpos_err": legacy("diffpos", pos, True),
     }
+    def without_pe(edit_factory):
+        @contextmanager
+        def context(model):
+            with core.patch_pe(model, backbone.source, backbone.n_prefix, "zero"):
+                with edit_factory(model):
+                    yield
+        return context
+
+    for name, preserve in (("embed_zero_pos_zero", False), ("embed_zero_pos_zero_err", True)):
+        natural, placement = legacy("zero", pos, preserve)
+        arms[name] = (without_pe(natural), without_pe(placement))
+
     for i, draw in enumerate(draws):
         arms[f"rand_matched_{i}"] = legacy("zero", draw)
     arms["rand_matched_0_err"] = legacy("zero", draws[0], True)
@@ -153,6 +170,8 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
     selected = None if conditions is None else set(conditions)
     if selected is not None:
         selected.add("intact")
+        if selected & {"embed_zero_pos_zero", "embed_zero_pos_zero_err"}:
+            selected.add("embed_zero")
         if selected & {"embed_mean", "embed_centered"}:
             selected.add("embed_zero")
     configs = [tuple(map(int, c)) for c in (w7.SAE_CONFIGS if sae_configs is None else sae_configs)]
@@ -184,6 +203,7 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
                     prefix_policy="Patch decomposition arms restore original prefix error; pos_zero does not.",
                     position_permutation="Fixed across images, applied to centered training position means.",
                     error_permutation="Fixed seeded patch permutation shared across images; prefix error unchanged.",
+                    no_pe_sae="Selected features from the intact model; SAE error computed on the same no-PE block-2 activation.",
                     donor_policy="Previous source in batch; placement rotates complete four-view groups.")
     signature = hashlib.sha256(json.dumps([protocol, configs], sort_keys=True).encode()).hexdigest()[:10]
     variant = f"pilot_{limit}" if pilot else "full"
@@ -201,7 +221,7 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
     cache = {}
     index = 0
     direct_names = ["intact", "embed_zero", "embed_perm", "embed_mean", "embed_centered"]
-    sae_names = {"recon", "recon_err", "pos_zero", "pos_zero_err", "rand_uniform",
+    sae_names = {"embed_zero_pos_zero", "embed_zero_pos_zero_err", "recon", "recon_err", "pos_zero", "pos_zero_err", "rand_uniform",
                  "pos_mean_err", "pos_resample_samepos_err", "pos_resample_diffpos_err",
                  "rand_matched_0_err"} | {f"rand_matched_{i}" for i in range(5)} | {
         f"patch_{mode}" for mode in ("none", "global", "image", "other_image", "position", "position_perm", "image_position", "error_perm")
@@ -229,7 +249,8 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
             # Keep only reference arms needed for later paired comparisons.
             if name == "intact" or name.split("__")[0] in {
                 "patch_none", "patch_global", "patch_image", "patch_position", "patch_position_perm",
-                "patch_image_position", "patch_error_perm", "pos_zero", "pos_zero_err", "embed_zero"
+                "patch_image_position", "patch_error_perm", "pos_zero", "pos_zero_err", "embed_zero",
+                "embed_zero_pos_zero", "embed_zero_pos_zero_err"
             }:
                 cache[name] = outputs
             base, sep, tag = name.partition("__")
@@ -238,6 +259,8 @@ def run_model(model, dataset="pets", resolution=224, axis="both", sae_configs=No
                 a, b = first + sep + tag, second + sep + tag
                 if name in (a, b) and a in cache and b in cache:
                     compare(a, b, cache[b], "primary_pairwise_controls", first_outputs=cache[a])
+            if name.split("__")[0] in {"embed_zero_pos_zero", "embed_zero_pos_zero_err"} and "embed_zero" in cache:
+                compare(name, "embed_zero", cache["embed_zero"], "primary_pairwise_controls", first_outputs=outputs)
             if name == "embed_mean" or name == "embed_centered":
                 compare(name, "embed_zero", cache["embed_zero"], "primary_pairwise_controls", first_outputs=outputs)
             _write(path, result)
