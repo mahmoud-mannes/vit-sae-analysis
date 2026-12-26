@@ -141,6 +141,47 @@ Checks: the rescaled table equals the 224 px one where the positions coincide (t
 0.1 points of our earlier runs and `naver` within 0.1 of raxec's, no predicted move without rotations, and the
 same features bit for bit after all arms.
 
+## Rebuilding heads on dense tasks, fixed on 27 December 2026 before the run
+
+RB-0, RB-3 and RB-7 showed that the heads that rebuild position matter for top-1 after early RoPE is removed.
+This repeats that test on our dense tasks, for `naver`, `small` and `reg1_gap` at 224 px (91UE Q4).
+
+- **Arms, the same as in the RB runs.** The window is no rotations in blocks 0-5. On top of it, rotations off in
+  one head, for every head in blocks 6-10; in the six top SSDC heads; or in one of RB-7's 48 random sets, which
+  have the same number of heads in each block. That is 110 arms on the ViT-B models and 80 on ViT-S. RB-0 also
+  tested block 11, but our heads read the input of that block, so its own heads cannot change a score here.
+- **Measures.** Pets mIoU and ADE20K mIoU with the frozen heads, which play the part of the frozen classifier in
+  top-1. Row and column tracking on `placement` with the pooled heads trained under recovery, because the frozen
+  ones hardly follow a column move there. A cost is the window's score minus the arm's, paired by image.
+- **Also reported, without a verdict:** tracking with the frozen heads and with the prefix token, Pets mIoU with
+  the recovery heads, and the distance from a perfect move, because tracking can drift past 100%.
+
+Reading rules, taken from RB-7 where it had one:
+
+1. *Six heads.* Holds if they cost more than all 48 random sets, holds at 95% if more than at least 46, and does
+   not hold otherwise.
+2. *Single heads.* A head's SSDC cost (RB-0) tracks its cost here if Spearman's rho is positive over all heads and
+   within blocks, with p < 0.05 when costs are shuffled inside each block. The same numbers for its top-1 cost are
+   reported next to it.
+3. *Named head.* (6,6), (7,4) and (6,9) from Section 4.5 keep their rank if they are among the three costliest.
+4. *Axis.* A head that RB-2 calls a row or a column head keeps its axis if it costs a larger share of the tracking
+   on that axis than on the other, by more than two standard errors.
+5. *Per model.* The top-1 result carries over if rule 1 holds, at either level, on every usable measure. It partly
+   carries over if it holds on some of them.
+
+A measure is usable if the window has something to lose: mIoU more than three standard errors above no position,
+or tracking of at least 25%. By our earlier runs that leaves out the columns on `small` (10.7%), and with them its
+axis reading.
+
+Known before the run: the window's own scores, and raxec's P4 work, which ranked single heads in blocks 6-8 by
+Pets mIoU on training images and edited groups of them on `naver` and `small`. The ADE20K and `placement` costs of
+these arms are new, and on `reg1_gap` so are the Pets ones.
+
+Checks: the window repeats our earlier scores within 0.1 points, the shortcut that runs blocks 0-5 once for all
+arms gives the same features as the full forward pass, turning off all heads of block 6 one by one equals
+turning the block off, no predicted move without rotations, and the same features bit for bit afterwards. The
+tests also feed RB-7's top-1 costs to this analysis and get RB-7's published reading back.
+
 ## Reproduce
 
 ```bash
@@ -149,6 +190,7 @@ export DENSE_DATA=/some/scratch/pets      # arrays, about 1.4 GB, plus the 810 M
 python -m dense_prediction.run_baselines --out OUT
 python -m dense_prediction.run_baselines --out OUT --size 448      # 5.5 GB of arrays more; needs the 224 heads
 python -m dense_prediction.run_scaling --models naver small reg1_gap --out OUT          # --top1 for ImageNet
+python -m dense_prediction.run_heads --models naver small reg1_gap --out OUT            # also needs ADE20K
 ```
 
 The heads everyone scores with live in `results/runs/oxford_pets/dense_prediction/heads`, next to the
