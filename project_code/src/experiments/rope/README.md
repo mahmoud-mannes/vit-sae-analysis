@@ -324,3 +324,154 @@ under no PE. Compare it with `pos_zero_err minus pos_zero` for the PE-present
 case. Both error-restoration contrasts include prefix error. A difference can
 reflect changes in the no-PE activation distribution as well as PE-dependent
 processing. These conditions alone do not identify positional content in the error.
+
+### W7 positional sufficiency
+
+`w7_dense_sufficiency` tests whether selected block-2 SAE contributions can
+recover dense-task performance after removing the input patch positional
+embeddings. This is a same-image restoration experiment. The intact run supplies
+the target activations, so it requires an intact donor pass for each input.
+
+```python
+import os
+os.environ["W7_SAE_DIR"] = "/path/to/SAE_Models"  # set before importing W7
+# os.environ["W7_SEL_DIR"] = "/path/to/SAE_20k_images_analysis"
+from experiments.rope.w7_dense_sufficiency import run_model
+
+result = run_model("supervised", axis="both", pilot=True, pilot_images=500,
+                   output_dir="./w7_sufficiency")
+```
+
+Omit `pilot=True` for the full evaluation. Choose `axis="row"` or
+`axis="column"` to restore the corresponding selected features. Each axis uses
+its own feature list and matched control. The default runs all four W7 SAE
+configurations. Use `sae_configs=[(64, 5)]` for one. Other options include
+`dataset="ade20k"`, `resolution` (224, 320 or 448), `data_root`,
+`batch_size`, `placement_limit`, `latent_stat_images` and `seed`.
+The frozen head must match the backbone. Its actual resolution is recorded,
+including when the suite falls back to a 224px head.
+
+The five conditions are
+
+- `intact` uses the original model.
+- `embed_zero` removes patch PE at the input and preserves prefix embeddings.
+- `restore_positional` transfers the selected intact SAE latent values from
+  the same input into the no-PE residual at block 2.
+- `restore_matched_random` does the same for a non-positional feature set
+  matched using W7 firing-rate and activation-mass statistics on training images.
+- `restore_positional_shuffled` permutes the intact positional targets across
+  patch slots within each input before transferring them. The same seeded
+  permutation is used for all features and inputs.
+
+For selected features S, the edited patch residual is
+`x_noPE + (z_intact[S] - z_noPE[S]) @ W_dec[S]`. The subtraction removes
+the recipient's existing selected decoder contributions before adding the
+targets. Other contributions, the no-PE reconstruction error and prefix tokens
+are preserved. The shuffled condition permutes targets, not the whole residual
+or the correction. The experiment measures a targeted intervention using intact
+activations as an oracle. It does not establish that the model can generate those
+activations without PE. There is no magnitude sweep.
+
+Set `output_dir` or `W7_SUFFICIENCY_OUTPUT` to choose the destination. Each
+model writes an indented JSON summary and per-condition NPZ arrays under
+`outputs/`. Filenames include model, dataset, resolution, axis and pilot/full
+mode. The JSON records the selected and matched feature indices, training
+calibration rows, checkpoint and head provenance, paired contrasts and the RMS
+L2 correction per patch. The correction statistic pools scored patches across
+tasks, including repeated placement views. Matched draws use `matched_draw=0`
+by default; choose 0 through 4 for another W7 draw. Set paths before importing
+the runner because W7 reads its path settings on import.
+
+### Sufficiency smoke tests
+
+From the repository root, run these in a notebook shell cell or terminal
+
+```bash
+python tests/smoke_w7_sufficiency.py
+python tests/smoke_w7_sufficiency_integration.py
+```
+
+The first checks feature selection, the correction formula, hook cleanup and
+randomly initialized timm and Transformers models. The second exercises the
+dense scoring and JSON paths on synthetic Pet and ADE20K data, including all
+three axes for Pets. These tests download no model weights.
+
+For a small real run, set `W7_SAE_DIR` and, if needed, `W7_SEL_DIR` in the
+shell environment, then run
+
+```bash
+python tests/smoke_w7_sufficiency.py --real --model supervised --axis row --images 8 --output ./w7_smoke
+```
+
+In Colab, use `!python ...` from the repo root and set the environment variables
+in Python before launching the command. The real test uses one SAE configuration
+and may download the backbone or data. Failures print a traceback. Run
+`--axis column` or `--axis both` to check those choices on your actual files.
+
+### W7 ImageNet sufficiency
+
+The separate ImageNet runner uses the same five interventions as dense
+sufficiency. It uses each model's native ImageNet classifier and needs no dense
+heads. DINO's W7 checkpoint has no ImageNet classifier, so its top-1 is marked
+unavailable. SSDC and position probes still run for DINO.
+
+```python
+import os
+os.environ["W7_SAE_DIR"] = "/path/to/SAE_Models"  # set before importing W7
+# os.environ["W7_SEL_DIR"] = "/path/to/SAE_20k_images_analysis"
+from experiments.rope.w7_imagenet_sufficiency import run_model
+
+result = run_model("supervised", axis="both", pilot=True, pilot_images=100)
+```
+
+Omit `pilot=True` for the full run. `axis` accepts `both`, `row` or
+`column`. The default uses all four W7 SAE configurations. To limit an initial
+test, pass `sae_configs=[(64, 5)]`, `probe_layers=[2, 6, 11]` and
+`probe_passes=2`. `run_models([...], **kwargs)` runs several models.
+
+The native top-1 readout uses unpermuted validation images. Defaults follow
+W7's per-model accuracy sample counts, with no accuracy for DINO. Override
+`accuracy_images`, `ssdc_images`, `probe_images` and
+`latent_stat_images` independently. Pilot mode caps the first three counts,
+leaving the matching calibration unchanged. The first N images of the W7
+ImageNet validation stream are used. The loader may fall back to the W7
+ungated mirror and prints which source it loaded.
+
+SSDC uses W7's batch-shared random patch permutation and Manhattan distance at
+every block. The intact donor and no-PE recipient receive the same permutation.
+Only the recipient contributes to the measurements. Exact-index, row and
+column linear probes read attention inputs, excluding prefix tokens. Images
+are split 60/20/20, normalization is fitted on training images, and validation
+accuracy selects each probe's epoch before test scoring. Pre-intervention
+probe results are reused from `embed_zero`.
+
+The runner preprocesses images once per model and collects SSDC and probe
+activations in one RPI pass per condition. Probe fitting can be expensive when
+all layers and SAE configurations are enabled. Temporary float32 image and
+float16 activation arrays use disk space. Set `cache_dir` to an existing
+directory with enough space if the system temporary directory is small.
+Temporary arrays are removed after the run. At 224px, 5,000 preprocessed
+images and 1,000 probe images across 12 ViT-B layers require roughly 6.6 GB
+before filesystem overhead.
+
+Results default to
+`results/runs/imagenet1k_val/rope_interventions/w7_sufficiency/`.
+Set `output_dir` or `W7_IMAGENET_SUFFICIENCY_OUTPUT` to override it.
+Each JSON contains top-1 percentages and standard errors, layerwise SSDC,
+probe test accuracies and validation histories, paired contrasts, feature
+indices and RMS correction magnitudes. Top-1 correctness and labels are saved
+in per-condition NPZ files under `outputs/`. Probe accuracies and their
+differences are fractions. Top-1 differences are percentage points. Filenames
+include model, resolution, axis, mode and a protocol signature.
+
+From the repository root, the offline smoke test uses small random models and
+synthetic images
+
+```bash
+python tests/smoke_w7_imagenet_sufficiency.py
+```
+
+It checks preprocessing, paired RPI, all five conditions, layerwise readouts,
+JSON output and a headless timm model. A real run requires the SAE files and
+ImageNet access. For a short real check, use the notebook example above with
+one SAE and a few probe layers.
