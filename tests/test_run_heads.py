@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_dense_prediction import data  # noqa: E402, F401
 from test_scenes import scene  # noqa: E402
 
-from dense_prediction import backbones, fit_heads, run_heads, scenes, suite  # noqa: E402
+from dense_prediction import backbones, fit_heads, run_heads, scenes, suite, tables  # noqa: E402
 
 MODELS = list(run_heads.NAMED)
 RB7 = json.loads(next(run_heads.ROPE_RUNS.glob("rb7/rb7_all_*.json")).read_text())["analysis"]["d"]
@@ -216,3 +216,33 @@ def test_short_path_on_the_real_architectures(name, data):  # noqa: F811
             with backbones.heads_off(big, chosen):
                 full = big.features(x)
             assert torch.equal(features(chosen), full)
+
+
+RESULTS = suite.REPO / "results" / "runs" / "oxford_pets" / "rebuilding_heads"
+
+
+def test_the_results_page_shows_the_saved_numbers():
+    found = tables.records(RESULTS, "_heads")
+    scans = {r["model"]: r for r in tables.records(suite.REPO / "results/runs/imagenet1k_val/ssdc_rpi_rules", "_heads")}
+    assert {r["model"] for r in found} == set(MODELS)
+    page = (RESULTS / "README.md").read_text()
+    for text in (tables.six_heads(found), tables.one_head(found), tables.head_axes(found),
+                 tables.head_costs_per_image(found, scans)):
+        assert text in page
+
+
+@pytest.mark.parametrize("name", MODELS)
+def test_the_saved_verdicts_follow_from_the_saved_costs(name):
+    record = json.loads((RESULTS / f"{name}_heads.json").read_text())
+    assert len(record["gates"]) == 6 and all(ok for ok, _ in record["gates"].values())
+    assert {a: {str(b): h for b, h in c.items()} for a, c in run_heads.arms(name).items()} == record["arms"]
+    verdicts = []
+    for measure in run_heads.MEASURES:
+        cost = {arm: value[0] for arm, value in record["costs"][measure].items()}
+        below = sum(cost[arm] < cost["top6"] for arm in cost if arm.startswith("null"))
+        row = record["reading"]["measures"][measure]
+        assert row["top6"]["sets_below"] == below and row["top6"]["sets"] == 48
+        if row["top6"]["verdict"] != "not usable":
+            verdicts.append(below >= 46)
+            assert row["top6"]["verdict"] == ("holds" if below == 48 else "holds at 95%" if below >= 46 else "does not hold")
+    assert any(verdicts) and not all(verdicts) and record["reading"]["overall"] == "partly carries over"

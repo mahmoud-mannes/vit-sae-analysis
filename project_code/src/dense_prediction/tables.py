@@ -189,6 +189,72 @@ def head_scan(found, top=3):
     return table(["Model", "SSDC after recovery", "Costliest single heads (block.head)"], rows)
 
 
+MEASURES = {"pets_miou": "Pets mIoU", "ade_miou": "ADE20K mIoU", "rows": "Rows followed, %", "columns": "Columns followed, %"}
+
+
+def _measures(found):
+    return [(r, NAMES[r["model"]], key, label, r["reading"]["measures"][key]) for r in found for key, label in MEASURES.items()]
+
+
+def six_heads(found):
+    """The six top SSDC heads against RB-7's random sets."""
+    rows = []
+    for r, name, key, label, row in _measures(found):
+        six = row["top6"]
+        rows.append([name, label, f"{r['scores'][key]['window'][0]:.1f}", pm(six["cost"], 2), f"{six['null_mean']:.2f}",
+                     f"{six['null_max']:.2f}", f"{six['sets_below']} of {six['sets']}", six["verdict"]])
+    return table(["Model", "Measure", "During recovery", "Cost of the six", "Random sets, mean", "Random sets, max",
+                  "Sets that cost less", "Verdict"], rows)
+
+
+def _rho(test):
+    within = test["within_blocks"]
+    return f"{test['rho']:.2f} ({within['rho']:.2f}, p = {within['p']:.4f})"
+
+
+def one_head(found):
+    """Rank correlations over single heads, and where the paper's named head lands."""
+    rows = []
+    for _, name, _, label, row in _measures(found):
+        tests, named = row["single_heads"], row["named_head"]
+        tracks = {True: "yes", False: "no"}.get(row["tracks_ssdc"], row["tracks_ssdc"])
+        head = named["head"].replace("s_b", "").replace("_h", ".")
+        rows.append([name, label, _rho(tests["ssdc"]), tracks, _rho(tests["top1"]), f"{head}: {named['rank']} of {named['of']}"])
+    return table(["Model", "Measure", "Against SSDC cost", "Tracks SSDC", "Against top-1 cost", "Named head, rank"], rows)
+
+
+def head_axes(found):
+    rows = []
+    for r in found:
+        axes = r["reading"]["axes"]
+        for arm, row in axes.items() if isinstance(axes, dict) else ():
+            gap, error = row["own_minus_other"]
+            rows.append([NAMES[r["model"]], arm.replace("s_b", "").replace("_h", "."), {"row": "row", "col": "column"}[row["axis"]],
+                         f"{100 * row['rows_lost']:.1f}%", f"{100 * row['columns_lost']:.1f}%", f"{100 * gap:.1f} ± {100 * error:.1f}",
+                         "yes" if row["keeps"] else "no"])
+    return table(["Model", "Head", "RB-2 label", "Row tracking lost", "Column tracking lost", "Own axis minus other", "Keeps its axis"], rows)
+
+
+def head_costs_per_image(found, scans):
+    """Added after the run: the SSDC comparison again, with one shuffle per image. scans: {model: head scan record}."""
+    from .run_heads import spearman, within_blocks
+
+    rows = []
+    for r in found:
+        ssdc = scans[r["model"]]["ssdc"]
+        cost = {f"s_b{k.replace('_', '_h')}": ssdc["from_6"] - v for k, v in ssdc.items() if k != "from_6"}
+        blocks = [int(a.split("_")[1][1:]) for a in cost]
+        six = {f"s_b{b}_h{h}" for b, heads in r["arms"]["top6"].items() for h in heads}
+        shared = len(six & set(sorted(cost, key=cost.get, reverse=True)[:6]))
+        cells = []
+        for key in MEASURES:
+            ours = [r["costs"][key][a][0] for a in cost]
+            cells.append(_rho({"rho": spearman(list(cost.values()), ours),
+                               "within_blocks": within_blocks(blocks, list(cost.values()), ours)}))
+        rows.append([NAMES[r["model"]], f"{shared} of 6", *cells])
+    return table(["Model", "Top six shared with RB-7", *MEASURES.values()], rows)
+
+
 def sections(folder, size):
     """(title, text) of everything in a folder that was measured at this size."""
     at = "" if size == 224 else f"_{size}"
@@ -221,7 +287,14 @@ def sections(folder, size):
         yield "", f"Backbone unchanged: {sum(r['backbone_unchanged'] for r in scenes)} of {len(scenes)}"
     if rules:
         yield "SSDC at block 11", shuffles(rules)
-    if scan := records(folder, f"_heads{at}"):
+    scan, rebuilding = ([r for r in records(folder, f"_heads{at}") if ("arms" in r) == kind] for kind in (False, True))
+    if rebuilding:
+        yield "Six rebuilding heads against random sets", six_heads(rebuilding)
+        yield "Single heads", one_head(rebuilding)
+        yield "Row and column heads", head_axes(rebuilding)
+        failed = [f"{r['model']}: {g} ({detail})" for r in rebuilding for g, (ok, detail) in r["gates"].items() if not ok]
+        yield "", f"Head checks: {sum(len(r['gates']) for r in rebuilding)} in total, failed: {failed or 'none'}"
+    if scan:
         yield "Single heads, one shuffle per image", head_scan(scan)
     if gaps := [abs(v) for r in rules + scan for v in r["gap_to_published"].values()]:
         yield "", f"Published values: {len(gaps)}, largest gap {max(gaps):.1e}"

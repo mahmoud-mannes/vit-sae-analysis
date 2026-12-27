@@ -182,6 +182,8 @@ arms gives the same features as the full forward pass, turning off all heads of 
 turning the block off, no predicted move without rotations, and the same features bit for bit afterwards. The
 tests also feed RB-7's top-1 costs to this analysis and get RB-7's published reading back.
 
+The [results](../../../results/runs/oxford_pets/rebuilding_heads/README.md) are next to the other Oxford Pets runs.
+
 ## Reproduce
 
 ```bash
