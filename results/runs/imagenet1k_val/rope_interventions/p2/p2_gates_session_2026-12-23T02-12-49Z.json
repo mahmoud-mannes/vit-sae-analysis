@@ -1,0 +1,1206 @@
+[
+ {
+  "gate": "CUDA available",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "torch is 2.10.0+cu128",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "2.10.0+cu128",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "PyTorch reports cuDNN 91002 (9.10.2)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "91002",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "every loaded libcudnn file comes from this environment's nvidia/cudnn folder",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "{'nvidia-cudnn-cu12': '9.10.2.21'}",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "imported metric satisfies its unit test",
+  "scope": "repo-metric",
+  "status": "PASS",
+  "detail": "+1.000/-1.000/-0.005",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_partA_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "sha256 be01ed6297ef819a... (expected be01ed6297ef819a...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_partC_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "sha256 bf895274486dfaa9... (expected bf895274486dfaa9...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_perimage_small.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "sha256 b9f6a3833766b736... (expected b9f6a3833766b736...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_partA_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "sha256 da5ae49a2abc21aa... (expected da5ae49a2abc21aa...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_partC_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "sha256 8b5641235e05b20b... (expected 8b5641235e05b20b...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_perimage_reg1_gap.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "sha256 10310f0c0109d65f... (expected 10310f0c0109d65f...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_partA_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "sha256 679d30cbd1b8873d... (expected 679d30cbd1b8873d...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_partC_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "sha256 c0d4b9fec550b334... (expected c0d4b9fec550b334...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "w8_perimage_rope_ape.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "sha256 73bae58e5d02d103... (expected 73bae58e5d02d103...)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "committed W1b file found and is the expected one (sha256)",
+  "scope": "W1b",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/w1b/w1b_floors_2026-09-09T07-55-22Z.json sha256 cd776ee5f8e62d92...",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "w7/w7ape_supervised_2026-09-24T18-12-56Z.json; w7/perimage/ape_supervised_correct.npz",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "w7/w7ape_augreg_2026-09-24T18-12-56Z.json; w7/perimage/ape_augreg_correct.npz",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "w7/w7ape_sam_MERGED.json; w7/perimage/ape_sam_correct.npz",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",
+  "scope": "data",
+  "status": "PASS",
+  "detail": "benjamin-paine/imagenet-1k-256x256",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",
+  "scope": "data",
+  "status": "PASS",
+  "detail": "ILSVRC/imagenet-1k",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean erasure: every slot's mean equals the average over slots",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean+scale erasure: equal slot means and equal slot spread",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "spread range 104.0862-104.0862",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "subspace erasure removes >= 99% of the positional component's energy",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "r=15 of 32; energy left 1.78e-30",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "random subspace: orthonormal, same dimension as the positional subspace, reproducible",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "random-subspace control leaves most of the positional component (it is a control, not an erasure)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "energy left 0.529",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "scramble: slot p carries slot pi(p)'s component; pi has no fixed point",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "derangement is reproducible",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "edit hook removed on exit",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "Part A: no positional component gives bias-corrected PVF ~ 0",
+  "scope": "partA-algebra",
+  "status": "PASS",
+  "detail": "raw 0.0002, corrected +0.00001",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "Part A: bias-corrected PVF recovers the true value; row / column split is right",
+  "scope": "partA-algebra",
+  "status": "PASS",
+  "detail": "PVF 0.6165 vs 0.6156; row 1.000, col 1.000",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "AllEdit: the listed blocks are edited, the others are not, one hook per block",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "AllEdit hooks removed on exit",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.8e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.9e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a EvaBlock bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (EvaBlock)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.8e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a Block bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (Block)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.7e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a ViTLayer bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (ViTLayer)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16; 9 hooks",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "per-image RPI moves whole tokens, in a different order for every image",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.5 leaves half of the component",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_1 and offset_1 have RB-9's parameters",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub: equal slot means, nothing left along the removed directions",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub removes the fewest directions that hold the share",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "11 of 32",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand: orthonormal, same rank as meansub, equal slot means",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand draws one fixed subspace per site",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within keeps the slot means and is meansub once they are removed",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub at the MLP input, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.6e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand at the MLP input, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 9.4e-17",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within at the MLP input, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "hooks removed, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub at the MLP input, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.6e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand at the MLP input, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 9.3e-17",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within at the MLP input, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "hooks removed, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub at the MLP input, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.7e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand at the MLP input, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 9.4e-17",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within at the MLP input, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "hooks removed, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub at six sites of a three-block model",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 6.4e-16",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "forward grid is 14x14",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "14x14",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "num_heads matches RB-0",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "6 vs 6",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "rope rows equal patch tokens (196) and the table has no head dimension",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "shape (196, 128)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "first-layer numerics equal RB-1b's cuDNN 9.10.2 value (TF32-level kernel, as in September)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "5.1031e-04 vs 5.1031e-04 (bit-identical: True; batch 256)",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "every block is a pre-norm block the MLP-site edit supports (EvaBlock / Block / ViTLayer)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "['EvaBlock'], 12 blocks",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "each block's MLP norm runs exactly once per forward pass",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "12 calls for 12 blocks",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "on real activations (blocks 0, 5, 11): the hooked block equals edited stream + MLP(norm(edited stream))",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "max rel. diff 7.5e-08 (float add order only; tolerance 1e-05); batch 256",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "a zero MLP-site edit leaves real blocks bit-identical",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed evaluate_ssdc [baseline]",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "max |delta| 0.00e+00",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed evaluate_ssdc [floor]",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "max |delta| 0.00e+00",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "cached replay reproduces streamed top-1 on the first 512 images",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "0 images differ",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "intact SSDC equals RB-9's",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "our RPI sweep gives the repo's SSDC",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "SSDC with RB-9's fit equals RB-9's",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "max |delta| 0.0e+00",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "baseline top-1 equals RB-9's on every image",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "81.36 vs 81.36",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "floor top-1 equals RB-9's on every image",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "24.06 vs 24.06",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "rb9_full_mean top-1 equals RB-9's on every image",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "80.72 vs 80.72",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "rb9_full_offset top-1 equals RB-9's on every image",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "81.00 vs 81.00",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "the 16384 fitting images [rep] are RB-9's",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "16384 images",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.25 [rep] leaves 0.75 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 7.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.25 [rep] leaves 0.75 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 2.1e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.5 [rep] leaves 0.5 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.4e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.5 [rep] leaves 0.5 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 1.5e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.75 [rep] leaves 0.25 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.75 [rep] leaves 0.25 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.7e-08, component 9.6e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_1 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.1e-08, component 6.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_1 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 6.1e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.5 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.1e-08, component 6.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.5 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.6e-08, component 2.3e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.9 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.6e-08, component 9.9e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.9 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.1e-08, component 3.1e-04",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.99 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.0e-08, component 1.2e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.99 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.5e-08, component 3.1e-05",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.999 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.1e-08, component 1.4e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.999 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 8.8e-09, component 1.5e-06",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.5 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.5 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.9e-08, component 5.6e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.9 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.7e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.9 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 3.6e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.99 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.1e-08, component 8.0e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.99 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 1.8e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.999 [rep] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.9e-08, component 9.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.999 [rep] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.3e-08, component 1.4e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.5 [rep] leaves 1 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 6.5e-09, component 1.2e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.5 [rep] leaves 1 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.4e-09, component 7.9e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.9 [rep] leaves 1 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 5.8e-09, component 1.6e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.9 [rep] leaves 1 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.4e-08, component 8.6e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.99 [rep] leaves 1 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 5.8e-09, component 1.9e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.99 [rep] leaves 1 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.9e-08, component 1.1e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.999 [rep] leaves 1 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 6.0e-09, component 1.9e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "within_0.999 [rep] leaves 1 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.3e-08, component 1.2e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "the 16384 fitting images [acc] are RB-9's",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "16384 images",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.25 [acc] leaves 0.75 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.1e-08, component 7.1e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.25 [acc] leaves 0.75 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 2.1e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.5 [acc] leaves 0.5 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.3e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.5 [acc] leaves 0.5 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 1.4e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.75 [acc] leaves 0.25 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.0e-08, component 6.1e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_0.75 [acc] leaves 0.25 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 8.8e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_1 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.0e-08, component 6.2e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "mean_1 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 5.1e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.5 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.0e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.5 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 2.6e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.9 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.7e-08, component 9.7e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.9 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.0e-08, component 2.8e-04",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.99 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.0e-08, component 1.2e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.99 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.5e-08, component 2.8e-05",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.999 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.0e-08, component 1.5e-01",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meansub_0.999 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.0e-08, component 2.9e-06",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.5 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.2e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.5 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.9e-08, component 5.0e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.9 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 6.6e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.9 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 1.8e-08, component 3.4e-03",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.99 [acc] leaves 0 of the component at mlp4",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 7.7e-02",
+  "session": "2026-12-23T02-12-49Z"
+ },
+ {
+  "gate": "meanrand_0.99 [acc] leaves 0 of the component at out",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "error 2.2e-08, component 2.3e-03",
+  "session": "2026-12-23T02-12-49Z"
+ }
+]
