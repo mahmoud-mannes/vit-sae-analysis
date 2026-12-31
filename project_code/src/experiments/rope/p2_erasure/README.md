@@ -47,7 +47,9 @@ These two are the pilot, since they share a training recipe. The other classifie
 - Each model starts by repeating RB-9's intact and floor arms and stops if they are not identical.
   On another GPU the last digits can change. Set `RB9_STRICT=0` to go on anyway.
 - RB-9's fit files are not in the repository. If you have them, point `P2_RB9_FITS` to the folder
-  and RB-9's own edit is repeated too.
+  and RB-9's own fit and edit are repeated too.
+- A fit goes through the model once and keeps the input of the current block for all 16,384 fitting
+  images on the GPU. A ViT-B peaks at about 11.4 GB.
 
 `p2_report.md` has one table per model with its reading, and `p2_ladder.csv` has the same numbers.
 The raw results are in `p2_<model>.json` and `p2_perimage_<model>.npz`.

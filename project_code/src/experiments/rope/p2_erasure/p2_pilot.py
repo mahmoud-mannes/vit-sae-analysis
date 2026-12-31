@@ -141,7 +141,60 @@ def predict(model, dataloader, source, RPI=False, half=True, **kw):
 
 
 def _rpi_sweep(model, source, cache, stop_at_site):
-    shuffled_sweep(model, source, cached_loader(cache))
+    if isinstance(cache, BlockInputs):
+        cache.sweep(stop_at_site)
+    else:
+        shuffled_sweep(model, source, cached_loader(cache))
+
+
+class BlockInputs:
+    """What one block receives for every fitting image. site_stats() shuffles the same way for
+    each site, so a fit can go on from here to its next site instead of from the images."""
+
+    def __init__(self, M, images):
+        self.M, self.images = M, images
+        self.blocks = get_vit_blocks(M["model"], M["source"])
+        self.at, self.tokens, self.extra = 0, [], []
+
+        def record(block, args, kwargs):  # what a block is given besides the tokens
+            kwargs = {k: v for k, v in kwargs.items() if k != "hidden_states"}
+            self.extra.append((args[1:], kwargs))
+
+        hooks = [b.register_forward_pre_hook(record, with_kwargs=True) for b in self.blocks]
+        with torch.inference_mode():
+            fwd(M["model"], M["source"], to_dev(images[0][0]))
+        for hook in hooks:
+            hook.remove()
+
+    def embed(self):
+        def keep(block, args, kwargs):
+            self.tokens.append(_hidden(args, kwargs))
+            raise _StopForward
+
+        # first in line, so the tokens are kept without the edits
+        hook = self.blocks[0].register_forward_pre_hook(keep, with_kwargs=True, prepend=True)
+        try:
+            shuffled_sweep(self.M["model"], self.M["source"], cached_loader(self.images))
+        finally:
+            hook.remove()
+
+    def run(self, b, x):
+        args, kwargs = self.extra[b]
+        return run_block(self.blocks[b], x, *args, **kwargs)
+
+    def sweep(self, site):
+        if not self.tokens:
+            self.embed()
+        with torch.inference_mode():
+            while self.at < site[1]:
+                for i, x in enumerate(self.tokens):
+                    self.tokens[i] = self.run(self.at, x)
+                self.at += 1
+            for x in self.tokens:
+                try:
+                    self.run(self.at, x)
+                except _StopForward:
+                    pass
 
 
 # Edits. "mean" and "offset" are RB-9's, with the component scaled by a in edit_params.
@@ -285,8 +338,8 @@ def check_edits():
          torch.equal(p["B"], B) and close(within.mean(0), mu) and close(within - c, sub))
 
 
-def run_block(blk, x):
-    out = blk(x)
+def run_block(blk, x, *args, **kwargs):
+    out = blk(x, *args, **kwargs)
     return out[0] if isinstance(out, tuple) else out
 
 
@@ -437,22 +490,27 @@ def fit_saved(key, R, tag, name):
     return path.exists() and R["fit_sha256"].get(f"{tag}/{name}") == sha256_file(path)
 
 
-def fit_arm(M, R, tag, name, images):
+def sequential_fit(M, name, images, pair=None):
     """RB-9's sequential fit: each site is read with the earlier sites already edited."""
-    key, (kind, level) = M["key"], ARMS[name]
-    sites, pair = sites_of(key), pair_means(key, tag, name)
-    t0 = time.time()
+    kind, level = ARMS[name]
+    sites, inputs = sites_of(M["key"]), BlockInputs(M, images)
     edits, out = {}, {}
     for i, site in enumerate(sites):
-        mu, Vp, n, cos = site_stats(M, images, site, edit_ctx(M, kind, edits, sites[:i]))
+        mu, Vp, n, cos = site_stats(M, inputs, site, edit_ctx(M, kind, edits, sites[:i]))
         if n != N_FIT_MEAN:
-            raise RuntimeError(f"{name} [{tag}] {site_name(site)}: read {n} images")
+            raise RuntimeError(f"{name} {site_name(site)}: read {n} images")
         p = edit_params(mu, i, kind, level, pair and pair[site])
         edits[site] = params_to(p, DEVICE)
         label = site_name(site)
         out |= {f"mu_{label}": mu, f"Vp_{label}": Vp, f"cos_{label}": np.array(cos)}
         if kind in PROJECTIONS:
             out[f"r_{label}"] = np.array(p["B"].shape[1])
+    return out
+
+
+def fit_arm(M, R, tag, name, images):
+    key, t0 = M["key"], time.time()
+    out = sequential_fit(M, name, images, pair_means(key, tag, name))
     path = p2_fit_file(key, tag, name)
     tmp = path.with_suffix(".tmp.npz")
     np.savez(tmp, **out)
@@ -461,12 +519,23 @@ def fit_arm(M, R, tag, name, images):
     R["fit_sha256"][f"{tag}/{name}"] = sha256_file(path)
     R["fit_seconds"].setdefault(tag, {})[name] = seconds
     R["fit_rank"].setdefault(tag, {})[name] = (
-        [int(out[f"r_{site_name(s)}"]) for s in sites] if kind in PROJECTIONS else None)
+        [int(out[f"r_{site_name(s)}"]) for s in sites_of(key)]
+        if ARMS[name][0] in PROJECTIONS else None)
     print(f"    fit [{tag}] {name}: {seconds:.0f}s", flush=True)
 
 
+def repeat_rb9_fit(M, tag, images, path):
+    SHUFFLE["mode"] = "batch"
+    ours, rb9 = sequential_fit(M, FULL_MEAN, images), load_npz(path)
+    SHUFFLE["mode"] = "image"
+    gate(f"the fit repeats RB-9's [{tag}]", M["key"],
+         set(ours) == set(rb9) and all(np.array_equal(ours[k], rb9[k]) for k in rb9),
+         f"{len(rb9)} arrays")
+
+
 def check_fit(M, tag, name, images):
-    """Read two sites again with the edit on and compare what is left of the component."""
+    """Read two sites again from the images, with the edit on, and compare what is left of the
+    component."""
     key, (kind, level) = M["key"], ARMS[name]
     sites, edits = sites_of(key), load_arm(key, tag, name)
     fitted = slot_means(p2_fit_file(key, tag, name), key)
@@ -493,6 +562,9 @@ def run_fits(M, R, P, rb9):
         gate(f"the {N_FIT_MEAN} fitting images [{tag}] are RB-9's", key,
              len(hashes) == N_FIT_MEAN
              and digest == rb9["R"]["fit_hashes"][f"{tag}_{N_FIT_MEAN}"], f"{len(hashes)} images")
+        if rb9["fit"]:
+            repeat_rb9_fit(M, tag, images, rb9["fit"][tag])
+        stop_on_failure(key)
         for name in FIT_ORDER:
             if not fit_saved(key, R, tag, name):
                 fit_arm(M, R, tag, name, images)

@@ -27,4 +27,4 @@ F is the top-1 lost without any position. Errors are paired over 5,000 images. n
 - `p2_<model>.json`, `p2_perimage_<model>.npz`: SSDC, probes and top-1 of every arm, and which images were right.
 - `p2_gate_report.csv`, `p2_gates_session_*.json`: 1,182 checks over five sessions, none failed.
 
-DeiT-III and naver ViT-B are the pilot of 22 December, the other six ran on the 23rd. From the second session of the 23rd on, the fits continue from block to block instead of restarting from the images. That version is not in the repo yet. It repeated RB-9's fits exactly, see `the faster fit repeats RB-9's` in the checks. The fit files (about 30 MB each) are not included.
+DeiT-III and naver ViT-B are the pilot of 22 December, the other six ran on the 23rd. From the second session of the 23rd on, the fits continue from block to block instead of restarting from the images. `p2_pilot.py` now does the same. This repeated RB-9's fits exactly, see `the faster fit repeats RB-9's` in the checks. The fit files (about 30 MB each) are not included.
