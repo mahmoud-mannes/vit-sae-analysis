@@ -148,6 +148,11 @@ Notes:
   the notebooks and outputs. The sha256 values in the notebooks were updated to match the committed
   files. Nothing else in the code or the numbers changed.
 
+## Erasure ladder
+
+[P2](p2_erasure/README.md) makes RB-9's every-site erasure stronger step by step and reads the top-1
+cost at the first step that brings the leftover position under the criterion.
+
 ## Patch routing and CLS attention
 
 The [routing recovery follow-up](routing_recovery/README.md) separates patch mixing from the

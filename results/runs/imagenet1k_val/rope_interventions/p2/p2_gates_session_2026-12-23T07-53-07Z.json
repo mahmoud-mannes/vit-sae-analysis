@@ -1,0 +1,730 @@
+[
+ {
+  "gate": "CUDA available",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "torch is 2.10.0+cu128",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "2.10.0+cu128",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "PyTorch reports cuDNN 91002 (9.10.2)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "91002",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "every loaded libcudnn file comes from this environment's nvidia/cudnn folder",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "libcudnn.so.9; libcudnn_engines_precompiled.so.9; libcudnn_engines_runtime_compiled.so.9; libcudnn_graph.so.9; libcudnn_heuristic.so.9 (prefix /workspace/NRDL/env_paper5_cudnn910)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the only cuDNN package installed is nvidia-cudnn-cu12 9.10.2.21 (no cu13)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "{'nvidia-cudnn-cu12': '9.10.2.21'}",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "TF32 / cuDNN flags are PyTorch's defaults (as in W5 and RB-0)",
+  "scope": "env",
+  "status": "PASS",
+  "detail": "{'matmul_allow_tf32': False, 'cudnn_allow_tf32': True, 'cudnn_benchmark': False, 'cudnn_deterministic': False, 'float32_matmul_precision': 'highest'}",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "imported metric satisfies its unit test",
+  "scope": "repo-metric",
+  "status": "PASS",
+  "detail": "+1.000/-1.000/-0.005",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_partA_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "sha256 be01ed6297ef819a... (expected be01ed6297ef819a...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_partC_small.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "sha256 bf895274486dfaa9... (expected bf895274486dfaa9...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_perimage_small.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "sha256 b9f6a3833766b736... (expected b9f6a3833766b736...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_partA_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "sha256 da5ae49a2abc21aa... (expected da5ae49a2abc21aa...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_partC_reg1_gap.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "sha256 8b5641235e05b20b... (expected 8b5641235e05b20b...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_perimage_reg1_gap.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "sha256 10310f0c0109d65f... (expected 10310f0c0109d65f...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_partA_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "sha256 679d30cbd1b8873d... (expected 679d30cbd1b8873d...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_partC_rope_ape.json is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "sha256 c0d4b9fec550b334... (expected c0d4b9fec550b334...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "w8_perimage_rope_ape.npz is the canonical RB-0 file (cuDNN 9.10.2 re-run)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "sha256 73bae58e5d02d103... (expected 73bae58e5d02d103...)",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-0 parts needed by RB-8 are present and complete",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "A=complete, C=complete",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "committed W1b file found and is the expected one (sha256)",
+  "scope": "W1b",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/w1b/w1b_floors_2026-09-09T07-55-22Z.json sha256 cd776ee5f8e62d92...",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "w7/w7ape_supervised_2026-09-24T18-12-56Z.json; w7/perimage/ape_supervised_correct.npz",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "w7/w7ape_augreg_2026-09-24T18-12-56Z.json; w7/perimage/ape_augreg_correct.npz",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "committed W7 APE files (results + per-image) found and are the expected ones (sha256)",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "w7/w7ape_sam_MERGED.json; w7/perimage/ape_sam_correct.npz",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "SSDC dataset is the repack (W2-W6, RB-0 to RB-5)",
+  "scope": "data",
+  "status": "PASS",
+  "detail": "benjamin-paine/imagenet-1k-256x256",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "top-1 dataset is the ILSVRC split (W7, RB-0 to RB-5)",
+  "scope": "data",
+  "status": "PASS",
+  "detail": "ILSVRC/imagenet-1k",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "mean erasure: every slot's mean equals the average over slots",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "mean+scale erasure: equal slot means and equal slot spread",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "spread range 104.0862-104.0862",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "subspace erasure removes >= 99% of the positional component's energy",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "r=15 of 32; energy left 1.78e-30",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "random subspace: orthonormal, same dimension as the positional subspace, reproducible",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "random-subspace control leaves most of the positional component (it is a control, not an erasure)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "energy left 0.529",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "scramble: slot p carries slot pi(p)'s component; pi has no fixed point",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "derangement is reproducible",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "edit hook: prefix tokens untouched, patch tokens edited, other blocks untouched, one hook",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "edit hook removed on exit",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "Part A: no positional component gives bias-corrected PVF ~ 0",
+  "scope": "partA-algebra",
+  "status": "PASS",
+  "detail": "raw 0.0002, corrected +0.00001",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "Part A: bias-corrected PVF recovers the true value; row / column split is right",
+  "scope": "partA-algebra",
+  "status": "PASS",
+  "detail": "PVF 0.6165 vs 0.6156; row 1.000, col 1.000",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "AllEdit: the listed blocks are edited, the others are not, one hook per block",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "AllEdit hooks removed on exit",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "offset control: subtracts another slot's component, same vector sizes as the mean edit, position left in place",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.8e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a EvaBlock: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.9e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a EvaBlock bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (EvaBlock)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.8e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a Block: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a Block bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (Block)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit [mean] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit [offset] on a ViTLayer: output = edited stream + MLP(norm(edited stream)), prefix untouched, 2 hooks",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 1.7e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site edit with a zero component leaves a ViTLayer bit-identical",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "MLP-site hooks removed on exit (ViTLayer)",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "AllSites: attention, MLP and output sites applied in forward order equal a step-by-step reference; hook count",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16; 9 hooks",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "site lists: RoPE 24 sites starting at mlp0, hybrid / APE 25 starting at attn0, both ending with out",
+  "scope": "edit-algebra",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "per-image RPI moves whole tokens, in a different order for every image",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "mean_0.5 leaves half of the component",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "mean_1 and offset_1 have RB-9's parameters",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meansub: equal slot means, nothing left along the removed directions",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meansub removes the fewest directions that hold the share",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "11 of 32",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meanrand: orthonormal, same rank as meansub, equal slot means",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meanrand draws one fixed subspace per site",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "within keeps the slot means and is meansub once they are removed",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meansub at the MLP input, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.6e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meanrand at the MLP input, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 9.4e-17",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "within at the MLP input, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 2.0e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "hooks removed, EvaBlock",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meansub at the MLP input, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.6e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meanrand at the MLP input, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 9.3e-17",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "within at the MLP input, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "hooks removed, Block",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meansub at the MLP input, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.7e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meanrand at the MLP input, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 9.4e-17",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "within at the MLP input, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 1.0e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "hooks removed, ViTLayer",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "meansub at six sites of a three-block model",
+  "scope": "checks",
+  "status": "PASS",
+  "detail": "rel. diff 6.4e-16",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result files found",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "/workspace/NRDL/clone/p2_run/results/runs/imagenet1k_val/rope_interventions/rb9",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 result is complete, with the same configuration",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [rep] is the one its result used (sha256)",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "RB-9 fit [acc] is the one its result used (sha256)",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "small",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "reg1_gap",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "rope_ape",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "supervised",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "augreg",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ },
+ {
+  "gate": "the rules are the ones stored before the first measurement",
+  "scope": "sam",
+  "status": "PASS",
+  "detail": "",
+  "session": "2026-12-23T07-53-07Z"
+ }
+]

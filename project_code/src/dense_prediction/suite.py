@@ -180,8 +180,8 @@ def _pool(backbone, tokens):
     return torch.stack([tokens[:, backbone.n_prefix :].mean(1), tokens[:, 0]], 1)
 
 
-def _placed(backbone, data, rows, offsets):
-    """Features and box centres for each image's object at offsets [B, K, 2] on a mean-colour canvas.
+def _canvases(backbone, data, rows, offsets):
+    """Each image's object at offsets [B, K, 2] on a mean-colour canvas, and its box centres.
 
     Moves are whole patches, so every placement of an image holds the same set of patches.
     """
@@ -191,8 +191,14 @@ def _placed(backbone, data, rows, offsets):
     for b in range(len(rows)):
         for k, (top, left) in enumerate(offsets[b] * pets.PATCH):
             canvas[b, k, :, top : top + size, left : left + size] = objects[b]
-    pooled = _pool(backbone, backbone.features(canvas.flatten(0, 1))).unflatten(0, (len(rows), count))
     target = (offsets * pets.PATCH + size * data.centres[rows][:, None]) / data.size
+    return canvas.flatten(0, 1), target
+
+
+def _placed(backbone, data, rows, offsets):
+    """Pooled features and box centres for the canvases above."""
+    canvas, target = _canvases(backbone, data, rows, offsets)
+    pooled = _pool(backbone, backbone.features(canvas)).unflatten(0, (len(rows), offsets.shape[1]))
     return pooled, target
 
 
