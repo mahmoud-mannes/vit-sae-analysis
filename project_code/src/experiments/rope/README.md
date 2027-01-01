@@ -475,3 +475,77 @@ It checks preprocessing, paired RPI, all five conditions, layerwise readouts,
 JSON output and a headless timm model. A real run requires the SAE files and
 ImageNet access. For a short real check, use the notebook example above with
 one SAE and a few probe layers.
+
+### Spatial feature necessity and sufficiency probes
+
+Two entry points test location-specific effects on ImageNet position decoding.
+
+```python
+import os
+os.environ["W7_SAE_DIR"] = "/path/to/SAE_Models"  # before importing W7
+# os.environ["W7_SEL_DIR"] = "/path/to/SAE_20k_images_analysis"
+from experiments.rope.w7_spatial_necessity import run_model as necessity
+from experiments.rope.w7_spatial_sufficiency import run_model as sufficiency
+
+# Start with a bounded smoke pilot.
+result = necessity("supervised", pilot=True, pilot_images=100, pair_limit=4)
+# sufficiency("supervised", pilot=True, pilot_images=100, pair_limit=4)
+```
+
+Full runs default to 1,000 probe images, the supervised model is selected in
+the example, and the default SAE is top-64/5x. Set `number_images` for full
+runs, `sae_configs=[(64, 5), (96, 5)]` for multiple SAEs, and
+`probe_layer`, `probe_passes`, `probe_batch_size`, `batch_size`,
+`calibration_images`, `seed`, `device` or `cache_dir` as needed.
+Pilot mode replaces `number_images` with `pilot_images`. Calibration uses
+a separate initial 200 validation-stream images by default. The next images
+are split 60/20/20 by image for probe training, validation and testing.
+`pair_limit=None` tests all distinct row-feature/column-feature pairs.
+A positive limit samples pairs reproducibly with `seed`; single-feature
+conditions still run for all identifiable features. Full sweeps can require
+many probe fits and substantial GPU time. Temporary image and activation
+arrays use disk space.
+
+The W7 selectivity JSON supplies unique row and column feature IDs. Mean
+intact activations on calibration images under RPI determine each feature's
+preferred row or column. Tied maxima are recorded and excluded from localized
+comparisons. A shared row/column ID is recorded; pairing a feature with itself
+is excluded. Feature IDs need not correspond one-to-one with grid locations.
+
+Necessity subtracts the selected decoder contributions from block-2 patch
+residuals, preserving the remaining residual and prefix tokens. Sufficiency
+zeros input patch PE and transfers the selected intact contributions from the
+same input at block 2, subtracting the recipient's selected contributions first.
+The donor and recipient share the RPI permutation. Both suites test individual
+features, row–column pairs and W7 firing/mass-matched random features outside
+the selected union. Sufficiency also shuffles donor patch targets for each pair.
+
+The main probe is a linear 196-class patch-index classifier at 224px
+(the grid follows the chosen resolution).
+Each condition trains a fresh probe and also evaluates the intact-trained
+probe with its original normalization. Refitting measures remaining linear
+decodability; the fixed probe measures compatibility with the intact readout.
+The intervention is at block 2; the default probe reads attention input at
+block 2. Set `probe_layer` to a later block to test downstream persistence.
+
+Outputs default to
+`results/runs/imagenet1k_val/rope_interventions/w7_spatial_necessity/` and
+`.../w7_spatial_sufficiency/`. Override with `output_dir` or
+`W7_SPATIAL_PROBE_OUTPUT`. JSONs contain feature profiles, single-feature
+specificity, pair results and averages. The `outputs/` NPZs contain confusion
+matrices with true patch indices on rows and predicted indices on columns.
+All spatial scores are accuracy fractions. Necessity uses intact minus ablated
+accuracy; sufficiency uses restored minus no-PE accuracy. Row and column
+specificity compare the target line with other lines. Intersection beyond axes
+is the target cell minus the other cells in its row and column, plus the mean
+of cells outside both. Factorial interaction uses pair effect minus both
+single-feature effects. These are descriptive contrasts, averaged equally over
+tested pairs. They do not establish a unique intersection computation.
+The saved aggregate matrices do not supply paired image-level confidence
+intervals. Matched controls use one W7 draw per SAE.
+
+Run the offline tests from the repo root
+
+```bash
+python tests/smoke_w7_spatial_probes.py
+```
