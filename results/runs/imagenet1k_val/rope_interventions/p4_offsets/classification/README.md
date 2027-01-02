@@ -26,6 +26,8 @@ The table below reports top-1 on 5,000 ordered validation images at 224 px. Ordi
 
 Extending the edits through block 11 left the signed scores within 1.10 points of the shorter edit in every model. Classification reads after the last block. In a separate control we fit new tables with RoPE active throughout and replaced patch choice in all twelve blocks. The cost relative to the intact model ranged from 2.30 to 3.92 points. Image-dependent unrotated content scores remained available in every edited head.
 
+A [matched control in all twelve blocks](intact/README.md) removed the offsets while keeping both prefix interactions active. Top-1 fell to 39.46% on ViT-B, 22.30% on ViT-S and 30.94% on reg1-gap. The intact-fit tables restored 94.29%, 93.36% and 95.66% of that loss, respectively.
+
 ## How much of the loss came back?
 
 | Paired gain (points) | ViT-B | ViT-S | Reg1-gap |
